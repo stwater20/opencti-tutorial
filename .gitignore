@@ -5,3 +5,6 @@
 node_modules/
 .cache/
 *.log
+.runtime/
+lab/backups/
+__pycache__/

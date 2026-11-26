@@ -19,18 +19,19 @@ document.querySelectorAll('[data-node]').forEach(button => button.addEventListen
   document.getElementById('node-description').textContent = description;
 }));
 const sections = [...document.querySelectorAll('.article-section')];
-const links = [...sidebar.querySelectorAll('nav a')];
+const tocLinks = [...document.querySelectorAll('.chapter-toc > a')];
 let scrollPending = false;
 function updateReading() {
-  const active = [...sections].reverse().find(section => section.getBoundingClientRect().top < 170) || sections[0];
-  links.forEach(link => { const current = link.hash === '#' + active.id; link.classList.toggle('active', current); if (current) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
+  scrollPending = false;
   const article = document.querySelector('article');
+  if (!article) return;
+  const active = [...sections].reverse().find(section => section.getBoundingClientRect().top < 180) || sections[0];
+  tocLinks.forEach(link => { const current = active && link.hash === '#' + active.id; link.classList.toggle('active', current); if (current) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
   const start = article.getBoundingClientRect().top + window.scrollY;
   const end = start + article.offsetHeight - window.innerHeight;
   const progress = Math.round(Math.max(0, Math.min(1, (window.scrollY - start) / Math.max(1, end - start))) * 100);
-  document.getElementById('progress-text').textContent = progress + '%';
-  document.getElementById('progress-bar').style.width = progress + '%';
-  scrollPending = false;
+  const progressText = document.getElementById('progress-text');
+  if (progressText) { progressText.textContent = progress + '%'; document.getElementById('progress-bar').style.width = progress + '%'; }
 }
 window.addEventListener('scroll', () => { if (!scrollPending) { scrollPending = true; requestAnimationFrame(updateReading); } }, { passive: true });
 window.addEventListener('resize', updateReading);
@@ -38,25 +39,52 @@ updateReading();
 const dialog = document.getElementById('search-dialog');
 const input = document.getElementById('search-input');
 const results = document.getElementById('search-results');
-const searchIndex = sections.map(section => ({ id: section.id, title: section.querySelector('h2').textContent, text: section.textContent.replace(/\s+/g, ' ').trim() }));
+const status = document.getElementById('search-status');
+const prefix = document.body.dataset.prefix || '';
+let searchIndex = null;
+let loading = false;
+async function loadSearch() {
+  if (searchIndex || loading) return;
+  loading = true; status.textContent = '正在載入章節索引…';
+  try {
+    const response = await fetch(prefix + 'assets/search-index.json');
+    if (!response.ok) throw new Error('Index unavailable');
+    searchIndex = await response.json(); search();
+  } catch {
+    status.textContent = '目前無法載入搜尋。請使用章節目錄，或關閉搜尋後重試。';
+  } finally { loading = false; }
+}
 function search() {
+  if (!searchIndex) return;
   const query = input.value.trim().toLocaleLowerCase();
-  const matches = searchIndex.filter(item => !query || item.text.toLocaleLowerCase().includes(query));
+  const terms = query.split(/\s+/).filter(Boolean);
+  const matches = searchIndex.filter(item => terms.every(term => (item.title + item.text).toLocaleLowerCase().includes(term)));
   results.replaceChildren();
-  document.getElementById('search-status').textContent = query ? (matches.length ? `找到 ${matches.length} 個相關章節` : '沒有找到相關章節。試試「資料」、「報告」或「部署」。') : '選擇章節，或輸入關鍵字搜尋。';
+  status.textContent = query ? (matches.length ? `找到 ${matches.length} 個相關章節` : '沒有找到相關章節。試試「Docker」、「Token」或「備份」。') : '搜尋全手冊，或直接選擇一個章節。';
   for (const item of matches) {
     const li = document.createElement('li'); const a = document.createElement('a'); const detail = document.createElement('small');
-    a.href = '#' + item.id; a.append(document.createTextNode(item.title));
-    const matchAt = query ? item.text.toLocaleLowerCase().indexOf(query) : 0;
+    a.href = prefix + item.url; a.append(document.createTextNode(item.title));
+    const matchAt = query ? item.text.toLocaleLowerCase().indexOf(terms[0]) : 0;
     const start = Math.max(0, matchAt - 20);
-    detail.textContent = (start ? '…' : '') + item.text.slice(start, start + 85) + '…';
-    a.append(detail); a.addEventListener('click', () => { dialog.close(); requestAnimationFrame(() => { const target = document.getElementById(item.id); target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); }); });
-    li.append(a); results.append(li);
+    detail.textContent = (start ? '…' : '') + item.text.slice(start, start + 95) + '…';
+    a.append(detail); li.append(a); results.append(li);
   }
 }
-function openSearch() { closeMenu(); dialog.showModal(); search(); input.focus(); }
+function openSearch() { closeMenu(); dialog.showModal(); if (searchIndex) search(); else loadSearch(); input.focus(); }
 document.querySelector('.search-trigger').addEventListener('click', openSearch);
 document.getElementById('close-search').addEventListener('click', () => dialog.close());
 input.addEventListener('input', search);
 dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
 document.addEventListener('keydown', event => { if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !dialog.open && !event.target.closest('input,textarea,[contenteditable="true"]')) { event.preventDefault(); openSearch(); } });
+document.querySelectorAll('.terminal:not([data-output])').forEach(terminal => {
+  const code = terminal.querySelector('pre code');
+  if (!code) return;
+  const button = document.createElement('button'); button.type = 'button'; button.className = 'copy-code'; button.textContent = '複製'; button.setAttribute('aria-label', '複製此程式碼區塊');
+  const label = terminal.querySelector('.terminal-title,.terminal-label');
+  if (label) label.append(button); else terminal.prepend(button);
+  button.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(code.textContent); button.textContent = '已複製'; }
+    catch { button.textContent = '請手動選取複製'; }
+    setTimeout(() => { button.textContent = '複製'; }, 2200);
+  });
+});

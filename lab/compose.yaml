@@ -1,0 +1,134 @@
+name: sectools-opencti-lab
+services:
+  redis:
+    image: redis:8.10.1
+    volumes: [redisdata:/data]
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.21
+    environment:
+      discovery.type: single-node
+      xpack.ml.enabled: 'false'
+      xpack.security.enabled: 'false'
+      ES_JAVA_OPTS: -Xms2g -Xmx2g
+      path.repo: /snapshots
+    volumes: [esdata:/usr/share/elasticsearch/data, essnapshots:/snapshots]
+    healthcheck:
+      test: [CMD-SHELL, 'curl -fsS "http://localhost:9200/_cluster/health?wait_for_status=yellow" >/dev/null']
+      interval: 10s
+      timeout: 10s
+      retries: 40
+    restart: unless-stopped
+  minio:
+    image: pgsty/silo:RELEASE.2026-11-12T00-00-00Z
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Run init-env.py}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Run init-env.py}
+    volumes: [s3data:/data]
+    healthcheck:
+      test: [CMD, curl, -f, http://localhost:9000/minio/health/live]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  rabbitmq:
+    image: rabbitmq:4.3-management
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?Run init-env.py}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Run init-env.py}
+    volumes: [amqpdata:/var/lib/rabbitmq]
+    healthcheck:
+      test: [CMD, rabbitmq-diagnostics, -q, ping]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+    restart: unless-stopped
+  opencti:
+    image: opencti/platform:${OPENCTI_VERSION:?Run init-env.py}
+    ports: ['127.0.0.1:8080:8080']
+    environment:
+      NODE_OPTIONS: --max-old-space-size=4096
+      APP__PORT: 8080
+      APP__BASE_URL: http://localhost:8080
+      APP__ADMIN__EMAIL: ${OPENCTI_ADMIN_EMAIL}
+      APP__ADMIN__PASSWORD: ${OPENCTI_ADMIN_PASSWORD}
+      APP__ADMIN__TOKEN: ${OPENCTI_ADMIN_TOKEN}
+      APP__ENCRYPTION_KEY: ${OPENCTI_ENCRYPTION_KEY}
+      APP__HEALTH_ACCESS_KEY: ${OPENCTI_HEALTH_KEY}
+      PROVIDERS__LOCAL__STRATEGY: LocalStrategy
+      REDIS__HOSTNAME: redis
+      REDIS__PORT: 6379
+      ELASTICSEARCH__URL: http://elasticsearch:9200
+      ELASTICSEARCH__NUMBER_OF_REPLICAS: 0
+      MINIO__ENDPOINT: minio
+      MINIO__PORT: 9000
+      MINIO__USE_SSL: 'false'
+      MINIO__ACCESS_KEY: ${MINIO_ROOT_USER}
+      MINIO__SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      RABBITMQ__HOSTNAME: rabbitmq
+      RABBITMQ__PORT: 5672
+      RABBITMQ__PORT_MANAGEMENT: 15672
+      RABBITMQ__MANAGEMENT_SSL: 'false'
+      RABBITMQ__USERNAME: ${RABBITMQ_USER}
+      RABBITMQ__PASSWORD: ${RABBITMQ_PASSWORD}
+      SMTP__HOSTNAME: localhost
+      SMTP__PORT: 25
+    depends_on:
+      redis: {condition: service_healthy}
+      elasticsearch: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+      minio: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -qO-, 'http://localhost:8080/health?health_access_key=${OPENCTI_HEALTH_KEY}']
+      interval: 15s
+      timeout: 10s
+      retries: 40
+      start_period: 60s
+    restart: unless-stopped
+  worker:
+    image: opencti/worker:${OPENCTI_VERSION}
+    environment:
+      OPENCTI_URL: http://opencti:8080
+      OPENCTI_TOKEN: ${OPENCTI_ADMIN_TOKEN}
+    depends_on:
+      opencti: {condition: service_healthy}
+    restart: unless-stopped
+  connector-import:
+    image: opencti/connector-import-file-stix:${OPENCTI_VERSION}
+    environment:
+      OPENCTI_URL: http://opencti:8080
+      OPENCTI_TOKEN: ${OPENCTI_ADMIN_TOKEN}
+      CONNECTOR_ID: ${IMPORT_CONNECTOR_ID}
+      CONNECTOR_TYPE: INTERNAL_IMPORT_FILE
+      CONNECTOR_NAME: SecTools Lab Import STIX
+      CONNECTOR_SCOPE: application/json
+      CONNECTOR_AUTO: 'true'
+      CONNECTOR_VALIDATE_BEFORE_IMPORT: 'true'
+    depends_on:
+      opencti: {condition: service_healthy}
+    restart: unless-stopped
+  connector-export:
+    image: opencti/connector-export-file-stix:${OPENCTI_VERSION}
+    environment:
+      OPENCTI_URL: http://opencti:8080
+      OPENCTI_TOKEN: ${OPENCTI_ADMIN_TOKEN}
+      CONNECTOR_ID: ${EXPORT_CONNECTOR_ID}
+      CONNECTOR_TYPE: INTERNAL_EXPORT_FILE
+      CONNECTOR_NAME: SecTools Lab Export STIX
+      CONNECTOR_SCOPE: application/json
+    depends_on:
+      opencti: {condition: service_healthy}
+    restart: unless-stopped
+volumes:
+  redisdata:
+  esdata:
+  essnapshots:
+  s3data:
+  amqpdata:

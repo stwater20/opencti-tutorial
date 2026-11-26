@@ -1,0 +1,64 @@
+<section id="analysis-start" class="article-section">
+<div class="section-kicker">讓資料走到決策那一步</div>
+<h2>OpenCTI 情資分析工作流：ATT&amp;CK 對照、調查與報表分享。</h2>
+<p>資料進來了，關係也連好了，接著要做什麼？本章帶你把一份報告整理成可以交給 SOC、事件應變或主管閱讀的成果：設定分析問題、沿圖譜找證據、對照 ATT&amp;CK，最後交付含限制與下一步的摘要。重點不是把圖畫滿，而是讓收件人知道這份分析能支持哪個決策。</p>
+<p>功能說明已對照官方文件；下列 SecTools Lab 情境、調查紀錄與交付模板均為原創教學設計，不是實際威脅事件或平台驗證輸出。部分進階圖表、分享或報表能力可能受版本、授權與權限限制，請先確認自己的環境。</p>
+</section>
+<section id="analysis-question" class="article-section">
+<h2>先寫問題，才知道什麼時候該停。</h2>
+<p>從「研究 Demo Intrusion Set」開始，很快就會失去邊界。我們把它縮小成：「這份教學報告支持哪些關係？如果要把其中的網域交給 SOC 調查，還需要補上哪些資訊？」這樣一來，每次展開圖譜，都能問自己：這一步有沒有幫忙回答問題？</p>
+<div class="terminal"><div class="terminal-title">分析工作單 · 可自行複製到筆記，非指令輸出</div><pre><code>問題：login.example 是否有足夠脈絡，值得交給 SOC 調查？
+資料範圍：SecTools Lab 教學報告及其收錄物件
+已知：報告記錄該網域；沒有真實連線證據
+待補：觀察時間、來源可信度、與活動的具體關係
+停止條件：能提出有依據的下一步，並列出仍未確認的部分
+交付對象：教學情境中的值班分析師</code></pre></div>
+<p>這份工作單也能避免一個常見陷阱：因為找到更多資料，便以為自己更接近答案。十份互相轉載的文章，可能仍只代表一個原始來源。新增材料時，請記錄它是獨立觀察、引用轉述，還是分析推論。</p>
+</section>
+<section id="analysis-pivot" class="article-section">
+<h2>沿著關係查下去，每次只展開一個理由。</h2>
+<p>OpenCTI 的 Investigation 可從少量物件開始，逐步擴展相鄰關係。實際入口與工具列依版本調整；操作原則是先加入與問題直接相關的物件，再檢視關係，不要一開始就把整個知識庫塞進畫面。<a href="https://docs.opencti.io/latest/usage/pivoting/">官方調查與樞紐分析說明</a></p>
+<ol class="steps"><li><h3>由報告出發</h3><p>先確認這次分析的報告與發布日期，讀完描述，列出它實際收錄哪些物件。共同出現只表示共享報告脈絡，不自動證明兩物件之間的用途關係。</p></li><li><h3>打開待查物件</h3><p>檢查 login.example 的來源、說明與相關分析。若資料庫裡另有同值網域，先辨認它是否就是同一物件，以及不同來源各自宣稱了什麼。</p></li><li><h3>檢查一層關係</h3><p>逐一確認來源、目標、類型、時間和描述。對推論結果保留推論身分，不因它出現在畫面上，就改寫成直接觀測。</p></li><li><h3>記下支持與反對證據</h3><p>若只找到教學報告本身，結論就是「尚無額外證據」。不要用相似名稱、同一個服務供應商或同一個 ATT&amp;CK 手法，單獨證明活動屬於同一個攻擊者。</p></li></ol>
+<p>圖譜適合看連結，清單適合核對欄位。若畫面上的點太多，回到原始問題收斂範圍；更漂亮的佈局不會替你增加證據。<a href="https://docs.opencti.io/latest/usage/graphs/">官方圖譜說明</a></p>
+</section>
+<section id="analysis-attack" class="article-section">
+<h2>ATT&amp;CK 對照：先描述行為，再選技術編號。</h2>
+<p>不要看到「釣魚」兩字就選所有相關技術。先寫原始材料實際描述的行為，再讀 MITRE 定義確認。例如材料若明確描述以電子郵件惡意附件嘗試取得初始存取權，可檢查 T1566.001 Spearphishing Attachment；若是誘導點擊連結，應另查 T1566.002，而非把附件與連結混為一談。<a href="https://attack.mitre.org/techniques/T1566/001/">MITRE T1566.001</a>、<a href="https://attack.mitre.org/techniques/T1566/002/">MITRE T1566.002</a></p>
+<p>目前的 SecTools Lab 原始情境沒有交代郵件附件、連結或執行行為，因此還不能完成上述具體對照。這不是教材漏寫，而是要練習尊重證據邊界。若要延伸演練，請新增一段清楚標為「教學補充假設」的材料，再說明為什麼選擇某個技術。</p>
+<div class="table-wrap"><table><thead><tr><th>欄位</th><th>你需要留下的內容</th></tr></thead><tbody><tr><td>原始行為</td><td>用一句話描述來源真正說了什麼，不先塞入技術名稱。</td></tr><tr><td>對照候選</td><td>技術編號、名稱、使用的 ATT&amp;CK 版本或查閱日期。</td></tr><tr><td>支持理由</td><td>哪一段描述符合定義；是否有更精確的子技術。</td></tr><tr><td>限制</td><td>缺少哪些證據，哪些行為尚未觀察到。</td></tr><tr><td>防禦問題</td><td>自己的環境是否有對應資料源，能否檢查該行為。</td></tr></tbody></table></div>
+<p>ATT&amp;CK 對照能提供共同語言，但技術被標記不代表組織已有偵測能力。從「報告提到這個技術」到「我們能偵測它」，中間還有資料收集、規則品質、測試與回應流程。</p>
+</section>
+<section id="analysis-delivery" class="article-section">
+<h2>一份讓人願意讀完的分析，要先給結論。</h2>
+<p>值班同事通常沒有時間先讀完整張圖。請把重點放在第一段，再依序交代證據、限制與下一步。下面的模板可以直接改成自己的分析筆記，但必須用真實可核對的資料取代教學內容。</p>
+<div class="terminal"><div class="terminal-title">SecTools Lab 分析交付示意</div><pre><code>結論：目前僅有教學報告記錄 login.example，不能據此判定惡意。
+
+依據：
+- 報告明確記錄該網域，但未提供真實連線或樣本證據。
+- Demo Intrusion Set uses Demo Malware 是教材設定的假設。
+
+限制：
+- 網域用途、活動時間與真實影響範圍均未確認。
+- 沒有足夠描述可對照特定 ATT&amp;CK 子技術。
+
+下一步：
+- 在真實案件中，先向來源取得觀察時間與支持材料。
+- 取得授權且具備足夠脈絡後，再規劃內部紀錄查詢。
+
+分享範圍：公開虛構教材；不得當作真實威脅通報。</code></pre></div>
+<p>一份好的交付還會註明負責人、更新日期與重新檢視條件。例如「取得新的觀察紀錄後重新評估」，比「持續關注」更容易執行。若材料不足，清楚交代缺口也是成果；分析不必每次都導向封鎖或重大事件。</p>
+</section>
+<section id="analysis-dashboards" class="article-section">
+<h2>儀表板要回答問題，別只展示數量。</h2>
+<p>OpenCTI 的自訂儀表板可以組合小工具與時間範圍。先寫下你希望圖表回答的問題，再選資料與顯示形式。<a href="https://docs.opencti.io/latest/usage/dashboards/">官方自訂儀表板</a></p>
+<p>我們建議先做三個簡單視角：近期需要人工複核的報告、缺少來源說明的教學資料，以及等待補證據的分析項目。若所需欄位不能直接用小工具篩選，就先用人工清單，不必為了做出圖表而改變問題。每張圖都註明統計對象、時間欄位、篩選條件與更新時間。</p>
+<p>尤其要區分「本週匯入了多少報告」與「本週發生了多少活動」。同一份報告可能被不同來源引用，資料量也受到 Connector 排程影響；把匯入尖峰解讀成威脅升高，容易誤導決策。</p>
+</section>
+<section id="analysis-sharing" class="article-section">
+<h2>分享前，重新看一次收件人會看到什麼。</h2>
+<p>匯出前先確認格式、物件範圍與標記限制。OpenCTI 的匯出設定區分要納入內容的最大標記與匯出檔案自身的標記；格式與可用能力取決於環境配置，Fintel 範本屬進階授權功能。<a href="https://docs.opencti.io/latest/usage/export/">官方手動匯出說明</a></p>
+<p>本練習請只匯出 SecTools Lab 虛構資料，然後實際開啟檔案核對：是否包含預期物件、關係是否保留、作者與說明是否足夠、是否混入其他案件。匯出成功的通知不等於內容已審查完成。</p>
+<p>公開儀表板則是另一種分享機制。官方文件說明它是特定時間點的快照，可以讓平台外的人查看；不能把公開連結誤認為只有內部帳號能看。<a href="https://docs.opencti.io/latest/usage/dashboards-share/">官方公開儀表板說明</a>。若只是內部協作，先用合適的存取控制完成需求，不必直接公開。</p>
+<p>本章的驗收成果是一份有問題、有證據、有保留意見、有下一步的分析摘要，以及一份經檢查的分享產物。能做到這裡，你已經把「整理資料」往前推成「支持判斷」。</p>
+<aside class="inline-promo"><div><h3>讓資安閱讀，成為你的分析練習。</h3><p>到 SecTools.tw 繼續探索事件與工具文章。每次閱讀時，多問一句：「這個結論的證據是什麼？對我的環境有何意義？」</p><a href="https://sectools.tw/?utm_source=opencti-tutorial&amp;utm_medium=referral&amp;utm_campaign=opencti-handbook&amp;utm_content=chapter-analysis-workflow">前往 SecTools.tw 繼續探索</a></div></aside>
+</section>

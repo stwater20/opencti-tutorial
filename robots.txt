@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /content/
+Disallow: /scripts/
+Disallow: /verification/
+Sitemap: https://octi-zh.sectools.tw/sitemap.xml
