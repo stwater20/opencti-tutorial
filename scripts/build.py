@@ -38,6 +38,7 @@ for i,c in enumerate(CHAPTERS):
     path=ROOT/'content'/f'{c["slug"]}.html'
     if not path.exists(): raise SystemExit(f'Missing {path}')
     body=path.read_text()
+    body=re.sub(r'\{\{evidence:([a-z-]+\.txt)\}\}',lambda m:escape((ROOT/'verification'/m.group(1)).read_text()),body)
     body=re.sub(r'<section(?![^>]*class=)', '<section class="article-section"',body)
     headings=re.findall(r'<section[^>]*id="([^"]+)"[^>]*>[\s\S]*?<h2[^>]*>([\s\S]*?)</h2>',body)
     toc=''.join(f'<a href="#{id}">{escape(plain(title))}</a>' for id,title in headings)

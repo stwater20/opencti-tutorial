@@ -1,0 +1,6 @@
+PASS fixture: valid STIX 2.1; fictional reserved .example domain
+PASS uploaded STIX file to platform import area
+PASS connector -> queue -> worker: imported report can be queried
+PASS new work complete without errors; old report cannot satisfy this run
+PASS imported observable: connector-check.example
+RESULT {"report_id": "48518c75-6bab-4433-9530-5a3748e105b3", "uploaded_file": "import/global/sectools-connector-732da3c34214.json"}

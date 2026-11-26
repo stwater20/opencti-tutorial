@@ -1,0 +1,4 @@
+PASS export request: new connector work requested
+PASS export connector: fresh work completed without errors
+PASS S3 file download: STIX report and uses relationship verified
+RESULT {"objects": 6, "bytes": 4367}

@@ -1,0 +1,39 @@
+{
+  "type": "bundle",
+  "id": "bundle--b2bea1a4-7752-4ab5-9af2-c96ad2cb561e",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--6494538f-b825-4a13-b6ed-5330e9261745",
+      "created": "2026-11-27T00:00:00.000Z",
+      "modified": "2026-11-27T00:00:00.000Z",
+      "name": "SecTools Lab",
+      "identity_class": "organization",
+      "description": "Fictional training organization."
+    },
+    {
+      "type": "domain-name",
+      "spec_version": "2.1",
+      "id": "domain-name--80045241-a6a1-5a4d-b381-c7c52718be7f",
+      "value": "connector-check.example"
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--0946b7fe-a732-4299-8295-1e52eddd1559",
+      "created": "2026-11-27T00:00:00.000Z",
+      "modified": "2026-11-27T00:00:00.000Z",
+      "name": "SecTools Lab — Connector 匯入驗證",
+      "description": "Fictional connector pipeline test only. Not a threat feed. Domain purpose is unknown.",
+      "report_types": [
+        "threat-report"
+      ],
+      "published": "2026-11-27T00:00:00.000Z",
+      "created_by_ref": "identity--6494538f-b825-4a13-b6ed-5330e9261745",
+      "object_refs": [
+        "domain-name--80045241-a6a1-5a4d-b381-c7c52718be7f"
+      ]
+    }
+  ]
+}

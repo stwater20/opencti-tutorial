@@ -1,0 +1,7 @@
+PASS authenticated GraphQL: OpenCTI 7.261124.0
+PASS write/read: report + intrusion set + malware + domain + uses relationship
+PASS relationship direction: Demo Intrusion Set --uses--> Demo Malware
+PASS rerun: report identity remains stable
+PASS STIX export: report and uses relationship present; objects=6
+PASS connector registration: import + export
+RESULT {"report_id": "9f445790-c6d8-494c-8c1f-3aa59ac9b6c9", "relationship_id": "0f5aef70-75a4-4293-9d1a-e544a1a16c9b", "export_objects": 6}

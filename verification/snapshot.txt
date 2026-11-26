@@ -1,0 +1,12 @@
+SecTools Lab｜Elasticsearch 元件 Snapshot / Restore 演練
+範圍：單一獨立教學索引；不包含 OpenCTI 平台資料、附件或完整災難復原。
+行為：建立／保留教學索引、快照與新還原索引；不刪除資料、不停止服務。
+SNAPSHOT=sectools-drill-20261126-194410-271159-9f7155c0
+RESTORED_INDEX=sectools-drill-restored-20261126-194410-271159-9f7155c0
+PASS｜來源索引僅含一筆已核對的教學標記文件。
+PASS｜fs 儲存庫 /snapshots 已註冊且可用。
+PASS｜Snapshot SUCCESS；只包含教學索引，未包含 global state。
+PASS｜已還原至全新索引；文件內容完全相同，文件數為 1。
+PASS｜Elasticsearch 元件還原演練完成。
+驗證邊界：沒有驗證 OpenCTI 索引、S3 附件、帳號權限、跨版本相容性或整套 DR。
+所有教學索引與快照均保留；相同主機的具名 Volume 不是異地備份。

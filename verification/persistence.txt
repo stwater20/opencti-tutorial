@@ -1,0 +1,2 @@
+PASS read-only persistence: report, domain and uses relationship survive restart
+PASS no create/update operation was used to satisfy this check

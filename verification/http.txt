@@ -1,0 +1,3 @@
+PASS homepage: HTTP 200
+PASS administrator password authentication: accepted; session value hidden
+PASS authenticated cookie session: admin / 7.261124.0

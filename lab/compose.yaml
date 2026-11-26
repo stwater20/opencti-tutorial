@@ -52,11 +52,11 @@ services:
     restart: unless-stopped
   opencti:
     image: opencti/platform:${OPENCTI_VERSION:?Run init-env.py}
-    ports: ['127.0.0.1:8080:8080']
+    ports: ['127.0.0.1:18080:8080']
     environment:
       NODE_OPTIONS: --max-old-space-size=4096
       APP__PORT: 8080
-      APP__BASE_URL: http://localhost:8080
+      APP__BASE_URL: http://localhost:18080
       APP__ADMIN__EMAIL: ${OPENCTI_ADMIN_EMAIL}
       APP__ADMIN__PASSWORD: ${OPENCTI_ADMIN_PASSWORD}
       APP__ADMIN__TOKEN: ${OPENCTI_ADMIN_TOKEN}
@@ -110,7 +110,7 @@ services:
       CONNECTOR_NAME: SecTools Lab Import STIX
       CONNECTOR_SCOPE: application/json
       CONNECTOR_AUTO: 'true'
-      CONNECTOR_VALIDATE_BEFORE_IMPORT: 'true'
+      CONNECTOR_VALIDATE_BEFORE_IMPORT: 'false' # Lab fixture only; see verification chapter for draft review
     depends_on:
       opencti: {condition: service_healthy}
     restart: unless-stopped

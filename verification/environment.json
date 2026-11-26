@@ -1,0 +1,69 @@
+{
+  "tested_date": "2026-11-27",
+  "timezone": "Asia/Taipei",
+  "platform_version": "7.261124.0",
+  "host_architecture": "arm64",
+  "docker_engine": "29.5.2",
+  "docker_compose": "5.6.1",
+  "vm_cpus": 6,
+  "vm_memory_bytes": 16734167040,
+  "host_port": 18080,
+  "images": [
+    {
+      "image": "redis:8.10.1",
+      "architecture": "arm64",
+      "digests": [
+        "redis@sha256:8a1efc5f479551822b47424ccae982026b633f28818eab0387348120a61e10e2"
+      ]
+    },
+    {
+      "image": "docker.elastic.co/elasticsearch/elasticsearch:8.19.21",
+      "architecture": "arm64",
+      "digests": [
+        "docker.elastic.co/elasticsearch/elasticsearch@sha256:cbf5cd6cfe5532a9c02d510c66d238bf329cd51fe3d57170a2a880aca7d47419"
+      ]
+    },
+    {
+      "image": "pgsty/silo:RELEASE.2026-11-12T00-00-00Z",
+      "architecture": "arm64",
+      "digests": [
+        "pgsty/silo@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329"
+      ]
+    },
+    {
+      "image": "rabbitmq:4.3-management",
+      "architecture": "arm64",
+      "digests": [
+        "rabbitmq@sha256:2831d9a97da910ec16d131abbb205f02e49933985af9d3d1521d257b17bfeb8c"
+      ]
+    },
+    {
+      "image": "opencti/platform:7.261124.0",
+      "architecture": "arm64",
+      "digests": [
+        "opencti/platform@sha256:5e7301b0215b6ef8febce4cc590a994a9c1b2faa508096c9962776600fbd3fce"
+      ]
+    },
+    {
+      "image": "opencti/worker:7.261124.0",
+      "architecture": "arm64",
+      "digests": [
+        "opencti/worker@sha256:d2a2075180574e8fa18172b95c43afd7f9d6feaaa6f65ed959aac033e2509e16"
+      ]
+    },
+    {
+      "image": "opencti/connector-import-file-stix:7.261124.0",
+      "architecture": "arm64",
+      "digests": [
+        "opencti/connector-import-file-stix@sha256:3dd571ff082efe8b706520edf37f22d435b5c6f93ea22558f53df93c6c5f9ee8"
+      ]
+    },
+    {
+      "image": "opencti/connector-export-file-stix:7.261124.0",
+      "architecture": "arm64",
+      "digests": [
+        "opencti/connector-export-file-stix@sha256:53a2536e843a417ff08f8d019a05740437829cdd51511343579617cfa57ce67b"
+      ]
+    }
+  ]
+}

@@ -388,3 +388,17 @@ article p, article li, article td, .chapter-card, .chapter-pagination a { overfl
 .chapter-card small,.chapter-card .chapter-number,.chapter-pagination small,
 .references li>span,.site-footer small,.site-footer p:last-child,
 article p.caption,.glossary dt span,.sidebar-note p { color: #526f83; }
+/* Second review: homepage reading rhythm and chapter navigation at all widths. */
+.home-intro,.home-catalogue{padding:64px 5.4%;max-width:1250px;margin:0 auto}.home-intro>p{max-width:760px;font-size:1.0625rem;line-height:1.95;color:#486678}.home-catalogue{padding-top:18px}.home-catalogue>p{font-size:1rem;line-height:1.9;color:#486678;max-width:760px}.learning-paths strong{display:block;font-size:1rem;line-height:1.7;margin-bottom:9px;color:#27617f}.learning-paths span{display:block;font-size:.875rem;line-height:1.8;color:#5c7a8e}.card-read{font-size:.875rem;color:#00668f;font-weight:650}.chapter-toc{display:block}
+@media(max-width:1250px){.chapter-toc{display:block;position:static;order:-1;max-height:260px;overflow:auto;margin:28px 0 0;padding:20px;background:#f4faff;border:1px solid #d8e9f3;border-radius:10px}.chapter-toc .reading-progress{display:none}}
+@media(max-width:720px){.home-intro,.home-catalogue{padding:38px 24px}.home-catalogue{padding-top:5px}.home-intro h2{font-size:1.6rem}.home-intro>p{font-size:1rem}.chapter-toc{max-height:230px}}
+/* Integration review: the TOC inherits .on-this-page; remove its legacy link gaps. */
+.chapter-toc>a { margin: 0; font-size: .875rem; }
+.chapter-toc>.nav-label { display: block; margin: 0 0 12px; }
+.site-footer .maintenance>p { margin: 9px 0; }
+.site-footer .maintenance>.version-badge { margin-top: 7px; }
+/* Keep the handbook/platform version pair visible on the homepage at narrow widths. */
+@media (max-width:1250px) {
+  .intro-strip { flex-wrap: wrap; }
+  .intro-strip>span:nth-child(2) { display: block; font-size: .75rem; }
+}

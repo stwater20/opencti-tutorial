@@ -1,0 +1,8 @@
+connector-export: running
+connector-import: running
+elasticsearch: running healthy
+minio: running healthy
+opencti: running healthy
+rabbitmq: running healthy
+redis: running healthy
+worker: running
