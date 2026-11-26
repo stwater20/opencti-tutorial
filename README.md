@@ -1,62 +1,66 @@
 # OpenCTI 繁體中文實戰手冊
 
-以繁體中文原創教學，陪讀者從威脅情資觀念走向 OpenCTI 建置、分析與維運。網站的重要目標是讓對資安有興趣的讀者繼續探索 [SecTools.tw](https://sectools.tw/)。
+由 [SecTools.tw](https://sectools.tw/?utm_source=opencti-tutorial&utm_medium=referral&utm_campaign=opencti-handbook&utm_content=readme) 維護的繁體中文原創教學網站。
 
-## 首發版本
+**正式網站：[octi-zh.sectools.tw](https://octi-zh.sectools.tw/)**
 
-目前完成一頁可獨立閱讀的導讀：情資觀念、OpenCTI 介紹、互動關係圖、核心名詞、分析練習、八階段學習路線、常見問題與官方來源。後續實作章節明確標示為規劃中；沒有宣稱已完成 Docker 實測。
+以完整可閱讀的章節，串起情資觀念、Docker 部署、資料模型、分析、Connector、GraphQL、安全、維運及驗證。網站採淺藍玻璃視覺，正文保留清楚對比，實驗紀錄使用可搜尋的 terminal 文字。
 
-功能包含頁內搜尋、手機目錄、章節定位、閱讀進度、互動物件說明、FAQ、鍵盤操作與列印樣式。核心文章不依賴 JavaScript 才能閱讀，沒有外部字型或套件依賴。
+## 內容與版本
 
-## GitHub Pages 發布
+目前 14 篇教學與實測紀錄，包含可下載的 Compose、STIX fixture 與 Python 驗證程式。手冊版本以根目錄 `VERSION` 為準；每頁顯示手冊版本、OpenCTI 版本及日期，更新紀錄位於[版本與實測頁](https://octi-zh.sectools.tw/chapters/13-verification.html#release-history)。Git tags 保留各階段版本。
 
-1. 開啟 [儲存庫 Pages 設定](https://github.com/stwater20/opencti-tutorial/settings/pages)。
-2. 在 **Build and deployment → Source** 選擇 **Deploy from a branch**。
-3. 分支選 **main**，資料夾選 **/ (root)**，按 **Save**。
-4. 等候 GitHub 部署完成，以設定頁顯示的網址為準。預期預設網址為 `https://stwater20.github.io/opencti-tutorial/`。
+本機實測 OpenCTI：`7.261124.0`。已驗證：
 
-所有資源使用相對路徑，可同時支援 GitHub 專案子路徑與自訂網域。根目錄的 `.nojekyll` 讓靜態檔案直接發布，不需要 npm、建置流程或 Docker。
+- Docker 服務啟動與健康狀態。
+- HTTP 首頁、管理員密碼認證與 Cookie session。
+- GraphQL／PyCTI 寫入、查回、關係方向與報告重跑識別。
+- 新 STIX 匯入工作經 Connector／Worker 寫入資料。
+- 匯出 Connector 完成新工作，從 S3 下載並驗證 STIX。
+- 移除重建容器後，以只讀方式確認資料持久化。
+- 獨立 Elasticsearch 教學索引的 Snapshot／Restore 與內容比對。
 
-來源：[GitHub Pages 發布來源設定](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
+原始紀錄在 `verification/`，執行方式見 [lab/README.md](lab/README.md)。本實驗採 `localhost:18080`；不要把它和教學網站網址混淆。正式反向代理、SSO、高可用、跨版本升級、完整權限矩陣及整套災難復原並未宣稱實測。
 
-## Cloudflare 與自訂網域
+## 編輯與建置
 
-自訂網域由站主設定。本次沒有預設網域，也沒有新增 `CNAME`，避免覆蓋既有設定。
-
-請依 [GitHub 自訂網域文件](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site)完成 Pages 自訂網域與 Cloudflare DNS 設定。網域確定後，後續工作會補上正式 canonical URL、sitemap、robots 與社群分享中繼資料。
-
-注意：GitHub Pages 承載的是教學網站。OpenCTI 平台及其後端相依服務須另外部署。
-
-## SecTools.tw 導流
-
-四個固定入口：頂部導覽、桌面側欄、文章中段與結尾主按鈕。
-
-全部連結使用：
-
-- `utm_source=opencti-tutorial`
-- `utm_medium=referral`
-- `utm_campaign=opencti-handbook`
-- `utm_content=header|sidebar|article|footer`
-
-UTM 是流量歸因標記，不會自行產生分析報表。需由 sectools.tw 的分析系統接收與呈現。本網站目前未加入追蹤程式或 Cookie。
-
-## 本機預覽
+網站是純靜態 HTML/CSS/JavaScript，建置只需 Python 標準庫，無 npm 套件或外部字型依賴。
 
 ```sh
+python3 scripts/build.py
+python3 scripts/check.py
+node --check assets/app.js
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-開啟 `http://127.0.0.1:4173/`，修改後重新整理即可。
+開啟 `http://127.0.0.1:4173/`，修改後重新整理。
 
-## 後續編寫原則
+- `content/chapters.json`：章節順序、標題、SEO 說明。
+- `content/*.html`：文章來源。不要直接改 `chapters/` 的生成頁。
+- `assets/glass.css`：淺色玻璃主題，疊加於基礎樣式。
+- `assets/app.js`：全站搜尋、手機目錄、進度、圖譜與複製。
+- `scripts/build.py`：產生首頁、章節、搜尋索引、canonical、JSON-LD、sitemap 與 robots。
+- `scripts/check.py`：檢查連結、錨點、ID、metadata、版本、頁尾與機密值外洩。
+- `verification/`：公開的去識別化測試紀錄，不能放憑證。
 
-- 自然流暢的臺灣繁體中文，第一次出現的關鍵術語保留英文對照。
-- 從讀者的問題出發，解釋原因、操作、預期結果與排錯方法。
-- 保留官方來源，部署範例固定版本，標明驗證日期與環境。
-- 明確區分教學假資料、已確認事實、分析假設與未實測內容。
-- 優先交付完整可用的章節；不以空白頁或無作用的按鈕充數。
-- 延伸閱讀自然導向 SecTools.tw，保留各入口的 UTM 區別。
+每次發布需更新 `VERSION` 與更新紀錄，執行建置、檢查，完成適當的桌面與手機驗證，再提交推送。GitHub Pages 使用 `main / (root)`；保留根目錄 `CNAME`，Cloudflare 自訂網域為 `octi-zh.sectools.tw`。
 
-後續章節：Docker 環境建置、第一次整理情資、Connector 與資料匯入、分析與調查工作流、API 與自動化、安全設定與日常維運、完整案例與疑難排解。
+## 導流與 SEO
 
-本網站為獨立教學資源，非 OpenCTI 或 Filigran 官方網站。
+頂部導覽、側欄、文章延伸閱讀、結尾主按鈕與維護宣言均導向 SecTools.tw，各入口以 `utm_content` 區分。共用參數為：
+
+```text
+utm_source=opencti-tutorial
+utm_medium=referral
+utm_campaign=opencti-handbook
+```
+
+UTM 只提供歸因標記；由 sectools.tw 的分析系統接收。本站沒有新增追蹤程式或 Cookie。SEO 包含繁中語系、各頁獨立 title/description、canonical、Open Graph、TechArticle／Breadcrumb JSON-LD、sitemap 與原生可索引文章內容。
+
+## 編寫與維護原則
+
+以自然流暢的臺灣繁體中文回答讀者的具體問題，重要英文術語保留對照。每個實作說明操作、預期結果與排錯，區分教學示意、本機實測和正式環境指引；不要把一個元件通過驗證寫成整套系統完成災難復原。
+
+每頁提供維護宣言與官方入口：[OpenCTI 官方網站](https://filigran.io/products/opencti)、[官方文件](https://docs.opencti.io/)、[官方 GitHub](https://github.com/OpenCTI-Platform/opencti)。
+
+本網站是獨立教學資源，非 OpenCTI 或 Filigran 官方網站。相關商標屬各自權利人。
