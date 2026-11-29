@@ -1,0 +1,15 @@
+RUN ece7e6e59586 UTC 2026-11-29T11:09:13.195164+00:00
+PASS live introspection: OpenCTI 7.261124.0; mapper/Draft mutations and Domain-Name attributes available
+PASS CSV conversion: header skipped; two Domain-Name values; column B descriptions retained
+ARTIFACT csv_mapper {"id": "40d5b7e9-a9f6-42ce-a232-0de81ae9e786", "name": "SecTools Lab CSV API ece7e6e59586", "errors": null}
+PASS JSON conversion: $.items[*], identifier $.id, relative $.domain/$.note; two correct objects
+ARTIFACT json_mapper {"id": "43a63bfa-afcc-4993-9dae-d8ea61a47fa5", "name": "SecTools Lab JSON API ece7e6e59586", "errors": null}
+PASS conversion-only checks did not create any test observables in main
+PASS CSV uploaded; requested explicit createDraftAndAskJobImport
+ARTIFACT draft {"id": "06ab86e2-d3f7-44af-b3c0-a2189d3dda9d", "name": "import/global/sectools-mapper-ece7e6e59586.csv", "draft_status": "open", "processingCount": 0, "objectsCount": {"totalCount": 2, "observablesCount": 2}, "works": [{"id": "work_d336676c-4ee5-4257-96ff-b2a86688d4af_2026-11-29T11:09:13.441Z", "status": "complete", "errors": []}]}
+PASS draft isolation: both exact values/descriptions in draft; neither visible in main
+ARTIFACT validation_work {"id": "work_c194e700-afb6-4c4e-ad1b-d4a00590e735_2026-11-29T11:09:15.645Z", "status": "progress"}
+PASS approved draft: validation work complete without errors; status validated
+PASS main read-back: two exact Domain-Name values and descriptions; JSON test objects remain absent
+RESULT {"run_id": "ece7e6e59586", "version": "7.261124.0", "csv_mapper_id": "40d5b7e9-a9f6-42ce-a232-0de81ae9e786", "json_mapper_id": "43a63bfa-afcc-4993-9dae-d8ea61a47fa5", "draft_id": "06ab86e2-d3f7-44af-b3c0-a2189d3dda9d", "file_id": "import/global/sectools-mapper-ece7e6e59586.csv", "observables": [{"id": "e583ff13-eaf5-4f91-8635-8c6b679d8b7f", "entity_type": "Domain-Name", "observable_value": "csv-mapper-ece7e6e59586.example", "x_opencti_description": "SecTools Lab API CSV first row / ece7e6e59586"}, {"id": "57996a2a-f0a8-49dc-b665-57cf8aade4c1", "entity_type": "Domain-Name", "observable_value": "csv-control-ece7e6e59586.example", "x_opencti_description": "SecTools Lab API CSV second row / ece7e6e59586"}]}
+LIMITS API-only; no browser file picker; no JSON feed HTTP/pagination; no EE features; no data deleted

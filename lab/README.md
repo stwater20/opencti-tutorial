@@ -60,6 +60,18 @@ python3 snapshot-drill.py
 
 正式備份還須涵蓋 OpenCTI 索引、S3 附件、服務狀態、設定與密鑰，完成一致性及整套還原演練；本測試沒有聲稱驗證這些範圍。
 
+## Mapper 與草稿隔離驗證
+
+在儲存庫根目錄執行（本節命令與前面 lab 目錄命令不同）：
+
+```sh
+docker --context colima-opencti-tutorial compose -f lab/compose.yaml exec -T worker python < lab/mapper-check.py
+```
+
+腳本以本機固定版本 API 測試 CSV／JSON 轉換，以及 CSV → 草稿 → 核准 → 主知識區讀回。每次建立唯一後綴的兩個 Mapper、CSV 檔案、草稿與兩筆 `.example` 網域，全部保留供檢查，不自動刪除。JSON 僅驗證轉換，未測 Feed 輪詢。實際輸出在 `verification/mapper.txt`，不等同整條瀏覽器匯入流程通過。
+
+第 16 章的本機 Feed 素材伺服器位於 [fixtures/serve.py](fixtures/serve.py)，使用方式與驗證範圍見 [fixtures/README.md](fixtures/README.md)。
+
 ## 收尾
 
 ```sh

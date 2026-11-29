@@ -1,0 +1,31 @@
+Local fixture HTTP verification — observed run
+UTC: 2026-11-29T11:10:20.463562+00:00
+Command: python3 lab/fixtures/check.py
+Exit code: 0
+Python: 3.9.6
+serve.py SHA256: 3ee2e1742f6217e24cf70fb4724331b36a5032a59c2ad06bf173b63ad0991e30
+PASS: serve.py exactly matches the HTML-decoded chapter block (+ final newline).
+Listener: http://127.0.0.1:52436 (temporary; random available port)
+PASS: CSV header, two rows, source notes, MIME and byte length.
+PASS: JSON items, stable source IDs and domain values.
+PASS: RSS 2.0, one item, GUID/link/description and fresh UTC pubDate.
+PASS: local article response (RSS Docker hostname not dereferenced).
+PASS: offset default/0/1/2/99/-1; invalid offset=400; unknown/traversal=404.
+PASS: CSV file edit is visible without restarting the fixture.
+PASS: HTTP checks: 14
+CLEANUP: test subprocess stopped; temporary sample files removed on exit.
+SCOPE: local Python HTTP fixture only. Default 0.0.0.0:8090 constructor was intercepted
+and bound to 127.0.0.1 with an OS-assigned port; request handler/source content unchanged.
+NOT VERIFIED: Docker networking, fixture hostname resolution, OpenCTI Feed Verify/ingestion,
+mappers, workers, scheduler, draft/knowledge writes, or OpenCTI offset state progression.
+No Docker services, images, networks or existing platform data were changed.
+
+Execution note: the initial sandbox attempt could not bind a local socket
+(PermissionError: Operation not permitted). The successful run above used an
+approved sandbox escalation for this loopback-only temporary test.
+
+繁體中文驗證說明：
+這次只驗證第 16 章 Python 素材伺服器的 HTTP 回應與來源程式一致性。
+測試使用原程式的完整副本，只由測試包裝器將監聽位址限制為 127.0.0.1。
+兩筆教學網域、RSS、offset 回應與 CSV 更新均通過；測試子程序已關閉。
+未修改 Compose，未執行任何 Docker 操作，也未宣稱 OpenCTI Feed 匯入成功。

@@ -74,6 +74,27 @@
       "width": 1280,
       "height": 720,
       "sha256": "934ecec9081ffe58376fabb6517f1a166b5f233da8444fae764cb7a956eb5a85"
+    },
+    {
+      "file": "opencti-csv-mapper.jpg",
+      "title": "CSV Mapper 欄位對應",
+      "width": 1280,
+      "height": 720,
+      "sha256": "ec30da6fa01d7206364a0dc7bfd743c6c2a0acdef7a0caaef4d1d8451072c6a1"
+    },
+    {
+      "file": "opencti-draft-validated.jpg",
+      "title": "草稿核准與兩筆可觀測資料",
+      "width": 1280,
+      "height": 720,
+      "sha256": "2613729a0f81b7b2af3e3ff52ceb25680033bc9bb6d4056d43e8ba822371858c"
+    },
+    {
+      "file": "opencti-ee-boundary.jpg",
+      "title": "企業版授權限制提示",
+      "width": 1280,
+      "height": 720,
+      "sha256": "4a4170e9b790937d4c62f05a213b9169a466f3beb03eb6b7a2ee052b0cbcb164"
     }
   ]
 }
