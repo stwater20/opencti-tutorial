@@ -1,7 +1,7 @@
 [
   {
     "slug": "00-introduction",
-    "title": "OpenCTI 入門：從零散線索到威脅情資",
+    "title": "OpenCTI 是什麼？威脅情資入門與學習路線",
     "short": "從這裡開始",
     "group": "理解",
     "description": "先理解威脅情資的價值、OpenCTI 的角色、知識圖譜與關鍵術語，再用一個小練習建立可追溯的分析思路。"
@@ -15,7 +15,7 @@
   },
   {
     "slug": "02-docker",
-    "title": "OpenCTI Docker 安裝教學：固定版本的實驗環境",
+    "title": "OpenCTI Docker 安裝教學：從 Compose 到啟動驗收",
     "short": "Docker 安裝與啟動",
     "group": "建置",
     "description": "使用 Docker Compose 部署 OpenCTI 7.261124.0，產生專屬密鑰、確認依賴服務、啟動平台並保留資料。"
@@ -99,7 +99,7 @@
   },
   {
     "slug": "14-exploration",
-    "title": "OpenCTI 知識探索：搜尋、篩選、PIR 與圖譜調查",
+    "title": "OpenCTI 搜尋與調查教學：篩選、PIR 與知識圖譜",
     "short": "搜尋、PIR 與知識探索",
     "group": "進階分析",
     "description": "用具體問題選擇搜尋範圍、日期與篩選，理解各類物件入口、巢狀資料、圖譜與 PIR，留下可重現的調查路線。",
@@ -115,7 +115,7 @@
   },
   {
     "slug": "16-ingestion-workbench",
-    "title": "OpenCTI 資料攝取：Feed、Mapper、草稿與 Workbench",
+    "title": "OpenCTI 匯入教學：CSV、JSON Mapper、Feed 與草稿審核",
     "short": "Feed、Mapper 與草稿審核",
     "group": "進階整合",
     "description": "整理 Streams、TAXII、RSS、CSV、JSON、表單與檔案入口，搭配 Mapper、草稿審核、補充與合併，建立可追查的匯入流程。",
@@ -140,7 +140,7 @@
   {
     "slug": "19-advanced-platform",
     "title": "OpenCTI 進階部署：Integration Manager、叢集與開發",
-    "short": "進階部署與開發導讀",
+    "short": "進階部署與開發實作",
     "group": "進階維運",
     "description": "連結平台背景管理、監控、擴充、Integration Manager、MCP、API 與開發流程，查閱升級遷移及相容性條件。",
     "published": "2026-11-29"

@@ -510,3 +510,19 @@ article p.caption,.glossary dt span,.sidebar-note p { color: #526f83; }
   .image-viewer,.coverage-filter { display: none !important; }
   .coverage-group table { min-width: 0; }
 }
+/* Homepage editorial review: concise H1, balanced wrapping and visible maintainer. */
+.hero { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); }
+.hero-copy { min-width: 0; }
+.hero-copy h1 { text-wrap: balance; }
+.hero-meta a { color: #00678f; font-weight: 600; text-decoration-color: #8cb8ce; text-underline-offset: 4px; }
+.hero-meta a:hover { color: #004d71; text-decoration-color: currentColor; }
+@media (max-width:1250px) {
+  .hero { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); }
+}
+@media (max-width:960px) {
+  .hero { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width:720px) {
+  .hero-copy h1 { font-size: clamp(1.875rem,8.6vw,2.25rem); line-height: 1.45; letter-spacing: -.035em; }
+  .hero-meta { gap: 8px 15px; }
+}

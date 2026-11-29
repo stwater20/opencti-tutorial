@@ -19,8 +19,9 @@
 - 匯出 Connector 完成新工作，從 S3 下載並驗證 STIX。
 - 移除重建容器後，以只讀方式確認資料持久化。
 - 獨立 Elasticsearch 教學索引的 Snapshot／Restore 與內容比對。
+- 全域搜尋、單網域 Investigation、報告 List Widget、RFI 與兩項任務的建立和重新載入。
 
-新增六張實際 UI 截圖存於 `assets/screenshots/`，manifest 記錄版本、擷取日期與 SHA-256；手機可切換原始尺寸。官方功能對照表將 2026-11-29 官方目錄的 159 個文件入口連到本站段落，這是閱讀對照，並非所有功能、參數或企業版功能皆已實測。
+目前十張實際 UI 截圖存於 `assets/screenshots/`，manifest 記錄版本、擷取日期與 SHA-256；手機可切換原始尺寸。官方功能對照表將 2026-11-29 官方目錄的 159 個文件入口連到本站段落，這是閱讀對照，並非所有功能、參數或企業版功能皆已實測。
 
 原始紀錄在 `verification/`，執行方式見 [lab/README.md](lab/README.md)。本實驗採 `localhost:18080`；不要把它和教學網站網址混淆。正式反向代理、SSO、高可用、跨版本升級、完整權限矩陣及整套災難復原並未宣稱實測。
 
@@ -58,7 +59,7 @@ utm_medium=referral
 utm_campaign=opencti-handbook
 ```
 
-UTM 只提供歸因標記；由 sectools.tw 的分析系統接收。本站沒有新增追蹤程式或 Cookie。SEO 包含繁中語系、各頁獨立 title/description、canonical、Open Graph、TechArticle／Breadcrumb JSON-LD、sitemap 與原生可索引文章內容。
+UTM 只提供歸因標記；由 sectools.tw 的分析系統接收。本站沒有新增追蹤程式或 Cookie。首頁以「OpenCTI 教學｜從 Docker 安裝到威脅情資分析」呈現搜尋主題，章節各自描述具體任務；分享預覽採真實圖譜截圖。依 [Google 標題指南](https://developers.google.com/search/docs/appearance/title-link)與[摘要指南](https://developers.google.com/search/docs/appearance/snippet)保持獨特、精簡且符合正文，不承諾收錄時間或排名。SEO 包含繁中語系、各頁獨立 title/description、canonical、Open Graph、TechArticle／Breadcrumb JSON-LD、sitemap 與原生可索引文章內容。
 
 ## 編寫與維護原則
 

@@ -46,6 +46,34 @@
       "width": 1280,
       "height": 720,
       "sha256": "5ea8aac3ff3b444065d10e39d6dfb27accf93575a13e881503eb4d45ad532c61"
+    },
+    {
+      "file": "opencti-search.jpg",
+      "title": "全域搜尋結果",
+      "width": 1280,
+      "height": 720,
+      "sha256": "da2a8f067ad81bed273c63d3aa11729c25c8fbbc2979682b3d1d592de3a6ad7e"
+    },
+    {
+      "file": "opencti-investigation.jpg",
+      "title": "調查工作區保存",
+      "width": 1280,
+      "height": 720,
+      "sha256": "b488071fc5749fee5b6537cc476a52b33e1fbbe1d028bb445a8c4d7c4c169701"
+    },
+    {
+      "file": "opencti-dashboard.jpg",
+      "title": "報告清單儀表板",
+      "width": 1280,
+      "height": 720,
+      "sha256": "52a35c2d465551d8f6f407c69ec79e76428e5154d797677ad699f501c9ce11dc"
+    },
+    {
+      "file": "opencti-case-tasks.jpg",
+      "title": "RFI 案件與任務",
+      "width": 1280,
+      "height": 720,
+      "sha256": "934ecec9081ffe58376fabb6517f1a166b5f233da8444fae764cb7a956eb5a85"
     }
   ]
 }

@@ -44,6 +44,11 @@
           "slug": "11-troubleshooting",
           "label": "疑難排解與查錯清單",
           "anchor": "troubleshooting-access"
+        },
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發實作",
+          "anchor": "advanced-health"
         }
       ],
       "verification": "未逐項實測；已驗證流程另列於第 13 章"
@@ -73,7 +78,7 @@
         },
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-health"
         }
       ],
@@ -130,7 +135,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-mcp"
         }
       ],
@@ -143,7 +148,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-composer"
         }
       ],
@@ -156,7 +161,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-composer"
         }
       ],
@@ -169,7 +174,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-composer"
         }
       ],
@@ -182,7 +187,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-composer-network"
         }
       ],
@@ -195,7 +200,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-composer-network"
         }
       ],
@@ -208,7 +213,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-composer"
         }
       ],
@@ -221,7 +226,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-composer"
         }
       ],
@@ -234,7 +239,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-composer-network"
         }
       ],
@@ -247,7 +252,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-composer-network"
         }
       ],
@@ -273,7 +278,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-managers"
         }
       ],
@@ -299,7 +304,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-health"
         }
       ],
@@ -312,7 +317,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-cluster"
         }
       ],
@@ -325,7 +330,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-storage-rate"
         }
       ],
@@ -338,7 +343,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-map-ai"
         }
       ],
@@ -351,7 +356,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-map-ai"
         }
       ],
@@ -364,7 +369,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-storage-rate"
         }
       ],
@@ -390,7 +395,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-migration"
         }
       ],
@@ -403,7 +408,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-migration"
         }
       ],
@@ -416,7 +421,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-migration"
         }
       ],
@@ -429,7 +434,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-migration"
         }
       ],
@@ -442,7 +447,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-migration"
         }
       ],
@@ -455,7 +460,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-migration"
         }
       ],
@@ -468,7 +473,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-migration"
         }
       ],
@@ -481,7 +486,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-migration"
         }
       ],
@@ -494,7 +499,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-migration"
         }
       ],
@@ -2032,7 +2037,7 @@
         },
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-reference"
         }
       ],
@@ -2055,7 +2060,7 @@
         },
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-reference"
         }
       ],
@@ -2068,7 +2073,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-reference"
         }
       ],
@@ -2081,7 +2086,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-health"
         }
       ],
@@ -2094,7 +2099,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-fips"
         }
       ],
@@ -2107,7 +2112,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-development"
         }
       ],
@@ -2120,7 +2125,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-development"
         }
       ],
@@ -2133,7 +2138,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-reference"
         }
       ],
@@ -2151,7 +2156,7 @@
         },
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-reference"
         }
       ],
@@ -2169,7 +2174,7 @@
         },
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-reference"
         }
       ],
@@ -2182,7 +2187,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-development"
         }
       ],
@@ -2195,7 +2200,7 @@
       "chapters": [
         {
           "slug": "19-advanced-platform",
-          "label": "進階部署與開發導讀",
+          "label": "進階部署與開發實作",
           "anchor": "advanced-development"
         }
       ],
