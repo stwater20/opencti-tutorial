@@ -144,6 +144,41 @@
       "width": 1280,
       "height": 720,
       "sha256": "0cfd28ea3a07ffc6698e36c0401272c8c86f540f359f2b32806b18b951f388d3"
+    },
+    {
+      "file": "saved-filter.jpg",
+      "title": "保存與重載後的報告篩選",
+      "width": 1280,
+      "height": 720,
+      "sha256": "3d410fb3a0302d5e691a97fc15e4f2e629d56ab2e7814f736a532741c33df735"
+    },
+    {
+      "file": "inference-explanation.jpg",
+      "title": "推論關係與來源圖解",
+      "width": 1280,
+      "height": 720,
+      "sha256": "3d9e354e8b8f770ba6d07750a3cf45f89f1395e2d6a0427987804504ed328a27"
+    },
+    {
+      "file": "merge-history.jpg",
+      "title": "合併後的物件歷程",
+      "width": 1280,
+      "height": 720,
+      "sha256": "84933b5c8204bd465e4d98bf8425973bbab59b81c88fd3d5606d842fa0fc0877"
+    },
+    {
+      "file": "manual-coverage.jpg",
+      "title": "手動涵蓋紀錄的虛構評分",
+      "width": 1280,
+      "height": 720,
+      "sha256": "ed3c3fa09a7c85f6cb26a4e7c3f1a40f9d3125162349e088559374d10181305c"
+    },
+    {
+      "file": "form-approved-report.jpg",
+      "title": "表單草稿核准後的報告",
+      "width": 1280,
+      "height": 720,
+      "sha256": "94cc1ec7820e3e20f056e997c8a6ff73b4c7c71f481c2e22c452d2af29072570"
     }
   ]
 }

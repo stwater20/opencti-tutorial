@@ -1,0 +1,61 @@
+RUN a7064780ed8a UTC 2026-11-29T11:53:08.613706+00:00
+PASS isolated endpoint and pinned version 7.261124.0
+ARTIFACT form {"id": "367d071b-4ceb-4abe-aae2-1218eaf74638", "name": "SecTools Lab intake a7064780ed8a"}
+PASS missing Report name rejected by explicit required-field validation
+ARTIFACT submission {"success": true, "entityId": "d36b8e99-5456-4496-a16a-adf144c26794", "bundleId": "bundle--18b96b44-9bae-4300-8645-6df63b585290", "message": "Form submitted successfully and sent for processing"}
+RUN 8a3ea9ae07e0 UTC 2026-11-29T11:54:32+00:00
+PASS isolated endpoint and pinned version 7.261124.0
+ARTIFACT form {"id": "f3fe8f92-6fa8-4dc3-acef-10971ccf95c3", "name": "SecTools Lab intake 8a3ea9ae07e0"}
+PASS missing Report name rejected explicitly; matching main Reports and Drafts unchanged
+ARTIFACT submission {"success": true, "entityId": "71950896-3d9a-4c95-b323-3fa669764511", "bundleId": "bundle--600e579b-60c4-47de-94b9-f950feef3e58", "message": "Form submitted successfully and sent for processing"}
+PASS draft isolation: exact Report name/description present in draft; main search empty
+ARTIFACT draft {"id": "71950896-3d9a-4c95-b323-3fa669764511", "name": "SecTools Lab intake draft 8a3ea9ae07e0", "draft_status": "open", "processingCount": 0, "objectsCount": {"totalCount": 1}, "works": []}
+OBSERVED Form draft may expose no works; readiness verified by processingCount=0 and exact entity read-back
+ARTIFACT approval_work {"id": "work_c194e700-afb6-4c4e-ad1b-d4a00590e735_2026-11-29T11:55:12.904Z", "status": "progress"}
+FAIL AssertionError at script line 118
+CLEANUP own Form inactive; no knowledge objects removed
+FAIL RuntimeError at script line 52
+CLEANUP own Form inactive; no knowledge objects removed
+RUN 27dabb9d5675 UTC 2026-11-29T11:56:04+00:00
+PASS isolated endpoint and pinned version 7.261124.0
+ARTIFACT form {"id": "3b21b11b-29f0-476a-96a2-b52ed38d3647", "name": "SecTools Lab intake 27dabb9d5675"}
+PASS missing Report name rejected explicitly; matching main Reports and Drafts unchanged
+ARTIFACT submission {"success": true, "entityId": "4586c337-568d-4916-9650-23dbfa5fb99b", "bundleId": "bundle--3ff26612-3165-4b7d-9337-731563776282", "message": "Form submitted successfully and sent for processing"}
+PASS draft isolation: exact Report name/description present in draft; main search empty
+ARTIFACT draft {"id": "4586c337-568d-4916-9650-23dbfa5fb99b", "name": "SecTools Lab intake draft 27dabb9d5675", "draft_status": "open", "processingCount": 0, "objectsCount": {"totalCount": 1}, "works": []}
+OBSERVED Form draft may expose no works; readiness verified by processingCount=0 and exact entity read-back
+ARTIFACT approval_work {"id": "work_c194e700-afb6-4c4e-ad1b-d4a00590e735_2026-11-29T11:56:12.779Z", "status": "progress"}
+PASS approval: work complete without errors; draft validated; same STIX standard_id and exact fields in main
+ARTIFACT draft_report {"id": "cbb3ba47-337c-4dd6-8654-d1a8b08b3db0", "standard_id": "report--6456d5c5-486a-5e29-a7bd-9cccd6d2e9ef", "entity_type": "Report", "name": "SecTools Lab Form Report 27dabb9d5675", "description": "Fictional source intake: login.example; purpose unknown; verify original records.", "published": "2026-11-29T11:56:04.000Z"}
+ARTIFACT published_report {"id": "3ccfda76-a3b8-414a-b8ee-ed561ed633fe", "standard_id": "report--6456d5c5-486a-5e29-a7bd-9cccd6d2e9ef", "name": "SecTools Lab Form Report 27dabb9d5675", "description": "Fictional source intake: login.example; purpose unknown; verify original records.", "published": "2026-11-29T11:56:04.000Z"}
+FAIL RuntimeError at script line 40
+CLEANUP own Form inactive; no knowledge objects removed
+RUN 9fd7c58e1ca7 UTC 2026-11-29T11:56:54+00:00
+PASS isolated endpoint and pinned version 7.261124.0
+ARTIFACT form {"id": "ce53472d-1528-4c1e-adc9-c77e1cb1f920", "name": "SecTools Lab intake 9fd7c58e1ca7"}
+PASS missing Report name rejected explicitly; matching main Reports and Drafts unchanged
+ARTIFACT submission {"success": true, "entityId": "4fdc5908-2d71-4016-ba0a-d5abfc33574e", "bundleId": "bundle--bd51c36a-946a-4294-aadd-0f8e584f8f67", "message": "Form submitted successfully and sent for processing"}
+PASS draft isolation: exact Report name/description present in draft; main search empty
+ARTIFACT draft {"id": "4fdc5908-2d71-4016-ba0a-d5abfc33574e", "name": "SecTools Lab intake draft 9fd7c58e1ca7", "draft_status": "open", "processingCount": 0, "objectsCount": {"totalCount": 1}, "works": []}
+OBSERVED Form draft may expose no works; readiness verified by processingCount=0 and exact entity read-back
+ARTIFACT approval_work {"id": "work_c194e700-afb6-4c4e-ad1b-d4a00590e735_2026-11-29T11:57:11.179Z", "status": "progress"}
+PASS approval: work complete without errors; draft validated; same STIX standard_id and exact fields in main
+ARTIFACT draft_report {"id": "8fbbb0fb-6a25-4783-a68b-8c0c1724688f", "standard_id": "report--8808e7c9-24fa-55a8-8585-197763f31444", "entity_type": "Report", "name": "SecTools Lab Form Report 9fd7c58e1ca7", "description": "Fictional source intake: login.example; purpose unknown; verify original records.", "published": "2026-11-29T11:56:54.000Z"}
+ARTIFACT published_report {"id": "5c469a50-52b1-44e0-b523-2632967d5edf", "standard_id": "report--8808e7c9-24fa-55a8-8585-197763f31444", "name": "SecTools Lab Form Report 9fd7c58e1ca7", "description": "Fictional source intake: login.example; purpose unknown; verify original records.", "published": "2026-11-29T11:56:54.000Z"}
+ARTIFACT merge_before {"objects": [{"id": "aa92a3f4-6d42-45f6-8c64-71c5b8438aa1", "name": "SecTools Lab Merge A 9fd7c58e1ca7", "description": "Fictional merge exercise. Secondary note deliberately copied before merge: verify source.", "aliases": ["sectools-merge-alias-A-9fd7c58e1ca7"]}, {"id": "c652f601-a10f-48a8-b055-f0cc54a4afa6", "name": "SecTools Lab Merge B 9fd7c58e1ca7", "description": "Fictional exercise only; verify source.", "aliases": ["sectools-merge-alias-B-9fd7c58e1ca7"]}, {"id": "6341e043-d4e5-4cc1-9fbf-18502b5298d5", "name": "SecTools Lab Merge control 9fd7c58e1ca7", "description": "Fictional exercise only; verify source.", "aliases": ["sectools-merge-alias-control-9fd7c58e1ca7"]}], "relationship": {"id": "369e9213-110b-4f88-b379-48b948d71284", "relationship_type": "related-to", "fromId": "c652f601-a10f-48a8-b055-f0cc54a4afa6", "toId": "6341e043-d4e5-4cc1-9fbf-18502b5298d5"}, "report": {"id": "bd138ec2-a11f-4fc4-98fc-ce0d740d8b0e", "name": "SecTools Lab Merge container 9fd7c58e1ca7", "objects": {"edges": [{"node": {"id": "c652f601-a10f-48a8-b055-f0cc54a4afa6"}}]}}}
+PASS merge: primary ID/name/description retained; secondary name and alias preserved
+PASS merge: original relationship now points from primary; Report references primary; control unchanged
+ARTIFACT merge_after {"primary": {"id": "aa92a3f4-6d42-45f6-8c64-71c5b8438aa1", "name": "SecTools Lab Merge A 9fd7c58e1ca7", "description": "Fictional merge exercise. Secondary note deliberately copied before merge: verify source.", "aliases": ["sectools-merge-alias-A-9fd7c58e1ca7", "sectools-merge-alias-B-9fd7c58e1ca7", "SecTools Lab Merge B 9fd7c58e1ca7"]}, "readback": {"stixCoreRelationship": {"id": "369e9213-110b-4f88-b379-48b948d71284", "fromId": "aa92a3f4-6d42-45f6-8c64-71c5b8438aa1", "toId": "6341e043-d4e5-4cc1-9fbf-18502b5298d5"}, "report": {"id": "bd138ec2-a11f-4fc4-98fc-ce0d740d8b0e", "objects": {"edges": [{"node": {"id": "aa92a3f4-6d42-45f6-8c64-71c5b8438aa1"}}]}}, "malware": {"id": "6341e043-d4e5-4cc1-9fbf-18502b5298d5", "name": "SecTools Lab Merge control 9fd7c58e1ca7", "description": "Fictional exercise only; verify source.", "aliases": ["sectools-merge-alias-control-9fd7c58e1ca7"]}, "secondary": null}}
+LIMIT API-only: no UI clicks, restricted submitter RBAC, additional form entities, global workflows or production data tested
+RESULT PASS Form -> Draft -> approval and two fictional objects merged; evidence objects retained
+CLEANUP RUN 9fd7c58e1ca7 own Form inactive; no knowledge objects removed
+
+EDITORIAL EXECUTION NOTES 2026-11-29 UTC
+Final complete run: 9fd7c58e1ca7, docker exec exit code 0. Prior attempts remain verbatim.
+a7064780ed8a: first draft readiness incorrectly required non-empty completed works; timed out, own form deactivated, draft retained unapproved.
+8a3ea9ae07e0: approval completed, but a strict internal-ID equality assertion failed; Draft and main IDs differ. Fixed to compare standard_id and exact fields.
+27dabb9d5675: Form flow passed; relationship preparation query selected union fields incorrectly. Fixed to use fromId/toId. No merge occurred in this attempt.
+The first two runs briefly overlapped in this append-only log; the unprefixed timeout failure/cleanup belongs to a7064780ed8a. No global settings changed.
+9fd7c58e1ca7: required-name rejection preserved matching Reports/Drafts; draft isolation; completed approval work; standard_id/fields; merge primary/aliases/relationship/container/control/secondary-null all passed.
+READ-ONLY CLEANUP AUDIT 2026-11-29: all four attempted Forms inactive; no mutations in this audit
+[{"id": "367d071b-4ceb-4abe-aae2-1218eaf74638", "name": "SecTools Lab intake a7064780ed8a", "active": false}, {"id": "f3fe8f92-6fa8-4dc3-acef-10971ccf95c3", "name": "SecTools Lab intake 8a3ea9ae07e0", "active": false}, {"id": "ce53472d-1528-4c1e-adc9-c77e1cb1f920", "name": "SecTools Lab intake 9fd7c58e1ca7", "active": false}, {"id": "3b21b11b-29f0-476a-96a2-b52ed38d3647", "name": "SecTools Lab intake 27dabb9d5675", "active": false}]

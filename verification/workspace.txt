@@ -1,0 +1,19 @@
+RUN 3f25306821a6 UTC 2026-11-29T11:55:37.143210+00:00
+PASS API connected: OpenCTI 7.261124.0
+OBSERVE Task workflow (read-only): {"entitySettingByType": {"id": "7b6a6751-bc46-42f2-909e-d78be78e090d", "target_type": "Task", "workflow_configuration": true, "workflow_id": null, "workflow_published_version_id": null}, "subType": {"id": "Task", "workflowEnabled": false, "statuses": []}, "workflowDefinition": null}
+PASS manual Coverage created one local result linked to the exact Report; auto enrichment disabled
+ARTIFACT initial manual coverage {"id": "e74e069f-0a44-43fd-bb01-8379051500f4", "name": "SecTools Lab fictional manual coverage 3f25306821a6", "auto_enrichment_disable": true, "objectCovered": {"id": "4508d1c1-845b-47a9-89a9-a4289a0801e3"}, "coverage_information": [{"coverage_name": "detection", "coverage_score": 60}, {"coverage_name": "prevention", "coverage_score": 20}], "results": [{"id": "8501c12a-1272-4dfa-acda-eb2378696c47", "name": "Result of SecTools Lab fictional manual coverage 3f25306821a6", "resultOf": {"id": "e74e069f-0a44-43fd-bb01-8379051500f4"}, "coverage_information": [{"coverage_name": "detection", "coverage_score": 60}, {"coverage_name": "prevention", "coverage_score": 20}]}]}
+PASS has-covered relationship points from Result to selected Attack Pattern; unselected control absent; fictional scores retained
+PASS negative relation: direct Result has-covered Domain-Name rejected by this version
+PASS result edit persisted; parent summary reflects revised fictional 80/40 scores
+ARTIFACT final manual coverage {"id": "e74e069f-0a44-43fd-bb01-8379051500f4", "name": "SecTools Lab fictional manual coverage 3f25306821a6", "auto_enrichment_disable": true, "objectCovered": {"id": "4508d1c1-845b-47a9-89a9-a4289a0801e3"}, "coverage_information": [{"coverage_name": "detection", "coverage_score": 80}, {"coverage_name": "prevention", "coverage_score": 40}], "results": [{"id": "8501c12a-1272-4dfa-acda-eb2378696c47", "name": "Result of SecTools Lab fictional manual coverage 3f25306821a6", "resultOf": {"id": "e74e069f-0a44-43fd-bb01-8379051500f4"}, "coverage_information": [{"coverage_name": "detection", "coverage_score": 80}, {"coverage_name": "prevention", "coverage_score": 40}]}]}
+ARTIFACT has-covered f1279266-b078-41f0-8bd8-665752923258; selected Attack Pattern 1f1eb871-bc40-4911-b695-f5e2cbd348f1; control Attack Pattern 70cc0ce4-6407-4a20-a4eb-07c1767d671d
+LIMIT manual scores verify storage and association only; no OpenAEV, sensor, endpoint or real defense effectiveness test
+PASS Custom View create/export/import/fresh readback: one Number widget preserved; both disabled and non-default; prior Report views unchanged
+ARTIFACT custom views {"source": "69dea361-5835-4ef2-bb05-34b8f79a6d0b", "imported": "307ca060-e39d-4b8b-96c0-a9f98f3a575c", "widget": "1a6aed55-4141-4d06-a526-802a4b3ee432", "enabled": false, "default": false}
+PASS negative Custom View edit: Dashboard variable widget rejected by platform
+PASS rejected edit left saved manifest and disabled/non-default state intact
+LIMIT Custom View enabled tabs, current-entity filters, preview and visual rendering were not tested
+PASS Task type settings, statuses and workflow definition unchanged
+LIMIT Task workflow transitions were not tested; enabling them changes the whole Task type
+PASS no enabled Custom View, default-tab change, enrichment request or external assessment created

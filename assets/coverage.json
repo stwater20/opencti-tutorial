@@ -1058,6 +1058,11 @@
           "slug": "16-ingestion-workbench",
           "label": "Feed、Mapper 與草稿審核",
           "anchor": "ingestion-enrich-merge"
+        },
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-exclusion-verification"
         }
       ],
       "verification": "未逐項實測；已驗證流程另列於第 13 章"
@@ -1246,6 +1251,11 @@
       "title": "Entities workflow",
       "zh": "實體工作流程",
       "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "儀表板、案件與通知",
+          "anchor": "workspace-cases"
+        },
         {
           "slug": "17-automation-sharing",
           "label": "Playbook、自動化與分享",

@@ -2,7 +2,7 @@
 <div class="section-kicker">把分析交給團隊，也讓工作有下文</div>
 <h2>OpenCTI 儀表板與案件管理：從每日檢視到通知、任務與防禦驗證。</h2>
 <p>資料找到了，團隊接下來怎麼使用？本章以 SecTools Lab 的教學報告為起點，做出能核對的儀表板，把未知問題放入案件，再透過通知與任務追蹤進度。最後認識 Security Coverage：讓「看過威脅」進一步連到「我們測過哪些防禦能力」。</p>
-<div class="note"><strong>功能文件與實測證據分開閱讀。</strong><p>本章依 2026 年 11 月 29 日查閱的官方 latest 文件編寫。已在本機 UI 驗證 Dashboard 的 List／Number、Text 變數、Preset 切換與重載，以及 RFI 與任務保存；另以 API 驗證站內通知、背景批次與資料一致性 dry run。各段分開說明證據來源，未列出的延伸流程仍待驗收。Variables、Custom Views 等能力請比對你安裝的版本；Activity &amp; history 統計角度屬企業版（EE）。OpenAEV 需要另外部署與整合，不會因 OpenCTI 成功啟動就自動可用。</p></div>
+<div class="note"><strong>功能文件與實測證據分開閱讀。</strong><p>本章依 2026 年 11 月 29 日查閱的官方 latest 文件編寫。已在本機 UI 驗證 Dashboard 的 List／Number、Text 變數、Preset 切換與重載，以及 RFI 與任務保存；另以 API 驗證站內通知、背景批次、資料一致性 dry run、停用 Custom View 的配置搬移，以及手動 Security Coverage 的資料關聯。Coverage 分數是明確標註的虛構測試值，沒有執行真實防禦評估。各段說明證據來源，未列出的延伸流程仍待驗收。Activity &amp; history 統計角度屬企業版（EE）；OpenAEV 需要另外部署與整合，不會因 OpenCTI 成功啟動就自動可用。</p></div>
 <h3>準備一套可以持續交接的練習成果</h3>
 <p>先完成第十四章的報告查詢，使用能建立儀表板與編輯教學資料的帳號。沒有管理權限仍可讀取流程，但不要把無權操作記成產品故障。</p>
 <ol class="steps"><li><p>打開既有 SecTools Lab 報告、login.example 與 uses 關係，確認是上一章使用的同一組資料。</p></li><li><p>在 Reports 清除搜尋與臨時篩選，記錄目前可見報告與筆數，作為第一個 List 元件的對照基準；本次先不限制作者。</p></li><li><p>第一個清單練習先讓 Relative time、Start date、End date 保持空白，依 created_at 平台建立時間排序；日期區間留到後面的進階練習；本機元件日期選單沒有 published，不以發布時間解讀 created_at。</p></li><li><p>搜尋是否已有「SecTools Lab｜每日報告檢視」與「SecTools Lab｜確認網域觀察來源與用途」，有就延續，不另建同名成果。</p></li><li><p>為本章建立驗收紀錄，分開填入設定、結果、權限與尚未測試項目；只有實際收到通知或完成任務才記錄成功。</p></li></ol>
@@ -83,7 +83,28 @@
 <p>Dashboard 從工作問題出發，Custom View 則把元件放進特定實體類型的詳細頁。適合讓分析師每次打開 Report 或 Intrusion Set，都看到一致的摘要，不用另外切換到獨立儀表板。</p>
 <p>具備 Manage customization 能力的管理者，可依官方路徑進入 Settings → Customization → Entity types，選擇類型後管理 Custom Views。先做一個非預設的報告檢視，加入簡單元件，再用預覽切換兩份報告，確認結果真的隨目前實體改變，測完才考慮設為預設入口。</p>
 <p>關鍵是保留預先設定的「目前實體」篩選脈絡。若改成固定報告 ID，往後打開每份報告都可能看到同一份資料。Custom Views 也不能直接承接 Dashboard variables；匯入帶有此類變數的元件有對應限制。需要通用情境切換時用 Dashboard，需要隨實體切換時用 Custom View，維護起來會清楚許多。<a href="https://docs.opencti.io/latest/usage/custom-views/">官方 Custom Views 設定、預覽與匯入</a></p>
-<h3>實作：為 Report 加一個非預設的情境檢視</h3>
+<h3>Docker 實測：先把配置完整搬過去，再談啟用</h3>
+<p>這輪已在社群版完成 <strong>建立 → 匯出 → 匯入 → 重新讀回</strong>。來源與副本始終停用、不是預設頁籤；它們只在 Report 類型的設定清單中保留，沒有改變任何既有報告的入口。這是一條配置驗證流程，尚未驗證瀏覽器呈現、Preview data 或 current entity 動態切換。</p>
+<ol class="steps">
+<li><p>完成第 2 章 Docker lab，從專案根目錄執行下方 <a href="../lab/workspace-check.py" download>workspace-check.py</a>。腳本一次建立本節停用檢視與後文手動 Coverage 樣本；已執行過就沿用該次 RUN，不必每節各跑一次。</p></li>
+<li><p>記下輸出的 RUN。本次成功輪次為 <code>3f25306821a6</code>；在 Settings → Customization → Entity types → Report → Custom Views 搜尋 <code>SecTools Lab disabled view</code> 與該 RUN，找到來源檢視。</p></li>
+<li><p>核對 enabled = false、default = false。腳本配置一個 Number 元件，固定篩選 Entity type = Report、Name 等於本輪新建報告名稱；這個固定範圍用來驗收搬移前後一致，並不是可直接啟用給所有 Report 使用的情境檢視。</p></li>
+<li><p>腳本匯出 <code>type: custom-view</code> 的設定，再用另一個名稱匯入。找到 <code>SecTools Lab imported disabled view</code>，確認它取得不同 ID、仍指定 Report 類型，元件標題、篩選與版面配置都與來源相同。</p></li>
+<li><p>腳本分別用兩個 ID 重新查詢，確認保存後配置仍一致，並比對執行前已有的 Report 檢視，保證沒有覆寫原設定。</p></li>
+<li><p>最後做負向測試：把來源 Number 的名稱條件改成 Dashboard variable 引用。平台拒絕這次更新；再讀回確認原 manifest、停用狀態與非預設設定都沒有改變。這證明「Dashboard 元件能用」不代表可以原封不動搬進 Custom View。</p></li>
+</ol>
+<div class="terminal"><div class="terminal-title">專案根目錄 · 重跑本機 API 配置與手動 Coverage 實驗</div><pre><code>docker --context colima-opencti-tutorial compose -f lab/compose.yaml \
+  exec -T worker python &lt; lab/workspace-check.py</code></pre></div>
+<div class="terminal" data-output data-kind="verified"><div class="terminal-title">本次實測摘要 · 停用檢視，沒有變更預設頁籤</div><pre><code>source: 69dea361-5835-4ef2-bb05-34b8f79a6d0b
+imported: 307ca060-e39d-4b8b-96c0-a9f98f3a575c
+enabled: false
+default: false
+create → export → import → fresh readback: PASS
+Dashboard variable widget: rejected
+saved manifest after rejection: unchanged</code></pre></div>
+<p><strong>排錯：</strong>頁籤沒有出現在一般 Report 詳細頁，是本輪刻意停用的結果。若匯入失敗，先確認檔案是 Custom View 匯出格式，以及元件是否引用 Dashboard variables；不要先把它設成 default 嘗試修復。GraphQL 的 manifest 是編碼後的配置，請用腳本產生，不把畫面上看見的一段 JSON 直接當成欄位值。</p>
+<p><strong>收尾：</strong>保留兩份停用設定供核對即可。若接著要練習真正的情境頁籤，另建一份檢視，依下方步驟配置目前實體的動態條件，完成預覽與不同報告的對照後再啟用。</p>
+<h3>延伸 UI 練習：為 Report 加一個非預設的情境檢視，尚未實測</h3>
 <p>需要 Manage customization。準備至少一份既有教學報告；若只有一份，先驗證單一預覽，跨報告切換留待有第二份真實資料時。</p>
 <ol class="steps"><li><p>依 Settings → Customization → Entity types → Report → Custom Views 開啟設定，按 Add a custom view。</p></li><li><p>Name 填「SecTools Lab 練習檢視」，描述填測試用途；不要啟用 Set as default custom view，先建立一般頁籤。</p></li><li><p>新增簡單 List Widget，保留預設的 current entity 動態篩選，再加入需要的物件類型限制，不把目前報告 ID 寫死。</p></li><li><p>在預覽選擇器選教學報告，觀察 Preview data；若另有不同內容的報告，切換一次確認元件反映各自收錄資料。</p></li><li><p>確認設定後啟用檢視，再從一般報告頁開啟對應頁籤，核對它和設定預覽的內容。</p></li><li><p>若要練習搬移，先 Export，再以 Import a custom view 匯入副本；確認匯入後為 disabled、non-default，再檢查設定，不立即取代現有入口。</p></li></ol>
 <p><strong>完成時核對：</strong>一般報告頁能開啟新頁籤，且動態篩選指向目前報告，不是固定顯示第一份報告。</p>
@@ -114,6 +135,10 @@
 <p><strong>完成時核對：</strong>本機重新載入後仍保留兩項任務，證明案件內建立任務與保存成功。此實驗環境未設定 Task workflow，任務狀態為 Disabled，RFI 狀態為 Unknown；沒有驗證指派、截止日、任務完成或案件結案。</p>
 <p><strong>欄位驗證差異：</strong>建立 RFI 時曾嘗試將 Confidence 從預設值改為 50，但 Overview 顯示 Not Specified。這代表本次沒有證明信心值成功保存；後續需另查表單輸入與讀回結果，不能把它記成「信心 50 已驗收」。</p>
 <p><strong>卡住時先查：</strong>案件中找不到任務時，先核對是從該案件的 Add a task to this container 建立，再重新載入。Disabled 不是任務已完成；先由管理者確認工作流程與狀態設定，才進行狀態轉換練習。</p>
+<h3>為什麼沒有直接替這兩項 Task 開啟工作流程？</h3>
+<p>本輪 API 盤點發現，Task 類型的 <code>workflow_configuration</code> 為 true，但 <code>workflow_id</code>、<code>workflow_published_version_id</code> 與 workflow definition 都是空值，statuses 也是空清單；實際 <code>workflowEnabled</code> 仍為 false。可配置工作流程，與已經有可用工作流程，是兩件不同的事。</p>
+<p>設定作用於整個 Task 類型，並非只替目前案件裡的一項任務開關。建立狀態、設定流程或發布版本，都可能影響其他 Task 的可用操作；只把一個布林值切回原值，也不能保證已轉換的任務狀態跟著還原。因此本次只讀盤點，並在其他實驗結束後比對設定、狀態與定義完全相同。<strong>Task 狀態轉換仍列為未實測</strong>，不把 Disabled 改寫成完成。</p>
+<p>團隊要正式導入時，先另備可還原的練習環境，保存 Task 類型設定、狀態模板、流程定義與現有任務狀態，再設計建立、處理、完成及退回路徑。若已有已發布版本，可以評估恢復該版本；本機連已發布版本都沒有，不能把「恢復已發布」當成現成回復方案。<a href="https://docs.opencti.io/latest/usage/workflows/">官方工作流程與指派說明</a>。</p>
 <p><strong>練習收尾：</strong>保留這個 RFI 與兩項任務，下一段直接延續它們。重做時先搜尋既有名稱，避免再次建立相同案件或任務。</p>
 <figure class="screenshot-figure"><a class="screenshot-link" href="../assets/screenshots/opencti-case-tasks.jpg" target="_blank" rel="noopener" aria-label="放大截圖：RFI 內保存的兩項任務"><img src="../assets/screenshots/opencti-case-tasks.jpg" alt="RFI 案件 Overview 下方的 Tasks 區域保留整理證據缺口與核對報告來源兩項任務，截止日與負責人尚未設定。" width="1280" height="720" loading="lazy" decoding="async"><span class="screenshot-zoom">放大檢視</span></a><figcaption><strong>案件內的兩項任務已保存</strong>重新載入後仍可看到「整理證據缺口」與「核對報告來源」。負責人與截止日欄位留空，任務尚未具備可操作的工作流程；這張圖證明建立與保存，不代表任務已完成。<small>本機實際畫面 · OpenCTI 7.261124.0 · 2026-11-29</small></figcaption></figure>
 <h3>延伸練習：補齊脈絡、指派與交付內容，尚待實測</h3>
@@ -214,16 +239,44 @@ Control: batch-2 does not have the label</code></pre></div>
 # {"operation_name": "caseSensitiveDuplicatedId"}</code></pre></div>
 </section>
 <section id="workspace-coverage" class="article-section">
-<h2>Security Coverage：把防禦測試結果接回情資。</h2>
-<p>在報告或相關威脅脈絡下，Security Coverage 可記錄防禦評估，入口位於 Analyses 的對應區域。沒有 OpenAEV 時，可以選手動輸入，記錄實際完成的偵測、預防或弱點評估；自動模式則需要 OpenAEV 與其 Enrichment Connector 正確整合，結果頁也有 OpenAEV 版本要求。</p>
-<p>先準備一份真實測試紀錄，寫清測試日期、範圍、方法與結果，再決定哪些指標能填入。若目前只有本手冊的虛構報告，尚未執行防禦測試，就保留為設計練習，不要填上 100 分假裝通過。人工輸入的分數代表輸入者的評估，不會自行產生驗證證據。</p>
-<p>自動整合後，也要分辨「成功產生測試情境」「完成執行」與「取得有效結果」。沒有適用的測試內容或資產，可能需要補齊設定後重新評估；有一筆 Coverage 不能推出所有相關技術都能被阻擋。本手冊未部署 OpenAEV，這部分僅提供導讀與驗收方向。<a href="https://docs.opencti.io/latest/usage/security-coverage/">官方手動與 OpenAEV 自動 Security Coverage</a></p>
-<h3>實作：把評估設定與真實測試結果分開</h3>
-<p>準備教學報告，以及一份可追溯的防禦測試紀錄；沒有實測紀錄時只能走到表單檢查，不能填寫虛構分數。自動模式另需 OpenAEV 與 Coverage Connector。</p>
-<ol class="steps"><li><p>從教學報告的相應入口開啟 Add Security Coverage，或從 Analyses → Security Coverages 建立並選定此報告，核對關聯對象。</p></li><li><p>選 Manual Input，查看需要評估的 detection、prevention 或 vulnerabilities 指標，只選自己實際測量的項目。</p></li><li><p>依測試紀錄填入結果，並留下日期、範圍與方法的可追溯說明；沒有證據就取消建立，將驗收結果寫為「表單已檢查，未建立評分」。</p></li><li><p>有真實紀錄且完成保存時，重新開啟 Coverage 核對分數與關聯報告，確認讀者能辨識這是手動評估。</p></li><li><p>若要走自動模式，在本手冊使用的 OpenCTI 7.261124.0 先到 Integrations 確認 OpenAEV Coverage enrichment connector 可用；官方文件此處仍使用舊入口名稱 Data → Ingestion。確認整合後再選 Automated using Enrichment，並檢查 work 狀態，不能只看 Coverage 物件已建立。</p></li><li><p>取得自動結果後，核對 OpenAEV 的執行範圍與有效結果；缺少可用測試內容或資產時，補齊後重試。未部署 OpenAEV 的環境在此前置檢查停止。</p></li></ol>
-<p><strong>完成時核對：</strong>手動評估能追溯到實測紀錄；自動評估必須同時有有效執行與回傳結果。本手冊當前未部署 OpenAEV，不把表單可開啟算成測試完成。</p>
-<p><strong>卡住時先查：</strong>自動選項不出現時先查 Connector 整合，Result 頁差異再查 OpenAEV 版本；空結果或 placeholder 不應改填為零風險。</p>
-<p><strong>練習收尾：</strong>保留有真實依據的評估；取消或刪除無內容的測試 Coverage 時，只處理該評估物件，不刪其報告脈絡。</p>
+<h2>Security Coverage：先接好報告、結果與技術，再讀分數。</h2>
+<p>Security Coverage 把防禦評估接回情資脈絡。Coverage 指出「評估哪份報告或威脅」，Result 保存一份評估結果，<code>has-covered</code> 關係再指出這份結果涵蓋哪些技術或其他支援物件。把三層關係分清楚，才能知道畫面上的數字究竟來自哪裡。</p>
+<p>本輪社群版已用 Docker API 完成手動資料流程：新 Report → Manual Coverage → Result → 指定 Attack Pattern，並驗證修改 Result 後，父層 Coverage 摘要跟著更新。<strong>60／20 與 80／40 都是刻意標註的虛構測試值，只用來驗證欄位保存與關聯，沒有執行任何端點、偵測或預防測試。</strong>這些樣本不能匯入正式績效報表。</p>
+<h3>步驟一：執行樣本，找到同一輪的資料</h3>
+<ol class="steps">
+<li><p>先完成本章 Custom Views 段落的 workspace-check.py。腳本同時建立兩組實驗；已執行者直接使用該次 RUN，不再重跑。本輪成功碼為 <code>3f25306821a6</code>。</p></li>
+<li><p>搜尋 <code>SecTools Lab workspace coverage 3f25306821a6</code>，打開新建 Report。其說明已標示虛構評分，Knowledge 只加入本輪選定的假 Attack Pattern；該技術不是 MITRE ATT&amp;CK 條目，也沒有冒用 ATT&amp;CK ID。</p></li>
+<li><p>到 Analyses → Security Coverages 找到 <code>SecTools Lab fictional manual coverage 3f25306821a6</code>。依腳本輸出的 objectCovered ID 核對它連到同一份報告，不只比對相似名稱。</p></li>
+<li><p>確認 <code>auto_enrichment_disable = true</code>。這輪沒有啟用 OpenAEV Connector，也沒有提交外部評估工作；此流程在本機社群版可以完成，不需要把企業版授權當成手動建模的前提。</p></li>
+</ol>
+<h3>步驟二：核對 Result 與 has-covered 的方向</h3>
+<ol class="steps">
+<li><p>讀取 Coverage 的 results，確認建立時產生一份 Result；這份 Result 的 resultOf 必須回指原 Coverage。初始測試值為 detection 60、prevention 20。</p></li>
+<li><p>沿著 <code>Result → has-covered → 選定的 Attack Pattern</code> 檢查關係。腳本逐項核對來源 ID、目標 ID 與關係上的測試分數，並確認另一個未選取的 Attack Pattern 不在結果中。</p></li>
+<li><p>留意本輪也做了類型負測試：直接建立 <code>Security-Coverage-Result → has-covered → Domain-Name</code> 被 OpenCTI 7.261124.0 拒絕。拒絕後再次查詢，結果仍只有原本選定的 Attack Pattern。</p></li>
+<li><p>官方自動 Coverage 文件提到報告中的網域可成為評估輸入，不等於這個版本允許直接把 Domain-Name 當作 has-covered 目標。遇到此錯誤應確認支援類型與整合模型，不要改名成另一種實體來繞過驗證。</p></li>
+</ol>
+<h3>步驟三：修改結果，再讀一次摘要</h3>
+<ol class="steps">
+<li><p>腳本對同一份 Result 執行編輯，將虛構測試值改為 detection 80、prevention 40，描述再次標明沒有真實防禦評估。</p></li>
+<li><p>重新查詢原 Coverage，確認 results 裡仍是同一個 Result ID；父層 coverage_information 更新為 80／40。這輪只有一份 Result，因此這組數值可以直接核對，並未驗證多份結果的平均計算。</p></li>
+<li><p>不要把父層摘要與個別技術關係的分數混為一談：本次只修改 Result，原 has-covered 關係建立時使用的是 60／20。若實務上要更新某一技術的評估，還要另核對對應關係與來源證據；不能看到摘要改變，就聲稱每一個技術的分數都已同步。</p></li>
+<li><p>保存本輪 RUN、Coverage、Result 與關係 ID，將「資料流程通過」和「實際防禦評估尚未執行」一起交接。</p></li>
+</ol>
+<div class="table-wrap"><table><thead><tr><th>本輪物件</th><th>識別與驗收</th></tr></thead><tbody>
+<tr><td>Report</td><td><code>4508d1c1-845b-47a9-89a9-a4289a0801e3</code></td></tr>
+<tr><td>Manual Coverage</td><td><code>e74e069f-0a44-43fd-bb01-8379051500f4</code>；自動 enrichment 關閉</td></tr>
+<tr><td>Result</td><td><code>8501c12a-1272-4dfa-acda-eb2378696c47</code>；編輯後摘要 80／40</td></tr>
+<tr><td>has-covered</td><td><code>f1279266-b078-41f0-8bd8-665752923258</code>；只連選定的假 Attack Pattern</td></tr>
+<tr><td>對照與負例</td><td>未選取技術無關聯；直接關聯 Domain-Name 被拒</td></tr>
+</tbody></table></div>
+<details class="evidence-details"><summary>展開本輪 Docker API 原始驗證紀錄</summary><div class="terminal" data-output data-kind="verified"><div class="terminal-title">實際執行輸出 · Custom View 與手動 Coverage · 不代表真實防禦成效</div><pre><code>{{evidence:workspace.txt}}</code></pre></div></details>
+<figure class="screenshot-figure"><a class="screenshot-link" href="../assets/screenshots/manual-coverage.jpg" target="_blank" rel="noopener" aria-label="放大截圖：手動 Coverage 虛構測試值的 UI 讀回"><img src="../assets/screenshots/manual-coverage.jpg" alt="OpenCTI 手動 Coverage Overview 顯示虛構測試值 Prevention 40%、Detection 80%，Tested Entities 顯示一個 Attack Pattern；描述明示只是資料模型練習，沒有執行端點測試。" width="1280" height="720" loading="lazy" decoding="async"><span class="screenshot-zoom">放大檢視</span></a><figcaption><strong>API 建立與修改後，從 UI 讀回同一輪結果</strong>RUN 3f25306821a6 的 Overview 顯示 Prevention 40%、Detection 80%，並列出一個 Attack Pattern。這張圖核對的是虛構測試值與關聯在畫面上的呈現，不代表真實防禦涵蓋率；描述也明確標示沒有執行端點測試。<small>本機實際畫面 · OpenCTI 7.261124.0 · 2026-11-29</small></figcaption></figure>
+<p><strong>排錯：</strong>找不到 Result 時先確認建立流程是否帶入評估內容，不能只看 Coverage ID 已存在。關係查詢空白時核對方向是 Result 到技術，並區分資料尚未被索引與類型明確不支援；腳本對可見性採有限等待，不會無限重試。分數沒有更新時確認編輯的是哪一份 Result，以及你正在看的欄位是摘要還是關係上的評分。</p>
+<p><strong>收尾：</strong>本輪保留所有明確標註的虛構樣本供核對，沒有排程或外部工作需要停止。正式手動評估則應先有可追溯的測試日期、範圍、方法與結果，再填分數；不要把本節的測試數字當成實際成果。</p>
+<h3>延伸到 OpenAEV：目前未部署、未實測</h3>
+<p>自動 Coverage 需要可用的 OpenAEV 與 Coverage Enrichment Connector；在本手冊版本先到 Integrations 確認整合，再選 Automated using Enrichment。官方此頁仍有 Data → Ingestion 的舊入口名稱，結果頁另要求相容的 OpenAEV 版本。沒有這些前提時，保留手動建模範圍，不把缺少 Connector 說成企業版限制。<a href="https://docs.opencti.io/latest/usage/security-coverage/">官方手動與 OpenAEV 自動 Security Coverage</a>。</p>
+<p>有了整合，仍要分別核對情境產生、實際執行與有效結果；空白結果或 placeholder 不能填成零風險。正式驗收要帶回 OpenAEV 的測試資產、測試內容與回傳紀錄，本手冊不因成功建立本機 Coverage，就宣稱自動防禦驗證完成。</p>
 </section>
 <section id="workspace-sharing" class="article-section">
 <h2>分享前先分清楚：版面設定、內部存取與公開快照。</h2>

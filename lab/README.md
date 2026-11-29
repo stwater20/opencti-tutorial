@@ -117,6 +117,22 @@ JSON offset 初值 `0` 在本次版本儲存後變成 `false`，腳本會保留�
 docker --context colima-opencti-tutorial compose -f lab/compose.yaml -f lab/compose.feeds.yaml stop feed-fixture
 ```
 
+## 表單、推論與工作區的延伸驗證
+
+在 `lab` 目錄執行；每支腳本建立獨立 RUN，保留虛構資料供查核：
+
+```sh
+docker compose exec -T worker python < intake-check.py
+docker compose exec -T worker python < inference-check.py
+docker compose exec -T worker python < workspace-check.py
+```
+
+- `intake-check.py`：表單必填拒絕、草稿隔離、核准後欄位與 STIX ID；合併只使用本輪兩個新物件，核對別名、關係及報告引用轉移。最後停用本輪表單。
+- `inference-check.py`：對本輪關係單次套用規則，驗證推論來源；唯一值的排除清單做正反例，最後停用並等待快取同步。全站規則啟用狀態維持原值。
+- `workspace-check.py`：手動 Coverage／Result 與技術關聯、虛構評分修改；停用且非預設 Custom View 配置匯出入。Task 流程只讀盤點，不變更全站定義。
+
+原始紀錄分別在 `verification/intake.txt`、`verification/inference.txt`、`verification/workspace.txt`。核准前後以 STIX ID 和欄位核對，不能要求 internal ID 相同；手動分數僅測資料儲存，沒有實際端點測試。執行前先讀第 15–17 章的限制與清理方式，勿對正式資料嘗試合併。
+
 ## 收尾
 
 ```sh
