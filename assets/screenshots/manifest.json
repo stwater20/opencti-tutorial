@@ -95,6 +95,13 @@
       "width": 1280,
       "height": 720,
       "sha256": "4a4170e9b790937d4c62f05a213b9169a466f3beb03eb6b7a2ee052b0cbcb164"
+    },
+    {
+      "file": "bulk-search.jpg",
+      "title": "批次搜尋已知與未知網域",
+      "width": 1280,
+      "height": 720,
+      "sha256": "33db8dd495580520c9ef176aaec910a55fbe59408f31099f85c27b789a4c1487"
     }
   ]
 }
