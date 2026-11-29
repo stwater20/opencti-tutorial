@@ -25,7 +25,7 @@
 <h2>建立報告，先給知識一個上下文。</h2>
 <ol class="steps"><li><h3>找到 Report 的建立入口</h3><p>進入報告類型的列表，先搜尋本章固定標題；若報告已存在，核對發布時間與作者，沿用它完成後續步驟。尚未建立時才使用新增功能。官方文件描述由對應類型頁面新增物件、填寫表單並儲存；若你看不到建立功能，先確認帳號權限，不要改用管理員帳號掩蓋問題。</p></li><li><h3>填入標題、發布日期與說明</h3><p>使用上面的固定標題與發布時間，讓手動練習和實測程式對齊。若介面以臺灣時區顯示，對應時間是 11 月 27 日 08:00；不要把它改成你今天練習的時間。說明保留四項情境假設與待解問題；報告類型對應本實驗的 threat-report，若版本顯示不同名稱，請核對欄位值。</p></li><li><h3>補上作者與教學標籤</h3><p>若尚無 SecTools Lab 身分，可在適當的組織／Identity 類型中建立教學用作者，再連結至報告。加上如「sectools-lab」的標籤，方便查找與區隔練習資料。</p></li><li><h3>儲存後重新確認</h3><p>重新開啟報告，檢查文字、日期、作者、標記是否保留。建立成功不只看通知，也要確認儲存後的內容符合原始材料。</p></li></ol>
 <p>操作基礎參考 <a href="https://docs.opencti.io/latest/usage/manual-creation/">官方手動建立說明</a>。報告是收錄知識的容器，能引用物件與關係；因此接下來不只是新增幾個名稱，還要把它們放回這份報告的脈絡。<a href="https://docs.opencti.io/latest/usage/containers/">官方容器概念</a></p>
-</section>
+<figure class="screenshot-figure"><a class="screenshot-link" href="../assets/screenshots/opencti-report.jpg" target="_blank" rel="noopener" aria-label="放大截圖：報告總覽"><img src="../assets/screenshots/opencti-report.jpg" alt="SecTools Lab 釣魚事件建模報告總覽，顯示發布日期、作者與三種物件分布。" width="1280" height="720" loading="lazy" decoding="async"><span class="screenshot-zoom">放大檢視</span></a><figcaption><strong>報告總覽</strong>先核對標題、Description、Publication Date 與 Author。圖中時間是臺灣時間 2026 年 11 月 27 日 08:00，對應範例的 UTC 發布時間；信心值是教學設定，不代表真實歸因。<small>本機實際畫面 · OpenCTI 7.261124.0 · 2026-11-29</small></figcaption></figure></section>
 <section id="first-entities" class="article-section">
 <h2>新增三個物件，保留一個未知。</h2>
 <p>先搜尋 Demo Intrusion Set、Demo Malware 與 login.example 是否已存在。若你已執行實測章的資料寫入驗證，可能已經建立過同一批物件；應檢查既有內容並加入報告，不要為了讓畫面顯示「新增成功」就重造一份。</p>
@@ -38,7 +38,7 @@
 <p>在報告圖譜或物件的關係建立功能中，選擇來源 Demo Intrusion Set、關係 uses、目標 Demo Malware。逐項確認方向，並在描述中寫明：「依本教材的虛構情境假設，用於演練建模；非真實歸因。」儲存後，確認關係本身也出現在報告的知識內容中。如果建立介面沒有自動收錄，回到報告加入這條既有關係；不要只加入兩端物件，就假設關係也會跟著被收錄。</p>
 <p>本次不要替 login.example 新增「通訊到」或「控制」的關係，因為原始材料只說它被記錄，沒有說明用途。讓一個物件暫時孤立，不代表分析失敗；它可能只是提醒我們，這裡還有一道問題沒回答。</p>
 <div class="note"><strong>驗收時，請把這句話說給自己聽。</strong><p>「這份報告收錄了三個物件，並記錄活動群集使用惡意程式的教學假設；網域的用途尚未確認。」如果你只能說「圖上有三個點」，就還需要補上分析意義。</p></div>
-</section>
+<figure class="screenshot-figure"><a class="screenshot-link" href="../assets/screenshots/opencti-graph.jpg" target="_blank" rel="noopener" aria-label="放大截圖：知識關係圖"><img src="../assets/screenshots/opencti-graph.jpg" alt="Knowledge 關係圖顯示 Demo Intrusion Set uses Demo Malware，login.example 保持獨立。" width="1280" height="720" loading="lazy" decoding="async"><span class="screenshot-zoom">放大檢視</span></a><figcaption><strong>知識關係圖</strong>橘色活動群集透過 uses 指向黃色惡意程式；紫色網域保持獨立，因為來源沒有提供它與其他物件的關係。下方可核對 3 entities、1 relationship。為方便閱讀，只調整了節點位置與縮放。<small>本機實際畫面 · OpenCTI 7.261124.0 · 2026-11-29</small></figcaption></figure></section>
 <section id="first-review" class="article-section">
 <h2>重新打開，比按下儲存更重要。</h2>
 <p>離開報告後再回來，切換清單與圖譜視角。清單適合核對名稱、類型與欄位；圖譜適合檢查方向和脈絡。OpenCTI 的報告 Knowledge 圖譜會呈現其收錄的物件與關係，但畫面排列本身不是事件時間線。<a href="https://docs.opencti.io/latest/usage/graphs/">官方圖譜閱讀說明</a></p>

@@ -7,7 +7,8 @@ import re, json
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://octi-zh.sectools.tw'
 VERSION=(ROOT/'VERSION').read_text().strip()
-DATE='2026-11-27'
+DATE='2026-11-29'
+PUBLISHED='2026-11-27'
 CHAPTERS=json.loads((ROOT/'content/chapters.json').read_text())
 SITE='OpenCTI 繁體中文實戰手冊'
 OFFICIAL='https://filigran.io/products/opencti'
@@ -20,7 +21,7 @@ def plain(s):
 def head(title,description,path,article=False):
     url=BASE+path
     schema={'@context':'https://schema.org','@type':'TechArticle' if article else 'WebSite','name':title,'headline':title,'description':description,'url':url,'inLanguage':'zh-Hant','publisher':{'@type':'Organization','name':'SecTools.tw','url':'https://sectools.tw/'}}
-    if article:schema.update(datePublished=DATE,dateModified=DATE,author={'@type':'Organization','name':'SecTools.tw','url':'https://sectools.tw/'},version=VERSION)
+    if article:schema.update(datePublished=PUBLISHED,dateModified=DATE,author={'@type':'Organization','name':'SecTools.tw','url':'https://sectools.tw/'},version=VERSION)
     prefix='../' if article else ''
     return f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}｜SecTools.tw</title><meta name="description" content="{escape(description,quote=True)}"><meta name="theme-color" content="#f5f9fd"><link rel="canonical" href="{url}"><meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="{SITE}"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary"><link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}assets/style.css"><link rel="stylesheet" href="{prefix}assets/glass.css"><script src="{prefix}assets/app.js" defer></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>'''
 def header(prefix):

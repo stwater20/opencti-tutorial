@@ -1,0 +1,51 @@
+{
+  "captured_on": "2026-11-29",
+  "timezone": "Asia/Taipei",
+  "opencti_version": "7.261124.0",
+  "source": "Local Docker lab; fictional SecTools Lab data",
+  "edits": "No image edits; graph layout and zoom adjusted through OpenCTI UI",
+  "images": [
+    {
+      "file": "opencti-home.jpg",
+      "title": "登入後首頁",
+      "width": 1280,
+      "height": 720,
+      "sha256": "f3b3248bb30cd50ebe1bf2f4ca0e97aed58e4943d7f4dc18b84da3490f219a9b"
+    },
+    {
+      "file": "opencti-report.jpg",
+      "title": "報告總覽",
+      "width": 1280,
+      "height": 720,
+      "sha256": "80adb7baf017ec4d0de6fbae0c60fcd3eac268a625826e813ba72e3cf099bf7b"
+    },
+    {
+      "file": "opencti-graph.jpg",
+      "title": "知識關係圖",
+      "width": 1280,
+      "height": 720,
+      "sha256": "c99cb88825f922d47e591d4378cb4eeabfe5b6e634ec006e49a1a55dd5202229"
+    },
+    {
+      "file": "opencti-integrations.jpg",
+      "title": "整合與健康狀態",
+      "width": 1280,
+      "height": 720,
+      "sha256": "102d68ec1011ce6440f391eaf32d6813c743307e05bdaf88676d1efab34a4edb"
+    },
+    {
+      "file": "opencti-import-works.jpg",
+      "title": "匯入工作驗收",
+      "width": 1280,
+      "height": 720,
+      "sha256": "b151afc80eb17772c1b3cce32c0367a32c6089f9bd61b3dc70f14cb4cac35a65"
+    },
+    {
+      "file": "opencti-export.jpg",
+      "title": "報告匯出檔案",
+      "width": 1280,
+      "height": 720,
+      "sha256": "5ea8aac3ff3b444065d10e39d6dfb27accf93575a13e881503eb4d45ad532c61"
+    }
+  ]
+}

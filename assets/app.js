@@ -88,3 +88,29 @@ document.querySelectorAll('.terminal:not([data-output])').forEach(terminal => {
     setTimeout(() => { button.textContent = '複製'; }, 2200);
   });
 });
+
+// Real screenshots remain ordinary image links when JavaScript is unavailable.
+const screenshotLinks = document.querySelectorAll('.screenshot-link');
+if (screenshotLinks.length) {
+  const viewer = document.createElement('dialog');
+  viewer.className = 'image-viewer';
+  viewer.setAttribute('aria-labelledby', 'image-viewer-title');
+  const heading = document.createElement('div'); heading.className = 'image-viewer-header';
+  const title = document.createElement('h2'); title.id = 'image-viewer-title';
+  const close = document.createElement('button'); close.type = 'button'; close.textContent = '關閉截圖';
+  const img = document.createElement('img');
+  heading.append(title, close); viewer.append(heading, img); document.body.append(viewer);
+  close.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (event.target !== viewer) return;
+    const rect = viewer.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
+  });
+  screenshotLinks.forEach(link => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const source = link.querySelector('img'); img.src = link.href; img.alt = source.alt;
+    title.textContent = link.closest('figure').querySelector('figcaption strong').textContent;
+    viewer.showModal(); close.focus();
+  }));
+}
