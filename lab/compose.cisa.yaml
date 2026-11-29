@@ -1,0 +1,19 @@
+# Official public CISA KEV import; uses the existing isolated lab network.
+# Start from repo root with both compose.yaml and this file.
+services:
+  connector-cisa:
+    image: opencti/connector-cisa-known-exploited-vulnerabilities:${OPENCTI_VERSION:?Run init-env.py}
+    environment:
+      OPENCTI_URL: http://opencti:8080
+      OPENCTI_TOKEN: ${OPENCTI_ADMIN_TOKEN:?Run init-env.py}
+      CONNECTOR_ID: 8c9c7f11-9100-46aa-8d3d-06fd9289e7f1
+      CONNECTOR_NAME: SecTools Lab - CISA KEV official
+      CONNECTOR_SCOPE: cisa
+      CONNECTOR_LOG_LEVEL: info
+      CONNECTOR_DURATION_PERIOD: P1D
+      CONNECTOR_VALIDATE_BEFORE_IMPORT: 'false'
+      CISA_CATALOG_URL: https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json
+      CISA_CREATE_INFRASTRUCTURES: 'false'
+      CISA_KEV_FLAG_ONLY: 'false'
+      CISA_TLP: TLP:CLEAR
+    restart: 'no'

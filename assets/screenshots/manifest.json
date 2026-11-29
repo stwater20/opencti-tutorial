@@ -2,7 +2,7 @@
   "captured_on": "2026-11-29",
   "timezone": "Asia/Taipei",
   "opencti_version": "7.261124.0",
-  "source": "Local Docker lab; fictional SecTools Lab data",
+  "source": "Local Docker lab; fictional test fixtures and official public CISA / MITRE intelligence, as identified in captions",
   "edits": "No image edits; graph layout and zoom adjusted through OpenCTI UI",
   "images": [
     {
@@ -179,6 +179,62 @@
       "width": 1280,
       "height": 720,
       "sha256": "94cc1ec7820e3e20f056e997c8a6ff73b4c7c71f481c2e22c452d2af29072570"
+    },
+    {
+      "file": "cisa-kev-vulnerability.jpg",
+      "title": "真實 CISA KEV 漏洞",
+      "width": 1280,
+      "height": 720,
+      "sha256": "cdeac04050acbc45ca791593f6e01e1583aa8948674df698431fa3c51dd4f0ff"
+    },
+    {
+      "file": "cisa-connector-works.jpg",
+      "title": "CISA 匯入與重啟工作",
+      "width": 1280,
+      "height": 720,
+      "sha256": "2ab151844584ad886f4fa2e69f897a1300a135e0e1350404022e450994448469"
+    },
+    {
+      "file": "cisa-source-report.jpg",
+      "title": "CISA 來源驗收報告",
+      "width": 1280,
+      "height": 720,
+      "sha256": "6f5f35dacffa20dfe237635ee59c61af5289a3638f4ece6725e9337f5a06e001"
+    },
+    {
+      "file": "observed-data-counters.jpg",
+      "title": "觀察紀錄的時間與三種計數",
+      "width": 1280,
+      "height": 720,
+      "sha256": "349b07689865db45b154475f155d5e1b97465be8b7c273af5f8f352c005c1beb"
+    },
+    {
+      "file": "sighting-false-positive.jpg",
+      "title": "Sighting 誤報判定與方向",
+      "width": 1280,
+      "height": 720,
+      "sha256": "26a791a8934a6c8738fc94e5b96bdad8c2a5858d7c364b55125510c61018d9e3"
+    },
+    {
+      "file": "mitre-powershell.jpg",
+      "title": "MITRE PowerShell 技術的真實匯入",
+      "width": 1280,
+      "height": 720,
+      "sha256": "46457b045edbb7d828855d80b12c9884f2d6c5c4f9d9cf84ce504fd738047eed"
+    },
+    {
+      "file": "mitre-fin10-relationship.jpg",
+      "title": "MITRE FIN10 使用 PowerShell 的來源關係",
+      "width": 1280,
+      "height": 720,
+      "sha256": "0f25bf87c9a7c2e3a060a93a065ee579d8139b9e5c74b4bfb1b02051cf0fcb58"
+    },
+    {
+      "file": "osint-dashboard.jpg",
+      "title": "真實 CISA 與 MITRE 私人工作台",
+      "width": 1280,
+      "height": 720,
+      "sha256": "1e0a95137ee4b3bfb09d91b501f1864f29857eb2e9ca35d04267911155b12a1c"
     }
   ]
 }

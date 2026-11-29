@@ -279,16 +279,44 @@ Control: batch-2 does not have the label</code></pre></div>
 <p>有了整合，仍要分別核對情境產生、實際執行與有效結果；空白結果或 placeholder 不能填成零風險。正式驗收要帶回 OpenAEV 的測試資產、測試內容與回傳紀錄，本手冊不因成功建立本機 Coverage，就宣稱自動防禦驗證完成。</p>
 </section>
 <section id="workspace-sharing" class="article-section">
-<h2>分享前先分清楚：版面設定、內部存取與公開快照。</h2>
-<p>匯出 Dashboard 設定適合搬移版面；授權成員適合平台內協作；Public Dashboard 則是可由未登入者開啟的公開快照。這三者的讀者與資料流向不同，不應用同一個「分享」概念帶過。</p>
-<p>公開儀表板需要對應管理能力，發布時要選擇允許的標記上限；群組也能限制最大可分享標記。公開內容是發布當下的快照，之後修改原始儀表板不會自動同步。先用純教學資料預覽，確認時間範圍、變數值、內容與收件對象都正確，再依團隊授權發布。<a href="https://docs.opencti.io/latest/usage/dashboards-share/">官方公開儀表板與標記限制</a></p>
-<p>分享完仍要留下版本或發布日期。收到一張舊快照的人，不應誤以為看見的是即時資料；停用不再使用的公開頁面，也應納入交付後的維護工作。</p>
-<h3>實作：先驗證內部存取，再練習公開快照</h3>
-<p>需要一張已核對的教學儀表板。內部分享準備測試成員；公開快照另需 Manage public dashboards 與儀表板管理權，並確認資料可公開。</p>
-<ol class="steps"><li><p>先以 Export 匯出儀表板 JSON 設定，保存版本與檔名；確認這份檔案是版面與查詢設定，不是所有底層情資的備份。</p></li><li><p>使用 Manage access 加入測試成員並給 View，請其用自己的帳號開啟；比對底層資料權限造成的差異，勿直接提升成管理權。</p></li><li><p>若要實作 Public Dashboard，建立只含可公開教學資料的專用副本，逐個元件檢查固定篩選、變數、時間及資料內容。</p></li><li><p>開啟公開設定，填入專用名稱與路徑，選擇適當的最大可分享標記；若群組限制不允許，停下檢查政策，不提高標記上限來湊通過。</p></li><li><p>確認發布後以未登入視窗查看該公開連結，核對頁面內容與發布時間；再修改私人原版，驗證公開頁仍是先前快照。</p></li><li><p>測完先停用專用公開頁，再用未登入視窗確認無法繼續存取；保留設定紀錄，正式交付才另行發布合適快照。</p></li></ol>
-<p><strong>完成時核對：</strong>內部檢視者依自己的資料權限取得結果；公開頁只包含預定內容，且能確認停用生效。</p>
-<p><strong>卡住時先查：</strong>未登入能看見不應公開資料時立即停用，回查元件篩選與標記設定；不要只修私人原版就以為公開快照同步更正。</p>
-<p><strong>練習收尾：</strong>保留原儀表板與 JSON 設定，停用或刪除測試公開頁，移除不再需要的測試成員授權。</p>
+<h2>Dashboard 匯出與公開分享：設定可以保存，資料仍會改變。</h2>
+<p>匯出 Dashboard 設定適合搬移版面與查詢；Manage access 處理登入後的協作；Public Dashboard 則讓未登入者依發布時保存的設定讀取元件。這輪在社群版完成了設定匯出／匯入、匿名正反測試與停用驗收，使用的都是獨立虛構報告，平台只開在本機。</p>
+<div class="note"><strong>這次實測修正了一個容易誤解的地方。</strong><p>官方稱 Public Dashboard 為 snapshot，但在 OpenCTI 7.261124.0，本次 List／Number 實驗證明：修改私人儀表板的標題與篩選，不會改寫已發布的配置；之後新增符合既有條件的情資，公開元件卻會讀到新資料。<strong>應把它理解為發布配置的快照，不能當成底層資料永久凍結的稽核檔案。</strong></p></div>
+<h3>步驟一：建立專用範圍，完成匯出／匯入</h3>
+<ol class="steps">
+<li><p>完成 Docker lab，從專案根目錄執行下方 <a href="../lab/dashboard-check.py" download>dashboard-check.py</a>。每次使用新 RUN；本輪成功碼為 <code>6ba5c83f2165</code>。腳本不修改既有儀表板、群組或使用者權限。</p></li>
+<li><p>腳本建立三份虛構 Report：兩份名稱以 <code>SecTools Public 6ba5c83f2165</code> 開頭，分別標為 TLP:CLEAR 與 TLP:RED；第三份名稱以 SecTools Outside 開頭，作為範圍外對照。管理員先查到前兩份，證明受限報告確實存在，而非用空資料假裝隔離成功。</p></li>
+<li><p>在 Custom dashboards 找到 <code>SecTools Lab dashboard source 6ba5c83f2165</code>。List 與 Number 都固定篩選 Entity type = Report、Name starts with 本輪前綴；沒有日期區間，資料不會混入其他教學輪次。</p></li>
+<li><p>匯出包含版本、<code>type: dashboard</code> 與 manifest 的設定，再以 <code>SecTools Lab dashboard imported 6ba5c83f2165</code> 匯入。腳本用新 ID 重新讀回，逐項比對兩個元件的篩選、標題與版面；匯入後明列的管理成員只有匯入者。</p></li>
+<li><p>把檔案 type 改成 widget 作負例，Dashboard 匯入器應拒絕。這是同一平台、同一版本的配置搬移驗證，並未證明跨版本相容，也不是情資資料備份。跨平台時，來源平台才有的物件篩選還需另外處理。<a href="https://docs.opencti.io/latest/usage/dashboards/">官方 Dashboard 設定格式與匯入限制</a>。</p></li>
+</ol>
+<div class="terminal"><div class="terminal-title">專案根目錄 · 公開分享實驗最後會自動停用</div><pre><code>docker --context colima-opencti-tutorial compose -f lab/compose.yaml \
+  exec -T worker python &lt; lab/dashboard-check.py</code></pre></div>
+<h3>步驟二：用真正沒有登入的請求驗證公開範圍</h3>
+<ol class="steps">
+<li><p>腳本從匯入副本建立專用 Public Dashboard，最大標記選 TLP:CLEAR；發布需要 Manage public dashboards 與原 Dashboard 的 Manage 權。這輪沒有繞過授權，也沒有提高群組的分享上限。<a href="https://docs.opencti.io/latest/usage/dashboards-share/">官方公開儀表板與標記限制</a>。</p></li>
+<li><p>使用全新 HTTP session，不帶 Authorization 或登入 Cookie，請求公開 List 與 Number。第一次應只有 CLEAR 報告，Number 的 <code>total</code> 為 1；同前綴 RED 報告及範圍外報告都不應出現。</p></li>
+<li><p>同一匿名 session 再直接查詢已知 ID 的私人 Workspace 與 Report。兩個一般 API 都應拒絕，不能因公開頁可讀，就讓匿名請求取得任意私人工作區或情資。</p></li>
+<li><p>公開 manifest 中的資料選取條件不會完整暴露為可任意改寫的 filters；公開 Widget 依伺服器保存的設定查詢。本次只驗證上述兩種一般 API 與固定元件，沒有把它宣稱成平台完整安全稽核。</p></li>
+</ol>
+<h3>步驟三：分開驗證「改配置」與「新增資料」</h3>
+<ol class="steps">
+<li><p>腳本修改匯入副本的元件標題，並把私人篩選改成不會命中的前綴。重新讀回確認私人配置真的改了，再查公開 manifest 與資料：公開配置仍維持原樣，List 仍是原先的 CLEAR 報告。</p></li>
+<li><p>接著新增第四份 Report：名稱仍符合原發布前綴、標記為 TLP:CLEAR。沒有重新發布，匿名 List 就增加為兩份，Number 的 total 變成 2。</p></li>
+<li><p>因此交付時要同時記錄發布配置與資料查詢時間。若需要一份永遠不再變動的成果，另保存報告或匯出資料；不要只留下 Public Dashboard 連結當作資料定版證據。</p></li>
+</ol>
+<h3>步驟四：停用以後，再試一次匿名讀取</h3>
+<p>腳本在 finally 停用自己建立的公開頁，管理員重新查到 <code>enabled: false</code> 後，再以匿名 session 請求 List 與 Number。這輪兩者均無資料並回傳 UNSUPPORTED_ERROR。停用不等於刪除：公開頁的名稱或配置中繼資料可能仍可被查詢，因此驗收條件是「元件停止提供資料」，不能只看清單上的停用圖示，也不能宣稱公開頁的所有痕跡已消失。</p>
+<div class="table-wrap"><table><thead><tr><th>檢查點</th><th>本輪實際結果</th></tr></thead><tbody>
+<tr><td>私人管理員查詢</td><td>兩筆符合前綴：CLEAR＋RED；範圍外不含</td></tr>
+<tr><td>第一次匿名公開查詢</td><td>只有 CLEAR，List 1 筆、Number total = 1</td></tr>
+<tr><td>修改原 Dashboard 配置</td><td>已發布配置不變，公開資料仍為 1 筆</td></tr>
+<tr><td>新增符合條件的 CLEAR 報告</td><td>無須重新發布，公開 List／Number total 變成 2</td></tr>
+<tr><td>停用公開頁</td><td>enabled = false；匿名 List／Number 皆無資料</td></tr>
+</tbody></table></div>
+<details class="evidence-details"><summary>展開 Dashboard 配置與匿名隔離原始紀錄</summary><div class="terminal" data-output data-kind="verified"><div class="terminal-title">Docker API 實測 · 本機虛構資料 · 公開頁已停用</div><pre><code>{{evidence:dashboard.txt}}</code></pre></div></details>
+<p><strong>排錯：</strong>Number API 同時回傳 count 與 total，本輪總筆數比對使用 total，不能把另一個欄位當總量。匯入者權限核對使用 authorizedMembers 的 member_id；其中 id 是存取關係識別碼，不是使用者 ID。若 RED 出現在公開結果，立即停用並查標記上限與資料本身標記；只改私人版面並不會修正已發布篩選。</p>
+<p><strong>收尾：</strong>保留原工作區、匯入副本與明確標註的虛構資料供核對，公開頁維持停用。內部成員的 View／修改拒絕／撤權流程另見第 18 章，不能用本節匿名測試取代。這輪未測網際網路對外部署、反向代理或不同版本間搬移。</p>
 </section>
 <section id="workspace-check" class="article-section">
 <h2>驗收：數字能核對、案件有答案、通知有人處理。</h2>

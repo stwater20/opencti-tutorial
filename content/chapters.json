@@ -152,5 +152,13 @@
     "group": "查閱",
     "description": "逐頁對照官方文件的部署、使用、管理、參考與開發入口，找到繁體中文章節，區分功能導讀、操作指南與實際驗證。",
     "published": "2026-11-29"
+  },
+  {
+    "slug": "21-open-source-intelligence",
+    "title": "OpenCTI 公開情資串接：CISA KEV、MITRE ATT&CK 與私人工作台",
+    "short": "接入真實公開情資",
+    "group": "實際串接",
+    "description": "用 Docker 串接官方 CISA KEV 與 MITRE ATT&CK，驗證真實資料入庫、來源關係、更新狀態與私人儀表板；附設定、截圖及排錯。",
+    "published": "2026-11-29"
   }
 ]

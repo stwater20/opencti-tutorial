@@ -1,0 +1,23 @@
+# Official MITRE connector, one fixed Enterprise ATT&CK dataset, one run.
+# Base platform services are not changed by this optional override.
+services:
+  connector-mitre:
+    image: opencti/connector-mitre:${OPENCTI_VERSION:?Run init-env.py}
+    environment:
+      OPENCTI_URL: http://opencti:8080
+      OPENCTI_TOKEN: ${OPENCTI_ADMIN_TOKEN}
+      CONNECTOR_ID: ${MITRE_CONNECTOR_ID:-374e67f5-3274-48a3-a176-d711a3743403}
+      CONNECTOR_NAME: SecTools Lab MITRE Enterprise ATT&CK 19.1
+      # Automatic service-account bootstrap failed in this lab; use its existing token.
+      # In production, replace it with a separately provisioned connector account.
+      CONNECTOR_AUTO_CREATE_SERVICE_ACCOUNT: 'false'
+      CONNECTOR_RUN_AND_TERMINATE: 'true'
+      CONNECTOR_LOG_LEVEL: info
+      MITRE_INTERVAL: '7'
+      MITRE_REMOVE_STATEMENT_MARKING: 'false'
+      MITRE_ENTERPRISE_FILE_URL: https://raw.githubusercontent.com/mitre-attack/attack-stix-data/6c3719993d0401de199203ecc3f369544d9e091c/enterprise-attack/enterprise-attack-19.1.json
+      MITRE_MOBILE_ATTACK_FILE_URL: 'false'
+      MITRE_ICS_ATTACK_FILE_URL: 'false'
+      MITRE_CAPEC_FILE_URL: 'false'
+    mem_limit: 2g
+    restart: 'no'

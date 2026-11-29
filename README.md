@@ -8,7 +8,7 @@
 
 ## 內容與版本
 
-目前 21 篇教學、功能導讀與實測紀錄，包含可下載的 Compose、STIX fixture 與 Python 驗證程式。手冊版本以根目錄 `VERSION` 為準；每頁顯示手冊版本、OpenCTI 版本及日期，更新紀錄位於[版本與實測頁](https://octi-zh.sectools.tw/chapters/13-verification.html#release-history)。Git tags 保留各階段版本。
+目前 22 篇教學、功能導讀與實測紀錄，包含可下載的 Compose、STIX fixture 與 Python 驗證程式。手冊版本以根目錄 `VERSION` 為準；每頁顯示手冊版本、OpenCTI 版本及日期，更新紀錄位於[版本與實測頁](https://octi-zh.sectools.tw/chapters/13-verification.html#release-history)。Git tags 保留各階段版本。
 
 本機實測 OpenCTI：`7.261124.0`。已驗證：
 
@@ -25,9 +25,18 @@
 - 表單草稿隔離與核准、合併引用轉移、單次推論、排除清單的正反驗證。
 - 手動 Coverage 資料模型、停用 Custom View 配置匯出入與私人儲存篩選重載；未宣稱真實防禦成效。
 
-目前二十五張實際 UI 截圖存於 `assets/screenshots/`，manifest 記錄版本、擷取日期與 SHA-256；手機可切換原始尺寸。官方功能對照表將 2026-11-29 官方目錄的 159 個文件入口連到本站段落，這是閱讀對照，並非所有功能、參數或企業版功能皆已實測。
+- CISA KEV 1,808 筆來源 CVE 集合與旗標、三筆欄位及關係抽查、同版目錄重啟。
+- MITRE Enterprise ATT&CK 19.1 的 709 個未撤回技術識別碼及名稱（含 12 個 deprecated），以及 PowerShell 來源關係。
+- 私人雙來源 Number／List 工作台；Dashboard 配置匯出入、匿名公開條件與停用。
+- 表單能力隔離、強制草稿，以及 Observed Data／Sighting 的同識別碼與時間窗計數。
+
+目前三十三張實際 UI 截圖存於 `assets/screenshots/`，manifest 記錄版本、擷取日期與 SHA-256；手機可切換原始尺寸。官方功能對照表將 2026-11-29 官方目錄的 159 個文件入口連到本站段落，這是閱讀對照，並非所有功能、參數或企業版功能皆已實測。
 
 原始紀錄在 `verification/`，執行方式見 [lab/README.md](lab/README.md)。本實驗採 `localhost:18080`；不要把它和教學網站網址混淆。正式反向代理、SSO、高可用、跨版本升級、完整權限矩陣及整套災難復原並未宣稱實測。
+
+## 真實公開情資
+
+新增 [公開情資串接章](https://octi-zh.sectools.tw/chapters/21-open-source-intelligence.html)，用官方 Connector 匯入 CISA KEV 與固定版 Enterprise ATT&CK。Compose 分別在 `lab/compose.cisa.yaml`、`lab/compose.mitre.yaml`；檢查來源版本、工作完成與實體關係讀回，另提供私人工作台。這部分使用真實公開資料，與虛構功能測試分開。沒有宣稱所有 IOC 服務、需 API Key 來源或跨平台 MISP 都已串接。
 
 ## 編輯與建置
 

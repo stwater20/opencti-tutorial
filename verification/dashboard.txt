@@ -1,0 +1,23 @@
+RUN 6ba5c83f2165 UTC 2026-11-29T12:12:23.498305+00:00
+PASS API connected: OpenCTI 7.261124.0
+PASS admin positive control sees two scoped Reports; third outside-name control excluded
+PASS Dashboard configuration export/import/fresh readback: List and Number layouts/filters retained; distinct ID; importer-only admin
+ARTIFACT dashboards {"source": "2df4b166-c301-47d2-95d3-b34ce4c3bc90", "imported": "3a331081-53c9-486b-a7f3-f95999aed5ae", "list_widget": "729f3eb9-e4ad-48e1-b5b9-376b32cd18ea", "number_widget": "677acbe8-b2f9-48f8-8c6e-b95bef1598b3"}
+PASS negative import: widget-type file rejected by dashboard importer
+ARTIFACT public dashboard {"id": "761bd7cd-52e1-45cb-be56-fcd472953de7", "enabled": true, "uri_key": "sectools-lab-6ba5c83f2165"}
+PASS anonymous enabled widgets: one CLEAR row and Number=1; scoped RED and outside-name controls absent
+ARTIFACT anonymous rows [{"node": {"id": "3eba7e4b-22bd-4779-aed6-ddb25f023483", "name": "SecTools Public 6ba5c83f2165 clear visible"}}]
+PASS anonymous cannot read private workspace API even when knowing its ID
+PASS anonymous cannot read private report API even when knowing its ID
+PASS changing private dashboard title/filter does not alter already published manifest/filter
+PASS adding matching CLEAR knowledge changes public List/Number to 2: snapshot freezes configuration, not all underlying data
+ARTIFACT reports {"clear": "3eba7e4b-22bd-4779-aed6-ddb25f023483", "red": "2ee25bd3-d285-43bd-86ce-9f3b1c101562", "outside": "8ba071b4-b5c2-48a5-b13b-6a8289cea9ce", "later_clear": "42bcbb3d-8e8f-47a6-91bc-a7dcc1905908"}
+LIMIT same-instance API round-trip only; no cross-version migration, UI rendering or internet exposure tested
+PASS cleanup: own public dashboard disabled and fresh admin readback false; anonymous List/Number return no data
+ARTIFACT disabled public error codes ["UNSUPPORTED_ERROR", "UNSUPPORTED_ERROR"]
+
+FOCUSED REVIEW 2026-11-29: exact negative-case reasons checked against retained RUN 6ba5c83f2165 objects.
+PASS anonymous workspace and report requests: data null; extensions.code=AUTH_REQUIRED; message="You must be logged in to do this."
+PASS wrong-type import using retained source export: FUNCTIONAL_ERROR; "Invalid type. Please import OpenCTI dashboard-type only"; reason=widget; HTTP status 400.
+The script now asserts these exact reasons. This focused check did not republish the disabled public dashboard or rerun the complete sharing scenario.
+PASS additional focused cleanup check: retained disabled public List/Number each returned UNSUPPORTED_ERROR and no data; cleanup now requires that exact code as well.

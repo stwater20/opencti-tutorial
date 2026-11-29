@@ -1,0 +1,10 @@
+{
+  "retrieved_on": "2026-11-29",
+  "catalog_version": "2026.11.27",
+  "dateReleased": "2026-11-27T18:03:12.5733Z",
+  "count": 1808,
+  "sha256": "05be4bfcfd70004c57756f02231e308e4273cd0c0ae513695c91bf45de483b3d",
+  "live_url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+  "source_commit": "2e72167134c741e68926dacbbb632ab543b28f13",
+  "archived_source_url": "https://raw.githubusercontent.com/cisagov/kev-data/2e72167134c741e68926dacbbb632ab543b28f13/known_exploited_vulnerabilities.json"
+}

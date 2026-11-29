@@ -1,0 +1,68 @@
+RUN cb8d8fdff550 UTC 2026-11-29T12:12:09.596210+00:00
+ARTIFACT role {"id": "257d3cc9-0f44-462e-9615-c7512dfaa840", "name": "SecTools Form Access cb8d8fdff550 Role"}
+ARTIFACT group {"id": "0ff3e3fd-bf13-4b40-8c72-12a0299d7072", "name": "SecTools Form Access cb8d8fdff550 Group"}
+ARTIFACT user {"id": "836b41ab-8dc4-4a01-a5bf-adc1cdaaa335", "name": "SecTools Form Access cb8d8fdff550 Submitter"}
+PASS dedicated account login; exact KNOWLEDGE capability and only its new group
+ARTIFACT form {"id": "50d08490-6776-4ac9-918b-300e791e3b8e", "name": "SecTools Form Access cb8d8fdff550 Form", "active": true}
+ARTIFACT connector {"id": "401bcb7f-be16-5554-9ad0-8f6d010c474e", "name": "[FEED - FORM] SecTools Form Access cb8d8fdff550 Form"}
+PASS submission without Form Intake capability denied: FORBIDDEN_ACCESS
+PASS denied submission produced no Form work or matching Malware
+PASS exact capabilities KNOWLEDGE + KNOWLEDGE_KNFORMINTAKE; no update/import/ingestion-management/bypass
+ARTIFACT submission_0 {"success": true, "entityId": "malware--ba604aef-ea3e-57e7-887b-908f5a9b3942", "bundleId": "bundle--b9bee6ea-c915-4b5a-83c4-d6bec7cc7db5", "message": "Form submitted successfully and sent for processing"}
+ARTIFACT completed_submission_work {"id": "work_401bcb7f-be16-5554-9ad0-8f6d010c474e_2026-11-29T12:12:10.201Z", "status": "complete", "errors": [], "draft_context": null, "completed_number": 1, "tracking": {"import_expected_number": 1, "import_processed_number": 1}}
+ARTIFACT new_malware {"id": "a3bf3ae1-1e6d-4c28-b970-563eaa1cbae8", "standard_id": "malware--ba604aef-ea3e-57e7-887b-908f5a9b3942", "name": "SecTools Form Access cb8d8fdff550 new fictional malware", "description": "Fictional only; created through restricted Form.", "aliases": null, "is_family": false, "confidence": 50}
+PASS restricted account creates new Malware through Form; worker complete without errors
+ARTIFACT existing_fixture {"id": "b835f961-b7e4-4f3e-b961-2b8a72d517f1", "name": "SecTools Form Access cb8d8fdff550 existing fictional malware"}
+ARTIFACT submission_1 {"success": true, "entityId": "malware--dea4829b-7aaa-583d-aadb-601c36ec5a1a", "bundleId": "bundle--6833980d-8076-4de6-9827-3e4083cbabca", "message": "Form submitted successfully and sent for processing"}
+ARTIFACT completed_submission_work {"id": "work_401bcb7f-be16-5554-9ad0-8f6d010c474e_2026-11-29T12:12:48.572Z", "status": "complete", "errors": [], "draft_context": null, "completed_number": 1, "tracking": {"import_expected_number": 1, "import_processed_number": 1}}
+PASS existing Malware reused with same ID and exact fields unchanged after completed Form work
+PASS direct Malware creation denied: FORBIDDEN_ACCESS
+PASS direct Malware update denied: FORBIDDEN_ACCESS
+PASS Form definition modification denied: FORBIDDEN_ACCESS
+PASS denied direct writes and Form edit left all control fields unchanged
+ARTIFACT submission_2 {"success": true, "entityId": "3ed76ef0-be78-4282-99a0-adb44a1d4701", "bundleId": "bundle--9084841b-5ec0-4efc-8663-08a0aba84e29", "message": "Form submitted successfully and sent for processing"}
+ARTIFACT completed_submission_work {"id": "work_401bcb7f-be16-5554-9ad0-8f6d010c474e_2026-11-29T12:12:50.787Z", "status": "complete", "errors": [], "draft_context": null, "completed_number": 1, "tracking": {"import_expected_number": 1, "import_processed_number": 1}}
+FAIL RUN cb8d8fdff550 AssertionError at line 190
+PARTIAL {"run": "cb8d8fdff550", "role": {"id": "257d3cc9-0f44-462e-9615-c7512dfaa840", "name": "SecTools Form Access cb8d8fdff550 Role"}, "group": {"id": "0ff3e3fd-bf13-4b40-8c72-12a0299d7072", "name": "SecTools Form Access cb8d8fdff550 Group"}, "user": {"id": "836b41ab-8dc4-4a01-a5bf-adc1cdaaa335", "name": "SecTools Form Access cb8d8fdff550 Submitter"}, "form": {"id": "50d08490-6776-4ac9-918b-300e791e3b8e", "name": "SecTools Form Access cb8d8fdff550 Form", "active": true}, "connector": {"id": "401bcb7f-be16-5554-9ad0-8f6d010c474e", "name": "[FEED - FORM] SecTools Form Access cb8d8fdff550 Form"}, "submission_0": {"success": true, "entityId": "malware--ba604aef-ea3e-57e7-887b-908f5a9b3942", "bundleId": "bundle--b9bee6ea-c915-4b5a-83c4-d6bec7cc7db5", "message": "Form submitted successfully and sent for processing"}, "new_malware": {"id": "a3bf3ae1-1e6d-4c28-b970-563eaa1cbae8", "standard_id": "malware--ba604aef-ea3e-57e7-887b-908f5a9b3942", "name": "SecTools Form Access cb8d8fdff550 new fictional malware", "description": "Fictional only; created through restricted Form.", "aliases": null, "is_family": false, "confidence": 50}, "existing_fixture": {"id": "b835f961-b7e4-4f3e-b961-2b8a72d517f1", "name": "SecTools Form Access cb8d8fdff550 existing fictional malware"}, "submission_1": {"success": true, "entityId": "malware--dea4829b-7aaa-583d-aadb-601c36ec5a1a", "bundleId": "bundle--6833980d-8076-4de6-9827-3e4083cbabca", "message": "Form submitted successfully and sent for processing"}, "submission_2": {"success": true, "entityId": "3ed76ef0-be78-4282-99a0-adb44a1d4701", "bundleId": "bundle--9084841b-5ec0-4efc-8663-08a0aba84e29", "message": "Form submitted successfully and sent for processing"}, "draft_id": "3ed76ef0-be78-4282-99a0-adb44a1d4701"}
+CLEANUP own Form inactive 50d08490-6776-4ac9-918b-300e791e3b8e
+CLEANUP own account Inactive 836b41ab-8dc4-4a01-a5bf-adc1cdaaa335; password/cookie/token never printed or retained
+DIAGNOSTIC cb8d8fdff550: restricted create/reuse/direct-write denials passed. Forced-draft assertion incorrectly required public Work.draft_context to expose its private binding; actual field was null. Script now verifies exact draft entity and absence in main after completed work. Failed attempt retained; own account and Form inactive.
+RUN 6978909b5b5b UTC 2026-11-29T12:13:39.880724+00:00
+ARTIFACT role {"id": "7370a11a-232c-4ce6-9a28-ac380b3ddf85", "name": "SecTools Form Access 6978909b5b5b Role"}
+ARTIFACT group {"id": "91aa9992-3701-499d-9e4d-3f4a71bdd083", "name": "SecTools Form Access 6978909b5b5b Group"}
+ARTIFACT user {"id": "d1088b27-8497-45ee-a378-f8f7f123faf8", "name": "SecTools Form Access 6978909b5b5b Submitter"}
+PASS dedicated account login; exact KNOWLEDGE capability and only its new group
+ARTIFACT form {"id": "b83cc9d9-308f-49ae-b366-17aee77d8e3f", "name": "SecTools Form Access 6978909b5b5b Form", "active": true}
+ARTIFACT connector {"id": "6a456473-7148-5fd1-82dc-0f8039b09430", "name": "[FEED - FORM] SecTools Form Access 6978909b5b5b Form"}
+PASS submission without Form Intake capability denied: FORBIDDEN_ACCESS
+PASS denied submission produced no Form work or matching Malware
+PASS exact capabilities KNOWLEDGE + KNOWLEDGE_KNFORMINTAKE; no update/import/ingestion-management/bypass
+ARTIFACT submission_0 {"success": true, "entityId": "malware--5bef573a-1e7b-5d51-9df5-1e8fc0b87a37", "bundleId": "bundle--8e27663f-102b-4c82-a8f6-6db8556bd7da", "message": "Form submitted successfully and sent for processing"}
+ARTIFACT completed_submission_work {"id": "work_6a456473-7148-5fd1-82dc-0f8039b09430_2026-11-29T12:13:40.303Z", "status": "complete", "errors": [], "draft_context": null, "completed_number": 1, "tracking": {"import_expected_number": 1, "import_processed_number": 1}}
+ARTIFACT new_malware {"id": "eb1395e4-c3d8-4245-baf1-fbfd8727fc0a", "standard_id": "malware--5bef573a-1e7b-5d51-9df5-1e8fc0b87a37", "name": "SecTools Form Access 6978909b5b5b new fictional malware", "description": "Fictional only; created through restricted Form.", "aliases": null, "is_family": false, "confidence": 50}
+PASS restricted account creates new Malware through Form; worker complete without errors
+ARTIFACT existing_fixture {"id": "f98481b7-3e08-4df9-98d0-df64d5acb9c5", "name": "SecTools Form Access 6978909b5b5b existing fictional malware"}
+ARTIFACT submission_1 {"success": true, "entityId": "malware--f42a9381-791b-5a03-adc9-c55be934e333", "bundleId": "bundle--4f0af48f-5606-47dc-90df-19ac855bf158", "message": "Form submitted successfully and sent for processing"}
+ARTIFACT completed_submission_work {"id": "work_6a456473-7148-5fd1-82dc-0f8039b09430_2026-11-29T12:13:50.411Z", "status": "complete", "errors": [], "draft_context": null, "completed_number": 1, "tracking": {"import_expected_number": 1, "import_processed_number": 1}}
+PASS existing Malware reused with same ID and exact fields unchanged after completed Form work
+PASS direct Malware creation denied: FORBIDDEN_ACCESS
+PASS direct Malware update denied: FORBIDDEN_ACCESS
+PASS Form definition modification denied: FORBIDDEN_ACCESS
+PASS denied direct writes and Form edit left all control fields unchanged
+ARTIFACT submission_2 {"success": true, "entityId": "da124c49-5d65-4271-9dd4-243ccf0d00bf", "bundleId": "bundle--f3adc250-b2f7-4c23-9c8f-af1cf6737c05", "message": "Form submitted successfully and sent for processing"}
+ARTIFACT completed_submission_work {"id": "work_6a456473-7148-5fd1-82dc-0f8039b09430_2026-11-29T12:13:52.535Z", "status": "complete", "errors": [], "draft_context": null, "completed_number": 1, "tracking": {"import_expected_number": 1, "import_processed_number": 1}}
+ARTIFACT forced_draft {"draft": {"id": "da124c49-5d65-4271-9dd4-243ccf0d00bf", "name": "SecTools Form Access 6978909b5b5b forced draft", "draft_status": "open", "processingCount": 0, "objectsCount": {"totalCount": 1}}, "entities": [{"node": {"id": "5ea0ea12-22b7-459b-8847-fa675ef349d4", "name": "SecTools Form Access 6978909b5b5b forced draft malware", "description": "Fictional restricted draft; not approved by submitter."}}]}
+OBSERVED public Work.draft_context may be null; destination verified by exact draft entity and absence in main
+PASS isDraft:false submission forced into Draft by own Form configuration; main Malware absent
+PASS Draft approval by form-only submitter denied: FORBIDDEN_ACCESS
+PASS denied approval leaves draft open and main knowledge unchanged
+ARTIFACT approved_draft_malware {"id": "c410e308-4b7c-49c0-a3f9-4c788b22eea9", "name": "SecTools Form Access 6978909b5b5b forced draft malware", "description": "Fictional restricted draft; not approved by submitter."}
+PASS separate administrator approves own teaching draft; validation completes and expected Malware is readable
+PASS Task/Draft global workflow settings unchanged
+RESULT PASS {"run": "6978909b5b5b", "role": {"id": "7370a11a-232c-4ce6-9a28-ac380b3ddf85", "name": "SecTools Form Access 6978909b5b5b Role"}, "group": {"id": "91aa9992-3701-499d-9e4d-3f4a71bdd083", "name": "SecTools Form Access 6978909b5b5b Group"}, "user": {"id": "d1088b27-8497-45ee-a378-f8f7f123faf8", "name": "SecTools Form Access 6978909b5b5b Submitter"}, "form": {"id": "b83cc9d9-308f-49ae-b366-17aee77d8e3f", "name": "SecTools Form Access 6978909b5b5b Form", "active": true}, "connector": {"id": "6a456473-7148-5fd1-82dc-0f8039b09430", "name": "[FEED - FORM] SecTools Form Access 6978909b5b5b Form"}, "submission_0": {"success": true, "entityId": "malware--5bef573a-1e7b-5d51-9df5-1e8fc0b87a37", "bundleId": "bundle--8e27663f-102b-4c82-a8f6-6db8556bd7da", "message": "Form submitted successfully and sent for processing"}, "new_malware": {"id": "eb1395e4-c3d8-4245-baf1-fbfd8727fc0a", "standard_id": "malware--5bef573a-1e7b-5d51-9df5-1e8fc0b87a37", "name": "SecTools Form Access 6978909b5b5b new fictional malware", "description": "Fictional only; created through restricted Form.", "aliases": null, "is_family": false, "confidence": 50}, "existing_fixture": {"id": "f98481b7-3e08-4df9-98d0-df64d5acb9c5", "name": "SecTools Form Access 6978909b5b5b existing fictional malware"}, "submission_1": {"success": true, "entityId": "malware--f42a9381-791b-5a03-adc9-c55be934e333", "bundleId": "bundle--4f0af48f-5606-47dc-90df-19ac855bf158", "message": "Form submitted successfully and sent for processing"}, "submission_2": {"success": true, "entityId": "da124c49-5d65-4271-9dd4-243ccf0d00bf", "bundleId": "bundle--f3adc250-b2f7-4c23-9c8f-af1cf6737c05", "message": "Form submitted successfully and sent for processing"}, "draft_id": "da124c49-5d65-4271-9dd4-243ccf0d00bf", "approved_draft_malware": {"id": "c410e308-4b7c-49c0-a3f9-4c788b22eea9", "name": "SecTools Form Access 6978909b5b5b forced draft malware", "description": "Fictional restricted draft; not approved by submitter."}}
+LIMIT API session tests, unmarked fictional Malware only; no UI clicks, EE draft-only capabilities, markings/organization segregation or pending-label permissions tested
+CLEANUP own Form inactive b83cc9d9-308f-49ae-b366-17aee77d8e3f
+CLEANUP own account Inactive d1088b27-8497-45ee-a378-f8f7f123faf8; password/cookie/token never printed or retained
+READ-ONLY CLEANUP AUDIT: both attempted Forms inactive and both test accounts Inactive. No mutations in audit.
+{"f1": {"id": "50d08490-6776-4ac9-918b-300e791e3b8e", "active": false}, "f2": {"id": "b83cc9d9-308f-49ae-b366-17aee77d8e3f", "active": false}, "u1": {"id": "836b41ab-8dc4-4a01-a5bf-adc1cdaaa335", "account_status": "Inactive"}, "u2": {"id": "d1088b27-8497-45ee-a378-f8f7f123faf8", "account_status": "Inactive"}}
+FINAL EXECUTION: 6978909b5b5b; Docker exec exit code 0. Failed first attempt retained above.

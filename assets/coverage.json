@@ -2002,6 +2002,11 @@
       "zh": "資料處理流程",
       "chapters": [
         {
+          "slug": "14-exploration",
+          "label": "搜尋、PIR 與知識探索",
+          "anchor": "exploration-events-verified"
+        },
+        {
           "slug": "16-ingestion-workbench",
           "label": "Feed、Mapper 與草稿審核",
           "anchor": "ingestion-processing"

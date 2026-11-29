@@ -1,6 +1,6 @@
 # SecTools OpenCTI 教學實驗
 
-固定 OpenCTI `7.261124.0`，搭配八個 Docker Compose 服務。這是單機虛構資料實驗，不是正式環境部署模板。主機入口 `http://localhost:18080`；容器內平台入口 `http://opencti:8080`。
+固定 OpenCTI `7.261124.0`，搭配八個 Docker Compose 服務。這是單機教學實驗，不是正式環境部署模板。功能驗證使用虛構資料；可選的 CISA 與 MITRE Connector 另匯入真實官方公開情資。主機入口 `http://localhost:18080`；容器內平台入口 `http://opencti:8080`。
 
 ## 啟動
 
@@ -132,6 +132,24 @@ docker compose exec -T worker python < workspace-check.py
 - `workspace-check.py`：手動 Coverage／Result 與技術關聯、虛構評分修改；停用且非預設 Custom View 配置匯出入。Task 流程只讀盤點，不變更全站定義。
 
 原始紀錄分別在 `verification/intake.txt`、`verification/inference.txt`、`verification/workspace.txt`。核准前後以 STIX ID 和欄位核對，不能要求 internal ID 相同；手動分數僅測資料儲存，沒有實際端點測試。執行前先讀第 15–17 章的限制與清理方式，勿對正式資料嘗試合併。
+
+## 真實公開情資來源
+
+從儲存庫根目錄，沿用既有平台與 `.env`，依序啟動及驗收：
+
+```sh
+docker --context colima-opencti-tutorial compose -f lab/compose.yaml -f lab/compose.cisa.yaml up -d --no-deps connector-cisa
+docker --context colima-opencti-tutorial compose -f lab/compose.yaml exec -T worker python < lab/cisa-check.py
+docker --context colima-opencti-tutorial compose -f lab/compose.yaml exec -T worker python < lab/cisa-provenance.py
+docker --context colima-opencti-tutorial compose -f lab/compose.yaml -f lab/compose.mitre.yaml up -d --no-deps connector-mitre
+docker --context colima-opencti-tutorial compose -f lab/compose.yaml exec -T worker python < lab/mitre-check.py
+```
+
+CISA 使用官方公開鏡像與每日排程，MITRE 使用固定 Enterprise ATT&CK 19.1 快照且單次執行。兩者匯入真實資料，與先前虛構案例不同。來源驗證報告由教學驗收者建立，不冒稱 CISA 原始報告。實際欄位限制、狀態重跑、工作台指令與停止方式見第 21 章；正式部署另配專用服務帳號。
+
+## 本輪社群版補充
+
+在 `lab` 目錄，`form-access-check.py` 驗證表單專用能力、直接寫入拒絕及強制草稿；`dashboard-check.py` 驗證設定匯出入及只含自己新虛構資料的公開檢視，最後停用；`events-check.py` 驗證同一 STIX ID 的觀察計數與 Sighting 方向。三者會保留教學物件；不可把 API 驗證稱為 SIEM 偵測或全部 UI 點擊已通過。
 
 ## 收尾
 
