@@ -1,0 +1,801 @@
+{
+  "checked_on": "2026-11-29",
+  "source": "https://docs.opencti.io/latest/",
+  "pages": [
+    {
+      "path": "deployment/overview/",
+      "title": "Overview",
+      "zh": "部署架構"
+    },
+    {
+      "path": "deployment/installation/",
+      "title": "Installation",
+      "zh": "安裝"
+    },
+    {
+      "path": "deployment/configuration/",
+      "title": "Configuration",
+      "zh": "平台設定"
+    },
+    {
+      "path": "deployment/authentication/",
+      "title": "Authentication via environment variables",
+      "zh": "環境變數驗證設定"
+    },
+    {
+      "path": "deployment/telemetry/",
+      "title": "Observability metrics",
+      "zh": "可觀測性指標"
+    },
+    {
+      "path": "deployment/upgrade/",
+      "title": "Upgrade",
+      "zh": "版本升級"
+    },
+    {
+      "path": "deployment/connectors/",
+      "title": "Connectors",
+      "zh": "部署 Connector"
+    },
+    {
+      "path": "deployment/integrations/",
+      "title": "Integrations",
+      "zh": "整合服務"
+    },
+    {
+      "path": "deployment/mcp-server/",
+      "title": "MCP server (via XTM One)",
+      "zh": "MCP 與 XTM One"
+    },
+    {
+      "path": "deployment/integration-manager/",
+      "title": "Overview",
+      "zh": "Integration Manager 概觀"
+    },
+    {
+      "path": "deployment/integration-manager/quick-start/",
+      "title": "Quick start",
+      "zh": "Integration Manager 快速開始"
+    },
+    {
+      "path": "deployment/integration-manager/architecture/",
+      "title": "Architecture",
+      "zh": "Integration Manager 架構"
+    },
+    {
+      "path": "deployment/integration-manager/registry-authentication/",
+      "title": "Private registry authentication",
+      "zh": "私有映像倉庫驗證"
+    },
+    {
+      "path": "deployment/integration-manager/proxy-configuration/",
+      "title": "Proxy support",
+      "zh": "代理伺服器支援"
+    },
+    {
+      "path": "deployment/integration-manager/installation/",
+      "title": "Installation guide",
+      "zh": "Integration Manager 安裝"
+    },
+    {
+      "path": "deployment/integration-manager/configuration/",
+      "title": "Configuration",
+      "zh": "Integration Manager 設定"
+    },
+    {
+      "path": "deployment/integration-manager/migration/",
+      "title": "Migration guide",
+      "zh": "Integration Manager 遷移"
+    },
+    {
+      "path": "deployment/integration-manager/troubleshooting/",
+      "title": "Troubleshooting guide",
+      "zh": "Integration Manager 排錯"
+    },
+    {
+      "path": "deployment/resources/",
+      "title": "Other resources",
+      "zh": "其他部署資源"
+    },
+    {
+      "path": "deployment/advanced/managers/",
+      "title": "Platform managers",
+      "zh": "平台背景管理程序"
+    },
+    {
+      "path": "deployment/advanced/security-configuration/",
+      "title": "Security configuration",
+      "zh": "進階安全設定"
+    },
+    {
+      "path": "deployment/advanced/liveness-probe/",
+      "title": "Liveness probe",
+      "zh": "存活探測"
+    },
+    {
+      "path": "deployment/advanced/clustering/",
+      "title": "Clustering",
+      "zh": "叢集部署"
+    },
+    {
+      "path": "deployment/advanced/rollover/",
+      "title": "Indices and rollover",
+      "zh": "索引與 rollover"
+    },
+    {
+      "path": "deployment/advanced/map/",
+      "title": "Map customization",
+      "zh": "地圖客製"
+    },
+    {
+      "path": "deployment/advanced/ai-import-document/",
+      "title": "On-premise AI extraction",
+      "zh": "內部部署 AI 抽取"
+    },
+    {
+      "path": "deployment/advanced/rate-limiting/",
+      "title": "Rate limiting",
+      "zh": "速率限制"
+    },
+    {
+      "path": "deployment/advanced/troubleshooting/",
+      "title": "Troubleshooting",
+      "zh": "進階疑難排解"
+    },
+    {
+      "path": "deployment/breaking-changes/",
+      "title": "Index",
+      "zh": "重大變更索引"
+    },
+    {
+      "path": "deployment/breaking-changes/elasticsearch-9-support/",
+      "title": "Elasticsearch 9 support",
+      "zh": "Elasticsearch 9 遷移"
+    },
+    {
+      "path": "deployment/breaking-changes/7.260224.0-SSO-authentication-migration/",
+      "title": "SSO Migration from environment variable to UI",
+      "zh": "SSO 從環境變數轉為介面設定"
+    },
+    {
+      "path": "deployment/breaking-changes/6.8-client-python-metrics/",
+      "title": "Metrics renamed in Client Python",
+      "zh": "Python 用戶端指標更名"
+    },
+    {
+      "path": "deployment/breaking-changes/6.5-generation-scenario-opencti-openbas-placeholders/",
+      "title": "OpenBAS scenario generation",
+      "zh": "OpenBAS 情境產生遷移"
+    },
+    {
+      "path": "deployment/breaking-changes/6.3-removing-some-connectors/",
+      "title": "Stream connectors data import",
+      "zh": "Stream 匯入遷移"
+    },
+    {
+      "path": "deployment/breaking-changes/6.2-promote-to-indicator/",
+      "title": "Promote to Indicator",
+      "zh": "可觀測資料提升為指標的變更"
+    },
+    {
+      "path": "deployment/breaking-changes/6.2-saml-authentication/",
+      "title": "SAML authentication",
+      "zh": "SAML 驗證遷移"
+    },
+    {
+      "path": "deployment/breaking-changes/5.12-filters/",
+      "title": "New filter API",
+      "zh": "新版篩選 API"
+    },
+    {
+      "path": "usage/getting-started/",
+      "title": "Getting started",
+      "zh": "開始使用"
+    },
+    {
+      "path": "usage/data-model/",
+      "title": "Data model",
+      "zh": "資料模型概念"
+    },
+    {
+      "path": "usage/nested/",
+      "title": "Nested objects",
+      "zh": "巢狀物件"
+    },
+    {
+      "path": "usage/containers/",
+      "title": "Containers",
+      "zh": "知識容器"
+    },
+    {
+      "path": "usage/deduplication/",
+      "title": "Deduplication",
+      "zh": "資料去重"
+    },
+    {
+      "path": "usage/reliability-confidence/",
+      "title": "Reliability and confidence",
+      "zh": "可靠度與信心"
+    },
+    {
+      "path": "usage/dates/",
+      "title": "Meaning of dates",
+      "zh": "日期語意"
+    },
+    {
+      "path": "usage/copilot/",
+      "title": "CTI Copilot ✨",
+      "zh": "CTI Copilot"
+    },
+    {
+      "path": "usage/overview/",
+      "title": "Overview",
+      "zh": "探索知識概觀"
+    },
+    {
+      "path": "usage/search/",
+      "title": "Search for knowledge",
+      "zh": "搜尋知識"
+    },
+    {
+      "path": "usage/insights/",
+      "title": "Insights and summaries ✨",
+      "zh": "Insights 與摘要"
+    },
+    {
+      "path": "usage/pir/",
+      "title": "Priority Intelligence Requirements",
+      "zh": "優先情資需求 PIR"
+    },
+    {
+      "path": "usage/exploring-analysis/",
+      "title": "Analysis",
+      "zh": "分析資料類型"
+    },
+    {
+      "path": "usage/exploring-cases/",
+      "title": "Cases",
+      "zh": "案件類型"
+    },
+    {
+      "path": "usage/exploring-events/",
+      "title": "Events",
+      "zh": "事件類型"
+    },
+    {
+      "path": "usage/exploring-observations/",
+      "title": "Observations",
+      "zh": "可觀測資料與指標"
+    },
+    {
+      "path": "usage/exploring-threats/",
+      "title": "Threats",
+      "zh": "威脅類型"
+    },
+    {
+      "path": "usage/exploring-arsenal/",
+      "title": "Arsenal",
+      "zh": "攻擊資源類型"
+    },
+    {
+      "path": "usage/exploring-techniques/",
+      "title": "Techniques",
+      "zh": "技術與防禦措施"
+    },
+    {
+      "path": "usage/exploring-entities/",
+      "title": "Entities",
+      "zh": "身分類型"
+    },
+    {
+      "path": "usage/exploring-locations/",
+      "title": "Locations",
+      "zh": "地理位置"
+    },
+    {
+      "path": "usage/graphs/",
+      "title": "Work with graphs",
+      "zh": "圖譜操作"
+    },
+    {
+      "path": "usage/pivoting/",
+      "title": "Pivot and investigate",
+      "zh": "轉查與調查"
+    },
+    {
+      "path": "usage/import/getting-started/",
+      "title": "Getting started",
+      "zh": "自動匯入入門"
+    },
+    {
+      "path": "usage/import/external-connectors/",
+      "title": "Connectors",
+      "zh": "外部 Connector"
+    },
+    {
+      "path": "usage/import/internal-streams/",
+      "title": "Streams",
+      "zh": "即時串流匯入"
+    },
+    {
+      "path": "usage/import/taxii-feed/",
+      "title": "TAXII Feed",
+      "zh": "TAXII 拉取"
+    },
+    {
+      "path": "usage/import/taxii-push/",
+      "title": "TAXII push",
+      "zh": "TAXII 推送"
+    },
+    {
+      "path": "usage/import/rss-feed/",
+      "title": "RSS Feed",
+      "zh": "RSS Feed"
+    },
+    {
+      "path": "usage/import/csv-feed/",
+      "title": "CSV Feed",
+      "zh": "CSV Feed"
+    },
+    {
+      "path": "usage/import/json-feed/",
+      "title": "JSON Feed",
+      "zh": "JSON Feed"
+    },
+    {
+      "path": "usage/import/advanced-feed-configuration/",
+      "title": "Advanced feed configuration",
+      "zh": "Feed 進階設定"
+    },
+    {
+      "path": "usage/import-files/",
+      "title": "Import from files",
+      "zh": "檔案匯入"
+    },
+    {
+      "path": "usage/manual-creation/",
+      "title": "Manual creations",
+      "zh": "手動建立知識"
+    },
+    {
+      "path": "usage/form-intake/",
+      "title": "Create via form",
+      "zh": "表單建立知識"
+    },
+    {
+      "path": "usage/draftWorkspaces/",
+      "title": "Draft workspaces",
+      "zh": "草稿工作區"
+    },
+    {
+      "path": "usage/workbench/",
+      "title": "Analyst workbench",
+      "zh": "分析師工作台"
+    },
+    {
+      "path": "usage/inferences/",
+      "title": "Inferences and reasoning",
+      "zh": "推論與推理"
+    },
+    {
+      "path": "usage/enrichment/",
+      "title": "Enrichment connectors",
+      "zh": "情資補充 Connector"
+    },
+    {
+      "path": "usage/merging/",
+      "title": "Merge objects",
+      "zh": "合併物件"
+    },
+    {
+      "path": "usage/refine-content/",
+      "title": "Refine content ✨",
+      "zh": "AI 文字改善"
+    },
+    {
+      "path": "usage/case-management/",
+      "title": "Case management",
+      "zh": "案件管理"
+    },
+    {
+      "path": "usage/notifications/",
+      "title": "Notifications and alerting",
+      "zh": "通知與告警"
+    },
+    {
+      "path": "usage/background-tasks/",
+      "title": "Background tasks",
+      "zh": "背景任務"
+    },
+    {
+      "path": "usage/dashboards/",
+      "title": "Custom dashboards",
+      "zh": "自訂儀表板"
+    },
+    {
+      "path": "usage/dashboards-variables/",
+      "title": "Dashboard variables and presets",
+      "zh": "儀表板變數與預設值"
+    },
+    {
+      "path": "usage/dashboards-share/",
+      "title": "Share custom dashboards",
+      "zh": "分享儀表板"
+    },
+    {
+      "path": "usage/widgets/",
+      "title": "Widget creation",
+      "zh": "建立 Widget"
+    },
+    {
+      "path": "usage/time-series-breakdown/",
+      "title": "Time series breakdown",
+      "zh": "時間序列分類"
+    },
+    {
+      "path": "usage/tips-widget-creation/",
+      "title": "Tips for widget creation",
+      "zh": "Widget 設計技巧"
+    },
+    {
+      "path": "usage/custom-views/",
+      "title": "Custom views",
+      "zh": "自訂視圖"
+    },
+    {
+      "path": "usage/draft-workflow/",
+      "title": "Draft workflow",
+      "zh": "草稿工作流程"
+    },
+    {
+      "path": "usage/workflows/",
+      "title": "Entities workflow",
+      "zh": "實體工作流程"
+    },
+    {
+      "path": "usage/indicators-lifecycle/",
+      "title": "Indicators lifecycle",
+      "zh": "指標生命週期"
+    },
+    {
+      "path": "usage/playbook-automation/",
+      "title": "Introduction",
+      "zh": "Playbook 自動化概念"
+    },
+    {
+      "path": "usage/playbook-creation/",
+      "title": "Playbook creation",
+      "zh": "建立 Playbook"
+    },
+    {
+      "path": "usage/playbook-components/",
+      "title": "Playbook components",
+      "zh": "Playbook 元件"
+    },
+    {
+      "path": "usage/security-coverage/",
+      "title": "Security Coverage",
+      "zh": "安全涵蓋分析"
+    },
+    {
+      "path": "usage/dataSanityManager/",
+      "title": "Data consistency",
+      "zh": "資料一致性"
+    },
+    {
+      "path": "usage/delete-restore/",
+      "title": "Delete and restore knowledge",
+      "zh": "刪除與還原知識"
+    },
+    {
+      "path": "usage/feeds/",
+      "title": "Native feeds",
+      "zh": "原生分享 Feed"
+    },
+    {
+      "path": "usage/export/",
+      "title": "Manual export",
+      "zh": "手動匯出"
+    },
+    {
+      "path": "usage/xtm-hub-news-feed/",
+      "title": "XTM Hub news feed",
+      "zh": "XTM Hub 消息"
+    },
+    {
+      "path": "administration/introduction/",
+      "title": "Introduction",
+      "zh": "管理入門"
+    },
+    {
+      "path": "administration/enterprise/",
+      "title": "Enterprise edition",
+      "zh": "企業版"
+    },
+    {
+      "path": "administration/product-life-cycle/",
+      "title": "Product life cycle",
+      "zh": "產品生命週期"
+    },
+    {
+      "path": "administration/merging/",
+      "title": "Merging and de-duplication",
+      "zh": "合併與去重管理"
+    },
+    {
+      "path": "administration/csv-mappers/",
+      "title": "CSV Mappers",
+      "zh": "CSV Mapper"
+    },
+    {
+      "path": "administration/json-mappers/",
+      "title": "JSON Mappers",
+      "zh": "JSON Mapper"
+    },
+    {
+      "path": "administration/ingestion-health/",
+      "title": "Ingestion health",
+      "zh": "資料攝取健康度"
+    },
+    {
+      "path": "administration/parameters/",
+      "title": "Parameters",
+      "zh": "平台參數"
+    },
+    {
+      "path": "administration/authentication-via-ui/",
+      "title": "Authentication",
+      "zh": "介面設定驗證"
+    },
+    {
+      "path": "administration/smtp-configuration/",
+      "title": "SMTP configuration",
+      "zh": "SMTP 設定"
+    },
+    {
+      "path": "administration/cookies/",
+      "title": "Cookies",
+      "zh": "Cookie 設定"
+    },
+    {
+      "path": "administration/policies/",
+      "title": "Policies",
+      "zh": "安全政策"
+    },
+    {
+      "path": "administration/users/",
+      "title": "Users and RBAC",
+      "zh": "使用者與 RBAC"
+    },
+    {
+      "path": "administration/users-merge/",
+      "title": "Merging users",
+      "zh": "合併使用者"
+    },
+    {
+      "path": "administration/protect-sensitive-configuration/",
+      "title": "Protect sensitive configuration",
+      "zh": "保護敏感設定"
+    },
+    {
+      "path": "administration/segregation/",
+      "title": "Marking restriction",
+      "zh": "標記存取限制"
+    },
+    {
+      "path": "administration/organization-segregation/",
+      "title": "Overview",
+      "zh": "組織隔離概觀"
+    },
+    {
+      "path": "administration/Part%201%20-%20Organization-Based%20Segregation%20Concept%2C%20Installation%20%26%20RBAC%20Setup/",
+      "title": "Organization-Based Segregation Concept Installation & RBAC Setup",
+      "zh": "組織隔離安裝與 RBAC"
+    },
+    {
+      "path": "administration/Part%202%20-%20Customizing%20the%20Platform%20as%20the%20Main%20Organization/",
+      "title": "Customizing the Platform as the Main Organization",
+      "zh": "主要組織平台客製"
+    },
+    {
+      "path": "administration/Part%203%20-%20How%20to%20Share%20Data%20With%20Organizations/",
+      "title": "How to Share Data With Organizations",
+      "zh": "組織間資料分享"
+    },
+    {
+      "path": "administration/authorized-members/",
+      "title": "Authorized members",
+      "zh": "授權成員"
+    },
+    {
+      "path": "administration/request-access/",
+      "title": "Request access",
+      "zh": "申請存取"
+    },
+    {
+      "path": "administration/dissemination-list/",
+      "title": "Dissemination list",
+      "zh": "分送名單"
+    },
+    {
+      "path": "administration/email-templates/",
+      "title": "Email templates",
+      "zh": "郵件模板"
+    },
+    {
+      "path": "administration/entities/",
+      "title": "Entity types",
+      "zh": "實體類型客製"
+    },
+    {
+      "path": "administration/custom-fields/",
+      "title": "Custom fields",
+      "zh": "自訂欄位"
+    },
+    {
+      "path": "administration/reasoning/",
+      "title": "Rules engine",
+      "zh": "規則引擎"
+    },
+    {
+      "path": "administration/notifiers/",
+      "title": "Custom notifiers",
+      "zh": "自訂通知器"
+    },
+    {
+      "path": "administration/notifier-samples/",
+      "title": "Notifier samples",
+      "zh": "通知器範例"
+    },
+    {
+      "path": "administration/tips-to-create-a-custom-notifier/",
+      "title": "Tips to create notifiers",
+      "zh": "通知器設計技巧"
+    },
+    {
+      "path": "administration/retentions/",
+      "title": "Retention policies",
+      "zh": "資料保留政策"
+    },
+    {
+      "path": "administration/decay-rules/",
+      "title": "Decay rules",
+      "zh": "指標衰減規則"
+    },
+    {
+      "path": "administration/decay-exclusion-rules/",
+      "title": "Decay exclusion rules",
+      "zh": "衰減排除規則"
+    },
+    {
+      "path": "administration/fintel-designs/",
+      "title": "Fintel designs",
+      "zh": "Fintel 視覺設計"
+    },
+    {
+      "path": "administration/exclusion-lists/",
+      "title": "Exclusion lists",
+      "zh": "排除清單"
+    },
+    {
+      "path": "administration/ontologies/",
+      "title": "Taxonomies",
+      "zh": "分類法管理"
+    },
+    {
+      "path": "administration/audit/overview/",
+      "title": "Overview",
+      "zh": "活動稽核概觀"
+    },
+    {
+      "path": "administration/audit/events/",
+      "title": "Events",
+      "zh": "稽核事件"
+    },
+    {
+      "path": "administration/audit/configuration/",
+      "title": "Configuration",
+      "zh": "稽核設定"
+    },
+    {
+      "path": "administration/audit/triggers/",
+      "title": "Activity triggers",
+      "zh": "活動觸發器"
+    },
+    {
+      "path": "administration/file-indexing/",
+      "title": "File indexing",
+      "zh": "附件索引"
+    },
+    {
+      "path": "administration/support-package/",
+      "title": "Support package",
+      "zh": "支援資料包"
+    },
+    {
+      "path": "administration/hub/",
+      "title": "XTM Hub",
+      "zh": "XTM Hub 整合"
+    },
+    {
+      "path": "reference/data-model/",
+      "title": "Data model",
+      "zh": "資料模型參考"
+    },
+    {
+      "path": "reference/data-processing/",
+      "title": "Data processing",
+      "zh": "資料處理流程"
+    },
+    {
+      "path": "reference/taxonomy/",
+      "title": "Taxonomy",
+      "zh": "詞彙表參考"
+    },
+    {
+      "path": "reference/artificial-intelligence/",
+      "title": "Artificial intelligence",
+      "zh": "人工智慧參考"
+    },
+    {
+      "path": "reference/api/",
+      "title": "GraphQL API",
+      "zh": "GraphQL API"
+    },
+    {
+      "path": "reference/filters/",
+      "title": "Filters knowledge",
+      "zh": "篩選語法參考"
+    },
+    {
+      "path": "reference/streaming/",
+      "title": "Data Streaming",
+      "zh": "資料串流參考"
+    },
+    {
+      "path": "reference/usage-telemetry/",
+      "title": "Usage telemetry",
+      "zh": "使用遙測"
+    },
+    {
+      "path": "reference/fips/",
+      "title": "FIPS 140-3 installation",
+      "zh": "FIPS 140-3 部署"
+    },
+    {
+      "path": "development/environment_ubuntu/",
+      "title": "Ubuntu",
+      "zh": "Ubuntu 開發環境"
+    },
+    {
+      "path": "development/environment_windows/",
+      "title": "Windows",
+      "zh": "Windows 開發環境"
+    },
+    {
+      "path": "development/platform/",
+      "title": "Platform",
+      "zh": "平台開發"
+    },
+    {
+      "path": "development/python/",
+      "title": "Python library",
+      "zh": "Python 函式庫"
+    },
+    {
+      "path": "development/connectors/",
+      "title": "Connectors",
+      "zh": "Connector 開發"
+    },
+    {
+      "path": "development/integration-manager/",
+      "title": "Integration Manager",
+      "zh": "Integration Manager 開發"
+    },
+    {
+      "path": "development/api-usage/",
+      "title": "Playground",
+      "zh": "GraphQL Playground"
+    }
+  ]
+}

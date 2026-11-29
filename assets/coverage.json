@@ -1,0 +1,2205 @@
+{
+  "checked_on": "2026-11-29",
+  "source": "https://docs.opencti.io/latest/",
+  "scope": "Official navigation entries, not exhaustive parameter coverage or proof of execution",
+  "total": 159,
+  "pages": [
+    {
+      "path": "deployment/overview/",
+      "title": "Overview",
+      "zh": "部署架構",
+      "chapters": [
+        {
+          "slug": "01-architecture",
+          "label": "平台架構與環境準備",
+          "anchor": "service-map"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/installation/",
+      "title": "Installation",
+      "zh": "安裝",
+      "chapters": [
+        {
+          "slug": "02-docker",
+          "label": "Docker 安裝與啟動",
+          "anchor": "stop-safely"
+        },
+        {
+          "slug": "09-security",
+          "label": "安全與權限管理",
+          "anchor": "security-proxy"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/configuration/",
+      "title": "Configuration",
+      "zh": "平台設定",
+      "chapters": [
+        {
+          "slug": "11-troubleshooting",
+          "label": "疑難排解與查錯清單",
+          "anchor": "troubleshooting-access"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/authentication/",
+      "title": "Authentication via environment variables",
+      "zh": "環境變數驗證設定",
+      "chapters": [
+        {
+          "slug": "09-security",
+          "label": "安全與權限管理",
+          "anchor": "security-auth-migration"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/telemetry/",
+      "title": "Observability metrics",
+      "zh": "可觀測性指標",
+      "chapters": [
+        {
+          "slug": "10-operations",
+          "label": "備份、升級與監控",
+          "anchor": "operations-monitor"
+        },
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-health"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/upgrade/",
+      "title": "Upgrade",
+      "zh": "版本升級",
+      "chapters": [
+        {
+          "slug": "10-operations",
+          "label": "備份、升級與監控",
+          "anchor": "operations-upgrade"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/connectors/",
+      "title": "Connectors",
+      "zh": "部署 Connector",
+      "chapters": [
+        {
+          "slug": "00-introduction",
+          "label": "從這裡開始",
+          "anchor": "concepts"
+        },
+        {
+          "slug": "06-connectors",
+          "label": "Connector 與資料匯入",
+          "anchor": "connector-config"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/integrations/",
+      "title": "Integrations",
+      "zh": "整合服務",
+      "chapters": [
+        {
+          "slug": "06-connectors",
+          "label": "Connector 與資料匯入",
+          "anchor": "connector-other-systems"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/mcp-server/",
+      "title": "MCP server (via XTM One)",
+      "zh": "MCP 與 XTM One",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-mcp"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/integration-manager/",
+      "title": "Overview",
+      "zh": "Integration Manager 概觀",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-composer"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/integration-manager/quick-start/",
+      "title": "Quick start",
+      "zh": "Integration Manager 快速開始",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-composer"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/integration-manager/architecture/",
+      "title": "Architecture",
+      "zh": "Integration Manager 架構",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-composer"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/integration-manager/registry-authentication/",
+      "title": "Private registry authentication",
+      "zh": "私有映像倉庫驗證",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-composer-network"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/integration-manager/proxy-configuration/",
+      "title": "Proxy support",
+      "zh": "代理伺服器支援",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-composer-network"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/integration-manager/installation/",
+      "title": "Installation guide",
+      "zh": "Integration Manager 安裝",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-composer"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/integration-manager/configuration/",
+      "title": "Configuration",
+      "zh": "Integration Manager 設定",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-composer"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/integration-manager/migration/",
+      "title": "Migration guide",
+      "zh": "Integration Manager 遷移",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-composer-network"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/integration-manager/troubleshooting/",
+      "title": "Troubleshooting guide",
+      "zh": "Integration Manager 排錯",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-composer-network"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/resources/",
+      "title": "Other resources",
+      "zh": "其他部署資源",
+      "chapters": [
+        {
+          "slug": "00-introduction",
+          "label": "從這裡開始",
+          "anchor": "intro-learning-resources"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/advanced/managers/",
+      "title": "Platform managers",
+      "zh": "平台背景管理程序",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-managers"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/advanced/security-configuration/",
+      "title": "Security configuration",
+      "zh": "進階安全設定",
+      "chapters": [
+        {
+          "slug": "09-security",
+          "label": "安全與權限管理",
+          "anchor": "security-proxy"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/advanced/liveness-probe/",
+      "title": "Liveness probe",
+      "zh": "存活探測",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-health"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/advanced/clustering/",
+      "title": "Clustering",
+      "zh": "叢集部署",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-cluster"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/advanced/rollover/",
+      "title": "Indices and rollover",
+      "zh": "索引與 rollover",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-storage-rate"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/advanced/map/",
+      "title": "Map customization",
+      "zh": "地圖客製",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-map-ai"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/advanced/ai-import-document/",
+      "title": "On-premise AI extraction",
+      "zh": "內部部署 AI 抽取",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-map-ai"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/advanced/rate-limiting/",
+      "title": "Rate limiting",
+      "zh": "速率限制",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-storage-rate"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/advanced/troubleshooting/",
+      "title": "Troubleshooting",
+      "zh": "進階疑難排解",
+      "chapters": [
+        {
+          "slug": "11-troubleshooting",
+          "label": "疑難排解與查錯清單",
+          "anchor": "troubleshooting-ingestion"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/breaking-changes/",
+      "title": "Index",
+      "zh": "重大變更索引",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-migration"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/breaking-changes/elasticsearch-9-support/",
+      "title": "Elasticsearch 9 support",
+      "zh": "Elasticsearch 9 遷移",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-migration"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/breaking-changes/7.260224.0-SSO-authentication-migration/",
+      "title": "SSO Migration from environment variable to UI",
+      "zh": "SSO 從環境變數轉為介面設定",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-migration"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/breaking-changes/6.8-client-python-metrics/",
+      "title": "Metrics renamed in Client Python",
+      "zh": "Python 用戶端指標更名",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-migration"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/breaking-changes/6.5-generation-scenario-opencti-openbas-placeholders/",
+      "title": "OpenBAS scenario generation",
+      "zh": "OpenBAS 情境產生遷移",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-migration"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/breaking-changes/6.3-removing-some-connectors/",
+      "title": "Stream connectors data import",
+      "zh": "Stream 匯入遷移",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-migration"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/breaking-changes/6.2-promote-to-indicator/",
+      "title": "Promote to Indicator",
+      "zh": "可觀測資料提升為指標的變更",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-migration"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/breaking-changes/6.2-saml-authentication/",
+      "title": "SAML authentication",
+      "zh": "SAML 驗證遷移",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-migration"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "deployment/breaking-changes/5.12-filters/",
+      "title": "New filter API",
+      "zh": "新版篩選 API",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-migration"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/getting-started/",
+      "title": "Getting started",
+      "zh": "開始使用",
+      "chapters": [
+        {
+          "slug": "00-introduction",
+          "label": "從這裡開始",
+          "anchor": "opencti"
+        },
+        {
+          "slug": "03-first-login",
+          "label": "第一次登入與驗收",
+          "anchor": "first-checklist"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/data-model/",
+      "title": "Data model",
+      "zh": "資料模型概念",
+      "chapters": [
+        {
+          "slug": "00-introduction",
+          "label": "從這裡開始",
+          "anchor": "concepts"
+        },
+        {
+          "slug": "04-data-model",
+          "label": "資料模型與 STIX",
+          "anchor": "model-objects"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/nested/",
+      "title": "Nested objects",
+      "zh": "巢狀物件",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "搜尋、PIR 與知識探索",
+          "anchor": "exploration-nested"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/containers/",
+      "title": "Containers",
+      "zh": "知識容器",
+      "chapters": [
+        {
+          "slug": "05-first-investigation",
+          "label": "第一份報告與關係圖",
+          "anchor": "first-report"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/deduplication/",
+      "title": "Deduplication",
+      "zh": "資料去重",
+      "chapters": [
+        {
+          "slug": "04-data-model",
+          "label": "資料模型與 STIX",
+          "anchor": "model-quality"
+        },
+        {
+          "slug": "05-first-investigation",
+          "label": "第一份報告與關係圖",
+          "anchor": "first-review"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/reliability-confidence/",
+      "title": "Reliability and confidence",
+      "zh": "可靠度與信心",
+      "chapters": [
+        {
+          "slug": "04-data-model",
+          "label": "資料模型與 STIX",
+          "anchor": "model-confidence"
+        },
+        {
+          "slug": "12-capstone",
+          "label": "端到端案例與驗收",
+          "anchor": "capstone-model"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/dates/",
+      "title": "Meaning of dates",
+      "zh": "日期語意",
+      "chapters": [
+        {
+          "slug": "04-data-model",
+          "label": "資料模型與 STIX",
+          "anchor": "model-time"
+        },
+        {
+          "slug": "14-exploration",
+          "label": "搜尋、PIR 與知識探索",
+          "anchor": "exploration-dates"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/copilot/",
+      "title": "CTI Copilot ✨",
+      "zh": "CTI Copilot",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-ai"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/overview/",
+      "title": "Overview",
+      "zh": "探索知識概觀",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "搜尋、PIR 與知識探索",
+          "anchor": "exploration-page"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/search/",
+      "title": "Search for knowledge",
+      "zh": "搜尋知識",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "搜尋、PIR 與知識探索",
+          "anchor": "exploration-search"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/insights/",
+      "title": "Insights and summaries ✨",
+      "zh": "Insights 與摘要",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-ai"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/pir/",
+      "title": "Priority Intelligence Requirements",
+      "zh": "優先情資需求 PIR",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "搜尋、PIR 與知識探索",
+          "anchor": "exploration-pir"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/exploring-analysis/",
+      "title": "Analysis",
+      "zh": "分析資料類型",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "搜尋、PIR 與知識探索",
+          "anchor": "exploration-navigation"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/exploring-cases/",
+      "title": "Cases",
+      "zh": "案件類型",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "搜尋、PIR 與知識探索",
+          "anchor": "exploration-navigation"
+        },
+        {
+          "slug": "15-dashboards-cases",
+          "label": "儀表板、案件與通知",
+          "anchor": "workspace-cases"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/exploring-events/",
+      "title": "Events",
+      "zh": "事件類型",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "搜尋、PIR 與知識探索",
+          "anchor": "exploration-navigation"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/exploring-observations/",
+      "title": "Observations",
+      "zh": "可觀測資料與指標",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "搜尋、PIR 與知識探索",
+          "anchor": "exploration-navigation"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/exploring-threats/",
+      "title": "Threats",
+      "zh": "威脅類型",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "搜尋、PIR 與知識探索",
+          "anchor": "exploration-navigation"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/exploring-arsenal/",
+      "title": "Arsenal",
+      "zh": "攻擊資源類型",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "搜尋、PIR 與知識探索",
+          "anchor": "exploration-navigation"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/exploring-techniques/",
+      "title": "Techniques",
+      "zh": "技術與防禦措施",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "搜尋、PIR 與知識探索",
+          "anchor": "exploration-navigation"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/exploring-entities/",
+      "title": "Entities",
+      "zh": "身分類型",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "搜尋、PIR 與知識探索",
+          "anchor": "exploration-nested"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/exploring-locations/",
+      "title": "Locations",
+      "zh": "地理位置",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "搜尋、PIR 與知識探索",
+          "anchor": "exploration-navigation"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/graphs/",
+      "title": "Work with graphs",
+      "zh": "圖譜操作",
+      "chapters": [
+        {
+          "slug": "05-first-investigation",
+          "label": "第一份報告與關係圖",
+          "anchor": "first-review"
+        },
+        {
+          "slug": "07-analysis-workflow",
+          "label": "調查、ATT&CK 與交付",
+          "anchor": "analysis-pivot"
+        },
+        {
+          "slug": "14-exploration",
+          "label": "搜尋、PIR 與知識探索",
+          "anchor": "exploration-graphs"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/pivoting/",
+      "title": "Pivot and investigate",
+      "zh": "轉查與調查",
+      "chapters": [
+        {
+          "slug": "07-analysis-workflow",
+          "label": "調查、ATT&CK 與交付",
+          "anchor": "analysis-pivot"
+        },
+        {
+          "slug": "14-exploration",
+          "label": "搜尋、PIR 與知識探索",
+          "anchor": "exploration-graphs"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/import/getting-started/",
+      "title": "Getting started",
+      "zh": "自動匯入入門",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-catalog"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/import/external-connectors/",
+      "title": "Connectors",
+      "zh": "外部 Connector",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-catalog"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/import/internal-streams/",
+      "title": "Streams",
+      "zh": "即時串流匯入",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-streams"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/import/taxii-feed/",
+      "title": "TAXII Feed",
+      "zh": "TAXII 拉取",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-taxii"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/import/taxii-push/",
+      "title": "TAXII push",
+      "zh": "TAXII 推送",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-taxii"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/import/rss-feed/",
+      "title": "RSS Feed",
+      "zh": "RSS Feed",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-rss"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/import/csv-feed/",
+      "title": "CSV Feed",
+      "zh": "CSV Feed",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-csv"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/import/json-feed/",
+      "title": "JSON Feed",
+      "zh": "JSON Feed",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-json"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/import/advanced-feed-configuration/",
+      "title": "Advanced feed configuration",
+      "zh": "Feed 進階設定",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-advanced"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/import-files/",
+      "title": "Import from files",
+      "zh": "檔案匯入",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-files"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/manual-creation/",
+      "title": "Manual creations",
+      "zh": "手動建立知識",
+      "chapters": [
+        {
+          "slug": "05-first-investigation",
+          "label": "第一份報告與關係圖",
+          "anchor": "first-report"
+        },
+        {
+          "slug": "12-capstone",
+          "label": "端到端案例與驗收",
+          "anchor": "capstone-input"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/form-intake/",
+      "title": "Create via form",
+      "zh": "表單建立知識",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-forms"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/draftWorkspaces/",
+      "title": "Draft workspaces",
+      "zh": "草稿工作區",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-review"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/workbench/",
+      "title": "Analyst workbench",
+      "zh": "分析師工作台",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-review"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/inferences/",
+      "title": "Inferences and reasoning",
+      "zh": "推論與推理",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-reasoning"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/enrichment/",
+      "title": "Enrichment connectors",
+      "zh": "情資補充 Connector",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-enrich-merge"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/merging/",
+      "title": "Merge objects",
+      "zh": "合併物件",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-enrich-merge"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/refine-content/",
+      "title": "Refine content ✨",
+      "zh": "AI 文字改善",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-ai"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/case-management/",
+      "title": "Case management",
+      "zh": "案件管理",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "儀表板、案件與通知",
+          "anchor": "workspace-cases"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/notifications/",
+      "title": "Notifications and alerting",
+      "zh": "通知與告警",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "儀表板、案件與通知",
+          "anchor": "workspace-notifications"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/background-tasks/",
+      "title": "Background tasks",
+      "zh": "背景任務",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "儀表板、案件與通知",
+          "anchor": "workspace-background"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/dashboards/",
+      "title": "Custom dashboards",
+      "zh": "自訂儀表板",
+      "chapters": [
+        {
+          "slug": "07-analysis-workflow",
+          "label": "調查、ATT&CK 與交付",
+          "anchor": "analysis-dashboards"
+        },
+        {
+          "slug": "15-dashboards-cases",
+          "label": "儀表板、案件與通知",
+          "anchor": "workspace-dashboard"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/dashboards-variables/",
+      "title": "Dashboard variables and presets",
+      "zh": "儀表板變數與預設值",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "儀表板、案件與通知",
+          "anchor": "workspace-variables"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/dashboards-share/",
+      "title": "Share custom dashboards",
+      "zh": "分享儀表板",
+      "chapters": [
+        {
+          "slug": "07-analysis-workflow",
+          "label": "調查、ATT&CK 與交付",
+          "anchor": "analysis-sharing"
+        },
+        {
+          "slug": "15-dashboards-cases",
+          "label": "儀表板、案件與通知",
+          "anchor": "workspace-sharing"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/widgets/",
+      "title": "Widget creation",
+      "zh": "建立 Widget",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "儀表板、案件與通知",
+          "anchor": "workspace-widgets"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/time-series-breakdown/",
+      "title": "Time series breakdown",
+      "zh": "時間序列分類",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "儀表板、案件與通知",
+          "anchor": "workspace-widgets"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/tips-widget-creation/",
+      "title": "Tips for widget creation",
+      "zh": "Widget 設計技巧",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "儀表板、案件與通知",
+          "anchor": "workspace-widgets"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/custom-views/",
+      "title": "Custom views",
+      "zh": "自訂視圖",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "儀表板、案件與通知",
+          "anchor": "workspace-custom-views"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/draft-workflow/",
+      "title": "Draft workflow",
+      "zh": "草稿工作流程",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-workflows"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/workflows/",
+      "title": "Entities workflow",
+      "zh": "實體工作流程",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-workflows"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/indicators-lifecycle/",
+      "title": "Indicators lifecycle",
+      "zh": "指標生命週期",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-indicators"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/playbook-automation/",
+      "title": "Introduction",
+      "zh": "Playbook 自動化概念",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-playbook"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/playbook-creation/",
+      "title": "Playbook creation",
+      "zh": "建立 Playbook",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-playbook"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/playbook-components/",
+      "title": "Playbook components",
+      "zh": "Playbook 元件",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-components"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/security-coverage/",
+      "title": "Security Coverage",
+      "zh": "安全涵蓋分析",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "儀表板、案件與通知",
+          "anchor": "workspace-coverage"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/dataSanityManager/",
+      "title": "Data consistency",
+      "zh": "資料一致性",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "儀表板、案件與通知",
+          "anchor": "workspace-consistency"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/delete-restore/",
+      "title": "Delete and restore knowledge",
+      "zh": "刪除與還原知識",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-lifecycle"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/feeds/",
+      "title": "Native feeds",
+      "zh": "原生分享 Feed",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-native-feeds"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/export/",
+      "title": "Manual export",
+      "zh": "手動匯出",
+      "chapters": [
+        {
+          "slug": "07-analysis-workflow",
+          "label": "調查、ATT&CK 與交付",
+          "anchor": "analysis-sharing"
+        },
+        {
+          "slug": "12-capstone",
+          "label": "端到端案例與驗收",
+          "anchor": "capstone-delivery"
+        },
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-export-fintel"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "usage/xtm-hub-news-feed/",
+      "title": "XTM Hub news feed",
+      "zh": "XTM Hub 消息",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "admin-navigation"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/introduction/",
+      "title": "Introduction",
+      "zh": "管理入門",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "admin-navigation"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/enterprise/",
+      "title": "Enterprise edition",
+      "zh": "企業版",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-ai"
+        },
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-edition-lifecycle"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/product-life-cycle/",
+      "title": "Product life cycle",
+      "zh": "產品生命週期",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-edition-lifecycle"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/merging/",
+      "title": "Merging and de-duplication",
+      "zh": "合併與去重管理",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-enrich-merge"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/csv-mappers/",
+      "title": "CSV Mappers",
+      "zh": "CSV Mapper",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-csv"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/json-mappers/",
+      "title": "JSON Mappers",
+      "zh": "JSON Mapper",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-json"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/ingestion-health/",
+      "title": "Ingestion health",
+      "zh": "資料攝取健康度",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-health"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/parameters/",
+      "title": "Parameters",
+      "zh": "平台參數",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-parameters"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/authentication-via-ui/",
+      "title": "Authentication",
+      "zh": "介面設定驗證",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-auth"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/smtp-configuration/",
+      "title": "SMTP configuration",
+      "zh": "SMTP 設定",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-auth"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/cookies/",
+      "title": "Cookies",
+      "zh": "Cookie 設定",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-auth"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/policies/",
+      "title": "Policies",
+      "zh": "安全政策",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-parameters"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/users/",
+      "title": "Users and RBAC",
+      "zh": "使用者與 RBAC",
+      "chapters": [
+        {
+          "slug": "09-security",
+          "label": "安全與權限管理",
+          "anchor": "security-rbac"
+        },
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-identities"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/users-merge/",
+      "title": "Merging users",
+      "zh": "合併使用者",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-identities"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/protect-sensitive-configuration/",
+      "title": "Protect sensitive configuration",
+      "zh": "保護敏感設定",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-identities"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/segregation/",
+      "title": "Marking restriction",
+      "zh": "標記存取限制",
+      "chapters": [
+        {
+          "slug": "09-security",
+          "label": "安全與權限管理",
+          "anchor": "security-markings"
+        },
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-segregation"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/organization-segregation/",
+      "title": "Overview",
+      "zh": "組織隔離概觀",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-segregation"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/Part%201%20-%20Organization-Based%20Segregation%20Concept%2C%20Installation%20%26%20RBAC%20Setup/",
+      "title": "Organization-Based Segregation Concept Installation & RBAC Setup",
+      "zh": "組織隔離安裝與 RBAC",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-segregation"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/Part%202%20-%20Customizing%20the%20Platform%20as%20the%20Main%20Organization/",
+      "title": "Customizing the Platform as the Main Organization",
+      "zh": "主要組織平台客製",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-segregation"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/Part%203%20-%20How%20to%20Share%20Data%20With%20Organizations/",
+      "title": "How to Share Data With Organizations",
+      "zh": "組織間資料分享",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-segregation"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/authorized-members/",
+      "title": "Authorized members",
+      "zh": "授權成員",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-segregation"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/request-access/",
+      "title": "Request access",
+      "zh": "申請存取",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-segregation"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/dissemination-list/",
+      "title": "Dissemination list",
+      "zh": "分送名單",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-mail"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/email-templates/",
+      "title": "Email templates",
+      "zh": "郵件模板",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-mail"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/entities/",
+      "title": "Entity types",
+      "zh": "實體類型客製",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-customize"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/custom-fields/",
+      "title": "Custom fields",
+      "zh": "自訂欄位",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-customize"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/reasoning/",
+      "title": "Rules engine",
+      "zh": "規則引擎",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-reasoning"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/notifiers/",
+      "title": "Custom notifiers",
+      "zh": "自訂通知器",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "儀表板、案件與通知",
+          "anchor": "workspace-notifier-templates"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/notifier-samples/",
+      "title": "Notifier samples",
+      "zh": "通知器範例",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "儀表板、案件與通知",
+          "anchor": "workspace-notifier-templates"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/tips-to-create-a-custom-notifier/",
+      "title": "Tips to create notifiers",
+      "zh": "通知器設計技巧",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "儀表板、案件與通知",
+          "anchor": "workspace-notifier-templates"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/retentions/",
+      "title": "Retention policies",
+      "zh": "資料保留政策",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-lifecycle"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/decay-rules/",
+      "title": "Decay rules",
+      "zh": "指標衰減規則",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-indicators"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/decay-exclusion-rules/",
+      "title": "Decay exclusion rules",
+      "zh": "衰減排除規則",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-exclusions"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/fintel-designs/",
+      "title": "Fintel designs",
+      "zh": "Fintel 視覺設計",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-export-fintel"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/exclusion-lists/",
+      "title": "Exclusion lists",
+      "zh": "排除清單",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-exclusions"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/ontologies/",
+      "title": "Taxonomies",
+      "zh": "分類法管理",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-customize"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/audit/overview/",
+      "title": "Overview",
+      "zh": "活動稽核概觀",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-observe"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/audit/events/",
+      "title": "Events",
+      "zh": "稽核事件",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-observe"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/audit/configuration/",
+      "title": "Configuration",
+      "zh": "稽核設定",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-observe"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/audit/triggers/",
+      "title": "Activity triggers",
+      "zh": "活動觸發器",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-observe"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/file-indexing/",
+      "title": "File indexing",
+      "zh": "附件索引",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-observe"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/support-package/",
+      "title": "Support package",
+      "zh": "支援資料包",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-observe"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "administration/hub/",
+      "title": "XTM Hub",
+      "zh": "XTM Hub 整合",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "平台管理與資料隔離",
+          "anchor": "administration-hub"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "reference/data-model/",
+      "title": "Data model",
+      "zh": "資料模型參考",
+      "chapters": [
+        {
+          "slug": "04-data-model",
+          "label": "資料模型與 STIX",
+          "anchor": "model-reference-practice"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "reference/data-processing/",
+      "title": "Data processing",
+      "zh": "資料處理流程",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feed、Mapper 與草稿審核",
+          "anchor": "ingestion-processing"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "reference/taxonomy/",
+      "title": "Taxonomy",
+      "zh": "詞彙表參考",
+      "chapters": [
+        {
+          "slug": "04-data-model",
+          "label": "資料模型與 STIX",
+          "anchor": "model-reference-practice"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "reference/artificial-intelligence/",
+      "title": "Artificial intelligence",
+      "zh": "人工智慧參考",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Playbook、自動化與分享",
+          "anchor": "automation-ai"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "reference/api/",
+      "title": "GraphQL API",
+      "zh": "GraphQL API",
+      "chapters": [
+        {
+          "slug": "03-first-login",
+          "label": "第一次登入與驗收",
+          "anchor": "first-checklist"
+        },
+        {
+          "slug": "08-api-automation",
+          "label": "API 與 Python 自動化",
+          "anchor": "api-purpose"
+        },
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-reference"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "reference/filters/",
+      "title": "Filters knowledge",
+      "zh": "篩選語法參考",
+      "chapters": [
+        {
+          "slug": "08-api-automation",
+          "label": "API 與 Python 自動化",
+          "anchor": "api-schema"
+        },
+        {
+          "slug": "14-exploration",
+          "label": "搜尋、PIR 與知識探索",
+          "anchor": "exploration-filters"
+        },
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-reference"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "reference/streaming/",
+      "title": "Data Streaming",
+      "zh": "資料串流參考",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-reference"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "reference/usage-telemetry/",
+      "title": "Usage telemetry",
+      "zh": "使用遙測",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-health"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "reference/fips/",
+      "title": "FIPS 140-3 installation",
+      "zh": "FIPS 140-3 部署",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-fips"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "development/environment_ubuntu/",
+      "title": "Ubuntu",
+      "zh": "Ubuntu 開發環境",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-development"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "development/environment_windows/",
+      "title": "Windows",
+      "zh": "Windows 開發環境",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-development"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "development/platform/",
+      "title": "Platform",
+      "zh": "平台開發",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-reference"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "development/python/",
+      "title": "Python library",
+      "zh": "Python 函式庫",
+      "chapters": [
+        {
+          "slug": "08-api-automation",
+          "label": "API 與 Python 自動化",
+          "anchor": "api-python"
+        },
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-reference"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "development/connectors/",
+      "title": "Connectors",
+      "zh": "Connector 開發",
+      "chapters": [
+        {
+          "slug": "06-connectors",
+          "label": "Connector 與資料匯入",
+          "anchor": "connector-purpose"
+        },
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-reference"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "development/integration-manager/",
+      "title": "Integration Manager",
+      "zh": "Integration Manager 開發",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-development"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    },
+    {
+      "path": "development/api-usage/",
+      "title": "Playground",
+      "zh": "GraphQL Playground",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發導讀",
+          "anchor": "advanced-development"
+        }
+      ],
+      "verification": "未逐項實測；已驗證流程另列於第 13 章"
+    }
+  ]
+}

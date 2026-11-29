@@ -8,7 +8,7 @@
 
 ## 內容與版本
 
-目前 14 篇教學與實測紀錄，包含可下載的 Compose、STIX fixture 與 Python 驗證程式。手冊版本以根目錄 `VERSION` 為準；每頁顯示手冊版本、OpenCTI 版本及日期，更新紀錄位於[版本與實測頁](https://octi-zh.sectools.tw/chapters/13-verification.html#release-history)。Git tags 保留各階段版本。
+目前 21 篇教學、功能導讀與實測紀錄，包含可下載的 Compose、STIX fixture 與 Python 驗證程式。手冊版本以根目錄 `VERSION` 為準；每頁顯示手冊版本、OpenCTI 版本及日期，更新紀錄位於[版本與實測頁](https://octi-zh.sectools.tw/chapters/13-verification.html#release-history)。Git tags 保留各階段版本。
 
 本機實測 OpenCTI：`7.261124.0`。已驗證：
 
@@ -19,6 +19,8 @@
 - 匯出 Connector 完成新工作，從 S3 下載並驗證 STIX。
 - 移除重建容器後，以只讀方式確認資料持久化。
 - 獨立 Elasticsearch 教學索引的 Snapshot／Restore 與內容比對。
+
+新增六張實際 UI 截圖存於 `assets/screenshots/`，manifest 記錄版本、擷取日期與 SHA-256；手機可切換原始尺寸。官方功能對照表將 2026-11-29 官方目錄的 159 個文件入口連到本站段落，這是閱讀對照，並非所有功能、參數或企業版功能皆已實測。
 
 原始紀錄在 `verification/`，執行方式見 [lab/README.md](lab/README.md)。本實驗採 `localhost:18080`；不要把它和教學網站網址混淆。正式反向代理、SSO、高可用、跨版本升級、完整權限矩陣及整套災難復原並未宣稱實測。
 
@@ -40,6 +42,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 - `assets/glass.css`：淺色玻璃主題，疊加於基礎樣式。
 - `assets/app.js`：全站搜尋、手機目錄、進度、圖譜與複製。
 - `scripts/build.py`：產生首頁、章節、搜尋索引、canonical、JSON-LD、sitemap 與 robots。
+- `content/official-nav.json` 與 `scripts/coverage.py`：固定查閱日期的官方目錄及對應章節生成器，缺少引用會讓建置失敗。
 - `scripts/check.py`：檢查連結、錨點、ID、metadata、版本、頁尾與機密值外洩。
 - `verification/`：公開的去識別化測試紀錄，不能放憑證。
 

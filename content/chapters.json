@@ -1,16 +1,156 @@
 [
-{"slug":"00-introduction","title":"OpenCTI 入門：從零散線索到威脅情資","short":"從這裡開始","group":"理解","description":"先理解威脅情資的價值、OpenCTI 的角色、知識圖譜與關鍵術語，再用一個小練習建立可追溯的分析思路。"},
-{"slug":"01-architecture","title":"OpenCTI 架構：平台、Worker 與相依服務","short":"平台架構與環境準備","group":"建置","description":"看懂 OpenCTI、Worker、Connector、Elasticsearch、Redis、RabbitMQ 與 S3 各自負責的工作，規劃可重現的實驗環境。"},
-{"slug":"02-docker","title":"OpenCTI Docker 安裝教學：固定版本的實驗環境","short":"Docker 安裝與啟動","group":"建置","description":"使用 Docker Compose 部署 OpenCTI 7.261124.0，產生專屬密鑰、確認依賴服務、啟動平台並保留資料。"},
-{"slug":"03-first-login","title":"OpenCTI 第一次登入與部署驗收","short":"第一次登入與驗收","group":"建置","description":"從容器健康、首頁連線、管理員登入到 GraphQL 與背景工作驗證，確認 OpenCTI 真正能夠運作。"},
-{"slug":"04-data-model","title":"OpenCTI 資料模型：STIX、關係、信心與 TLP","short":"資料模型與 STIX","group":"分析","description":"分清 Observable、Indicator、物件與關係，理解時間、信心水準、TLP 與去重，建立值得信任的情資資料。"},
-{"slug":"05-first-investigation","title":"OpenCTI 報告教學：建立第一份情資與關係圖","short":"第一份報告與關係圖","group":"分析","description":"以 SecTools Lab 虛構案例練習建立報告、入侵活動群集、惡意程式與網域，保存來源並驗證每條關係。"},
-{"slug":"06-connectors","title":"OpenCTI Connector 教學：匯入、匯出與工作佇列","short":"Connector 與資料匯入","group":"整合","description":"理解不同 Connector 類型、Worker 處理流程與服務帳號權限，從註冊到物件查詢逐層驗收情資匯入。"},
-{"slug":"07-analysis-workflow","title":"OpenCTI 情資分析：ATT&CK、調查與報表分享","short":"調查、ATT&CK 與交付","group":"分析","description":"把資料轉成可交付的分析：定義問題、沿關係調查、核對 ATT&CK、記錄不確定性並製作對不同讀者有用的摘要。"},
-{"slug":"08-api-automation","title":"OpenCTI API 教學：GraphQL 與 Python 自動化","short":"API 與 Python 自動化","group":"整合","description":"用 Python 查詢 OpenCTI GraphQL API，安全輸入 Token，處理 HTTP 與 GraphQL 錯誤，理解分頁、篩選與冪等設計。"},
-{"slug":"09-security","title":"OpenCTI 安全設定：權限、服務帳號與正式入口","short":"安全與權限管理","group":"維運","description":"整理 OpenCTI 使用者權限、服務帳號、TLP、信心上限與反向代理，區分本機實驗與正式團隊部署。"},
-{"slug":"10-operations","title":"OpenCTI 維運：備份、還原、升級與監控","short":"備份、升級與監控","group":"維運","description":"建立一致的備份與還原流程、規劃版本升級退出條件，從佇列、記憶體、儲存與資料時效觀察平台健康。"},
-{"slug":"11-troubleshooting","title":"OpenCTI 疑難排解：從容器到資料品質逐層查錯","short":"疑難排解與查錯清單","group":"維運","description":"釐清 Docker 啟動失敗、健康檢查、連接器匯入、API 權限與資料查詢問題，用可重現的 terminal 指令縮小範圍。"},
-{"slug":"12-capstone","title":"OpenCTI 完整練習：從報告到可交付的情資","short":"端到端案例與驗收","group":"實戰","description":"沿用同一份 SecTools Lab 報告，完成需求、物件、關係、交付、驗證與交接，將前面章節串成一次完整工作流程。"},
-{"slug":"13-verification","title":"OpenCTI Docker 實測紀錄與重現步驟","short":"實測紀錄與版本","group":"實戰","description":"查看固定版本 Docker 實驗的環境、執行指令、實際輸出與驗證邊界，下載範例並在自己的環境重現。"}
+  {
+    "slug": "00-introduction",
+    "title": "OpenCTI 入門：從零散線索到威脅情資",
+    "short": "從這裡開始",
+    "group": "理解",
+    "description": "先理解威脅情資的價值、OpenCTI 的角色、知識圖譜與關鍵術語，再用一個小練習建立可追溯的分析思路。"
+  },
+  {
+    "slug": "01-architecture",
+    "title": "OpenCTI 架構：平台、Worker 與相依服務",
+    "short": "平台架構與環境準備",
+    "group": "建置",
+    "description": "看懂 OpenCTI、Worker、Connector、Elasticsearch、Redis、RabbitMQ 與 S3 各自負責的工作，規劃可重現的實驗環境。"
+  },
+  {
+    "slug": "02-docker",
+    "title": "OpenCTI Docker 安裝教學：固定版本的實驗環境",
+    "short": "Docker 安裝與啟動",
+    "group": "建置",
+    "description": "使用 Docker Compose 部署 OpenCTI 7.261124.0，產生專屬密鑰、確認依賴服務、啟動平台並保留資料。"
+  },
+  {
+    "slug": "03-first-login",
+    "title": "OpenCTI 第一次登入與部署驗收",
+    "short": "第一次登入與驗收",
+    "group": "建置",
+    "description": "從容器健康、首頁連線、管理員登入到 GraphQL 與背景工作驗證，確認 OpenCTI 真正能夠運作。"
+  },
+  {
+    "slug": "04-data-model",
+    "title": "OpenCTI 資料模型：STIX、關係、信心與 TLP",
+    "short": "資料模型與 STIX",
+    "group": "分析",
+    "description": "分清 Observable、Indicator、物件與關係，理解時間、信心水準、TLP 與去重，建立值得信任的情資資料。"
+  },
+  {
+    "slug": "05-first-investigation",
+    "title": "OpenCTI 報告教學：建立第一份情資與關係圖",
+    "short": "第一份報告與關係圖",
+    "group": "分析",
+    "description": "以 SecTools Lab 虛構案例練習建立報告、入侵活動群集、惡意程式與網域，保存來源並驗證每條關係。"
+  },
+  {
+    "slug": "06-connectors",
+    "title": "OpenCTI Connector 教學：匯入、匯出與工作佇列",
+    "short": "Connector 與資料匯入",
+    "group": "整合",
+    "description": "理解不同 Connector 類型、Worker 處理流程與服務帳號權限，從註冊到物件查詢逐層驗收情資匯入。"
+  },
+  {
+    "slug": "07-analysis-workflow",
+    "title": "OpenCTI 情資分析：ATT&CK、調查與報表分享",
+    "short": "調查、ATT&CK 與交付",
+    "group": "分析",
+    "description": "把資料轉成可交付的分析：定義問題、沿關係調查、核對 ATT&CK、記錄不確定性並製作對不同讀者有用的摘要。"
+  },
+  {
+    "slug": "08-api-automation",
+    "title": "OpenCTI API 教學：GraphQL 與 Python 自動化",
+    "short": "API 與 Python 自動化",
+    "group": "整合",
+    "description": "用 Python 查詢 OpenCTI GraphQL API，安全輸入 Token，處理 HTTP 與 GraphQL 錯誤，理解分頁、篩選與冪等設計。"
+  },
+  {
+    "slug": "09-security",
+    "title": "OpenCTI 安全設定：權限、服務帳號與正式入口",
+    "short": "安全與權限管理",
+    "group": "維運",
+    "description": "整理 OpenCTI 使用者權限、服務帳號、TLP、信心上限與反向代理，區分本機實驗與正式團隊部署。"
+  },
+  {
+    "slug": "10-operations",
+    "title": "OpenCTI 維運：備份、還原、升級與監控",
+    "short": "備份、升級與監控",
+    "group": "維運",
+    "description": "建立一致的備份與還原流程、規劃版本升級退出條件，從佇列、記憶體、儲存與資料時效觀察平台健康。"
+  },
+  {
+    "slug": "11-troubleshooting",
+    "title": "OpenCTI 疑難排解：從容器到資料品質逐層查錯",
+    "short": "疑難排解與查錯清單",
+    "group": "維運",
+    "description": "釐清 Docker 啟動失敗、健康檢查、連接器匯入、API 權限與資料查詢問題，用可重現的 terminal 指令縮小範圍。"
+  },
+  {
+    "slug": "12-capstone",
+    "title": "OpenCTI 完整練習：從報告到可交付的情資",
+    "short": "端到端案例與驗收",
+    "group": "實戰",
+    "description": "沿用同一份 SecTools Lab 報告，完成需求、物件、關係、交付、驗證與交接，將前面章節串成一次完整工作流程。"
+  },
+  {
+    "slug": "13-verification",
+    "title": "OpenCTI Docker 實測紀錄與重現步驟",
+    "short": "實測紀錄與版本",
+    "group": "實戰",
+    "description": "查看固定版本 Docker 實驗的環境、執行指令、實際輸出與驗證邊界，下載範例並在自己的環境重現。"
+  },
+  {
+    "slug": "14-exploration",
+    "title": "OpenCTI 知識探索：搜尋、篩選、PIR 與圖譜調查",
+    "short": "搜尋、PIR 與知識探索",
+    "group": "進階分析",
+    "description": "用具體問題選擇搜尋範圍、日期與篩選，理解各類物件入口、巢狀資料、圖譜與 PIR，留下可重現的調查路線。",
+    "published": "2026-11-29"
+  },
+  {
+    "slug": "15-dashboards-cases",
+    "title": "OpenCTI 儀表板、案件管理與通知教學",
+    "short": "儀表板、案件與通知",
+    "group": "進階分析",
+    "description": "從問題設計 Widget，使用儀表板變數與共享視圖，串接案件、任務、通知及 Security Coverage，分清功能與驗收條件。",
+    "published": "2026-11-29"
+  },
+  {
+    "slug": "16-ingestion-workbench",
+    "title": "OpenCTI 資料攝取：Feed、Mapper、草稿與 Workbench",
+    "short": "Feed、Mapper 與草稿審核",
+    "group": "進階整合",
+    "description": "整理 Streams、TAXII、RSS、CSV、JSON、表單與檔案入口，搭配 Mapper、草稿審核、補充與合併，建立可追查的匯入流程。",
+    "published": "2026-11-29"
+  },
+  {
+    "slug": "17-automation-sharing",
+    "title": "OpenCTI 自動化：Playbook、指標生命週期與情資分享",
+    "short": "Playbook、自動化與分享",
+    "group": "進階整合",
+    "description": "理解推論、衰減、Workflow、Playbook 元件、分享 Feed、Fintel 與 AI，逐項確認企業版前提、資料範圍與驗收方式。",
+    "published": "2026-11-29"
+  },
+  {
+    "slug": "18-administration",
+    "title": "OpenCTI 管理指南：存取隔離、客製欄位與稽核",
+    "short": "平台管理與資料隔離",
+    "group": "進階維運",
+    "description": "對照官方管理文件，規劃驗證、RBAC、組織隔離、欄位與詞彙、保留政策、回收還原、活動紀錄與支援資料。",
+    "published": "2026-11-29"
+  },
+  {
+    "slug": "19-advanced-platform",
+    "title": "OpenCTI 進階部署：Integration Manager、叢集與開發",
+    "short": "進階部署與開發導讀",
+    "group": "進階維運",
+    "description": "連結平台背景管理、監控、擴充、Integration Manager、MCP、API 與開發流程，查閱升級遷移及相容性條件。",
+    "published": "2026-11-29"
+  },
+  {
+    "slug": "20-official-map",
+    "title": "OpenCTI 官方功能對照：教學、來源與驗證",
+    "short": "官方功能對照與來源",
+    "group": "查閱",
+    "description": "逐頁對照官方文件的部署、使用、管理、參考與開發入口，找到繁體中文章節，區分功能導讀、操作指南與實際驗證。",
+    "published": "2026-11-29"
+  }
 ]

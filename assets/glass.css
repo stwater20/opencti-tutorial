@@ -416,3 +416,97 @@ article p.caption,.glossary dt span,.sidebar-note p { color: #526f83; }
   .intro-strip { flex-wrap: wrap; }
   .intro-strip>span:nth-child(2) { display: block; font-size: .75rem; }
 }
+/* Screenshot review: keep controls visible while the image itself can be panned. */
+.image-viewer {
+  box-sizing: border-box;
+  padding: 18px;
+  overflow: hidden;
+  height: min(920px,94vh);
+  height: min(920px,94dvh);
+  max-height: 94dvh;
+}
+.image-viewer[open] { display: flex; flex-direction: column; gap: 12px; }
+.image-viewer-header { margin-bottom: 0; gap: 16px; flex-shrink: 0; }
+.image-viewer-header h2 { min-width: 0; font-size: 1rem; line-height: 1.7; }
+.image-viewer-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; flex-shrink: 0; }
+.image-viewer-controls button,.image-viewer-controls a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #aacadb;
+  border-radius: 8px;
+  background: #fff;
+  color: #145773;
+  font: inherit;
+  font-size: .875rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.image-viewer-controls button[aria-pressed="true"] { background: #e0f1fb; border-color: #4e99b9; color: #00597e; }
+.image-viewer-controls button:hover,.image-viewer-controls a:hover { background: #eaf6fd; }
+.image-viewer .image-viewer-help { margin: 0; color: #446a80; font-size: .8125rem; line-height: 1.7; flex-shrink: 0; }
+.image-viewer-viewport {
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  width: 100%;
+  overflow: auto;
+  border: 1px solid #c6dce8;
+  border-radius: 10px;
+  background: #e5edf4;
+  scrollbar-color: #709ab4 #e0edf5;
+}
+.image-viewer .image-viewer-viewport img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 0; }
+.image-viewer.is-detail .image-viewer-viewport img { width: var(--image-width,1280px); max-width: none; }
+.image-viewer-viewport:focus-visible { outline: 3px solid #2582a6; outline-offset: -3px; }
+/* Official-document coverage map: filter locally, keep the document useful without JS. */
+.coverage-filter {
+  margin: 24px 0 30px;
+  padding: 22px 24px;
+  border: 1px solid #c9e1f0;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#edf7ff,#fafdff);
+  box-shadow: 0 1px 0 #fff inset;
+}
+.coverage-filter label { display: block; font-size: 1rem; font-weight: 650; line-height: 1.7; color: #255d7c; margin-bottom: 10px; }
+#coverage-filter {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 1px solid #a9cadd;
+  border-radius: 8px;
+  background: #fff;
+  color: #244b65;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+#coverage-filter::placeholder { color: #657f92; opacity: 1; }
+#coverage-status { margin: 11px 0 0; font-size: .875rem; line-height: 1.8; color: #4a6e84; }
+.coverage-group { min-width: 0; }
+.coverage-group table { min-width: 620px; }
+.coverage-group th,.coverage-group td { overflow-wrap: anywhere; }
+.coverage-group td:first-child { min-width: 180px; }
+.coverage-group td a { display: block; margin: 5px 0; text-underline-offset: 3px; }
+.coverage-group td strong { display: block; }
+.learning-paths { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media (max-width:720px) { .learning-paths { grid-template-columns: 1fr; } }
+.coverage-group[hidden],tr[data-coverage-row][hidden],.chapter-toc a[hidden] { display: none !important; }
+@media (max-width:720px) {
+  .image-viewer { width: calc(100vw - 18px); max-width: calc(100vw - 18px); padding: 13px; border-radius: 13px; height: 94vh; height: 94dvh; }
+  .image-viewer[open] { gap: 10px; }
+  .image-viewer-header { gap: 10px; align-items: flex-start; }
+  .image-viewer-header h2 { font-size: .9375rem; }
+  .image-viewer-header button { padding: 9px 11px; font-size: .875rem; min-height: 40px; }
+  .image-viewer-controls button,.image-viewer-controls a { font-size: .875rem; min-height: 42px; }
+  .coverage-filter { padding: 19px 18px; }
+}
+@media print {
+  .image-viewer,.coverage-filter { display: none !important; }
+  .coverage-group table { min-width: 0; }
+}

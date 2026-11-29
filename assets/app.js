@@ -25,7 +25,7 @@ function updateReading() {
   scrollPending = false;
   const article = document.querySelector('article');
   if (!article) return;
-  const active = [...sections].reverse().find(section => section.getBoundingClientRect().top < 180) || sections[0];
+  const active = [...sections].reverse().find(section => !section.hidden && section.getBoundingClientRect().top < 180) || sections[0];
   tocLinks.forEach(link => { const current = active && link.hash === '#' + active.id; link.classList.toggle('active', current); if (current) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
   const start = article.getBoundingClientRect().top + window.scrollY;
   const end = start + article.offsetHeight - window.innerHeight;
@@ -59,6 +59,10 @@ function search() {
   const query = input.value.trim().toLocaleLowerCase();
   const terms = query.split(/\s+/).filter(Boolean);
   const matches = searchIndex.filter(item => terms.every(term => (item.title + item.text).toLocaleLowerCase().includes(term)));
+  if (terms.length) {
+    const titleScore = item => terms.filter(term => item.title.toLocaleLowerCase().includes(term)).length;
+    matches.sort((a, b) => titleScore(b) - titleScore(a));
+  }
   results.replaceChildren();
   status.textContent = query ? (matches.length ? `找到 ${matches.length} 個相關章節` : '沒有找到相關章節。試試「Docker」、「Token」或「備份」。') : '搜尋全手冊，或直接選擇一個章節。';
   for (const item of matches) {
@@ -75,7 +79,7 @@ document.querySelector('.search-trigger').addEventListener('click', openSearch);
 document.getElementById('close-search').addEventListener('click', () => dialog.close());
 input.addEventListener('input', search);
 dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
-document.addEventListener('keydown', event => { if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !dialog.open && !event.target.closest('input,textarea,[contenteditable="true"]')) { event.preventDefault(); openSearch(); } });
+document.addEventListener('keydown', event => { if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !document.querySelector('dialog[open]') && !event.target.closest('input,textarea,[contenteditable="true"]')) { event.preventDefault(); openSearch(); } });
 document.querySelectorAll('.terminal:not([data-output])').forEach(terminal => {
   const code = terminal.querySelector('pre code');
   if (!code) return;
@@ -89,28 +93,106 @@ document.querySelectorAll('.terminal:not([data-output])').forEach(terminal => {
   });
 });
 
-// Real screenshots remain ordinary image links when JavaScript is unavailable.
+// Progressive enhancement: without JavaScript each screenshot still opens its original image.
 const screenshotLinks = document.querySelectorAll('.screenshot-link');
 if (screenshotLinks.length) {
   const viewer = document.createElement('dialog');
   viewer.className = 'image-viewer';
   viewer.setAttribute('aria-labelledby', 'image-viewer-title');
+  viewer.setAttribute('aria-describedby', 'image-viewer-help');
   const heading = document.createElement('div'); heading.className = 'image-viewer-header';
   const title = document.createElement('h2'); title.id = 'image-viewer-title';
   const close = document.createElement('button'); close.type = 'button'; close.textContent = '關閉截圖';
-  const img = document.createElement('img');
-  heading.append(title, close); viewer.append(heading, img); document.body.append(viewer);
+  const controls = document.createElement('div'); controls.className = 'image-viewer-controls';
+  const zoom = document.createElement('button'); zoom.type = 'button'; zoom.textContent = '原始尺寸';
+  zoom.setAttribute('aria-pressed', 'false');
+  const original = document.createElement('a'); original.textContent = '開啟原圖';
+  original.target = '_blank'; original.rel = 'noopener';
+  original.setAttribute('aria-label', '在新分頁開啟原始截圖');
+  const help = document.createElement('p'); help.id = 'image-viewer-help';
+  help.className = 'image-viewer-help'; help.setAttribute('aria-live', 'polite');
+  const viewport = document.createElement('div'); viewport.className = 'image-viewer-viewport';
+  viewport.tabIndex = 0; viewport.setAttribute('role', 'region');
+  viewport.setAttribute('aria-label', '截圖檢視區，可捲動查看放大後的細節');
+  const img = document.createElement('img'); img.decoding = 'async';
+  let opener = null;
+  function setImageDetail(detail) {
+    viewer.classList.toggle('is-detail', detail);
+    zoom.setAttribute('aria-pressed', String(detail));
+    help.textContent = detail
+      ? '目前以原始尺寸顯示。可左右、上下捲動查看細節，或開啟原圖使用瀏覽器縮放。'
+      : '目前顯示完整截圖。選擇「原始尺寸」可閱讀介面文字，或在新分頁開啟原圖。';
+  }
+  img.addEventListener('load', () => {
+    viewer.style.setProperty('--image-width', img.naturalWidth + 'px');
+  });
+  img.addEventListener('error', () => {
+    help.textContent = '截圖暫時無法載入，請使用「開啟原圖」查看，或關閉後重試。';
+  });
+  heading.append(title, close); controls.append(zoom, original);
+  viewport.append(img); viewer.append(heading, controls, help, viewport); document.body.append(viewer);
   close.addEventListener('click', () => viewer.close());
+  zoom.addEventListener('click', () => setImageDetail(!viewer.classList.contains('is-detail')));
+  viewer.addEventListener('close', () => {
+    if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+  });
   viewer.addEventListener('click', event => {
     if (event.target !== viewer) return;
     const rect = viewer.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
   });
-  screenshotLinks.forEach(link => link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const source = link.querySelector('img'); img.src = link.href; img.alt = source.alt;
-    title.textContent = link.closest('figure').querySelector('figcaption strong').textContent;
-    viewer.showModal(); close.focus();
+  screenshotLinks.forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      if (typeof viewer.showModal !== 'function') return;
+      event.preventDefault();
+      opener = link;
+      const source = link.querySelector('img');
+      img.alt = source ? source.alt : 'OpenCTI 實際操作截圖';
+      img.src = link.href; original.href = link.href;
+      viewer.style.setProperty('--image-width', (source?.naturalWidth || source?.width || 1280) + 'px');
+      title.textContent = link.closest('figure')?.querySelector('figcaption strong')?.textContent || img.alt;
+      setImageDetail(window.matchMedia('(max-width: 720px)').matches);
+      viewer.showModal(); viewport.scrollTop = 0; viewport.scrollLeft = 0; close.focus();
+    });
+  });
+}
+
+// The official-document map remains complete and readable without JavaScript.
+const coverageInput = document.getElementById('coverage-filter');
+if (coverageInput) {
+  const coverageStatus = document.getElementById('coverage-status');
+  const coverageGroups = [...document.querySelectorAll('section.coverage-group')];
+  const coverageRows = [...document.querySelectorAll('tr[data-coverage-row]')].map(row => ({
+    row, text: row.textContent.toLocaleLowerCase()
   }));
+  if (coverageStatus) {
+    coverageStatus.setAttribute('role', 'status');
+    coverageStatus.setAttribute('aria-live', 'polite');
+  }
+  function filterCoverage() {
+    const terms = coverageInput.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    let visible = 0;
+    coverageRows.forEach(({ row, text }) => {
+      const match = terms.every(term => text.includes(term));
+      row.hidden = !match;
+      if (match) visible += 1;
+    });
+    coverageGroups.forEach(group => {
+      group.hidden = ![...group.querySelectorAll('tr[data-coverage-row]')].some(row => !row.hidden);
+    });
+    tocLinks.forEach(link => {
+      const target = document.getElementById(link.hash.slice(1));
+      if (target?.classList.contains('coverage-group')) link.hidden = target.hidden;
+    });
+    if (coverageStatus) {
+      coverageStatus.textContent = visible
+        ? `顯示 ${visible} 個官方入口，共 ${coverageRows.length} 個。${terms.length ? '清除搜尋文字即可顯示全部。' : '可用主題、章節或英文關鍵字篩選。'}`
+        : '沒有符合的官方入口。試試較短的關鍵字，或清除搜尋文字顯示全部。';
+    }
+    updateReading();
+  }
+  coverageInput.addEventListener('input', filterCoverage);
+  filterCoverage();
 }

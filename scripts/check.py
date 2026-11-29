@@ -2,7 +2,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
-import json
+import json,hashlib
 ROOT=Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
     def __init__(self):super().__init__(convert_charrefs=True);self.ids=[];self.links=[];self.canonical=[];self.h1=0;self.title=False;self.description=False
@@ -33,7 +33,20 @@ for p,x in parsed.items():
         if dest.is_dir():dest=dest/'index.html'
         assert dest.exists(),(p,link,'missing file')
         if u.fragment and dest in parsed:assert unquote(u.fragment) in parsed[dest].ids,(p,link,'missing anchor')
-index=json.loads((ROOT/'assets/search-index.json').read_text());assert len(index)==14
+index=json.loads((ROOT/'assets/search-index.json').read_text());assert len(index)==len(json.loads((ROOT/'content/chapters.json').read_text()))
+manifest=json.loads((ROOT/'assets/screenshots/manifest.json').read_text())
+for item in manifest['images']:
+    image=ROOT/'assets/screenshots'/item['file']
+    assert hashlib.sha256(image.read_bytes()).hexdigest()==item['sha256'],(image,'screenshot changed')
+coverage=json.loads((ROOT/'assets/coverage.json').read_text())
+inventory=json.loads((ROOT/'content/official-nav.json').read_text())['pages']
+assert coverage['total']==len(inventory)==len(coverage['pages'])
+assert len({p['path'] for p in coverage['pages']})==len(inventory)
+for item in coverage['pages']:
+    assert item['chapters'],(item['path'],'missing reading destination')
+    for c in item['chapters']:
+        page=(ROOT/'chapters'/f'{c["slug"]}.html').resolve()
+        assert page in parsed and c['anchor'] in parsed[page].ids,(c,'invalid coverage anchor')
 # Secret values must never appear in published sources or content.
 env=ROOT/'lab/.env'
 if env.exists():

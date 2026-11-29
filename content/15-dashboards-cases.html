@@ -1,0 +1,84 @@
+<section id="workspace-start" class="article-section">
+<div class="section-kicker">把分析交給團隊，也讓工作有下文</div>
+<h2>OpenCTI 儀表板與案件管理：從每日檢視到通知、任務與防禦驗證。</h2>
+<p>資料找到了，團隊接下來怎麼使用？本章以 SecTools Lab 的教學報告為起點，做出能核對的儀表板，把未知問題放入案件，再透過通知與任務追蹤進度。最後認識 Security Coverage：讓「看過威脅」進一步連到「我們測過哪些防禦能力」。</p>
+<div class="note"><strong>功能文件與實測證據分開閱讀。</strong><p>本章依 2026 年 11 月 29 日查閱的官方 latest 文件編寫，以下進階工作流未在本手冊 Docker 環境逐項實測。Variables、Custom Views 等能力請比對你安裝的版本；Activity &amp; history 統計角度屬企業版（EE）。OpenAEV 需要另外部署與整合，不會因 OpenCTI 成功啟動就自動可用。</p></div>
+</section>
+<section id="workspace-dashboard" class="article-section">
+<h2>第一個 Dashboard，只回答一個每天都會問的問題。</h2>
+<p>「最近有哪些 SecTools Lab 報告需要閱讀？」比「把所有情資畫出來」更適合做第一張儀表板。先在報告清單確認作者與時間條件能找到預期資料，再把同樣條件搬到 Dashboard。這樣你有一份清單可以驗證數字，而不是只能相信畫面。</p>
+<ol class="steps"><li><h3>建立個人儀表板</h3><p>命名為「SecTools Lab｜每日報告檢視」，描述寫明用途、採用的日期欄位與資料範圍。先維持個人使用，內容核對完成後再設定團隊權限。</p></li><li><h3>加入數字與清單兩個元件</h3><p>數字元件回答「有幾筆」，清單元件回答「是哪幾筆」。兩者使用相同物件類型、作者與時間條件，並核對清單是否分頁或有顯示上限。</p></li><li><h3>與原始資料對照</h3><p>開啟清單中的教學報告，確認發布時間與作者。若數字不符，先比對日期欄位、篩選條件與帳號權限，不要急著重建整張圖。</p></li></ol>
+<p>儀表板有 View、Edit、Manage 等存取層級；能編輯版面不代表能管理授權。不同檢視者看到的數字也可能因資料權限不同而改變。團隊分享時請一併記錄查詢範圍，避免把「我看得到的總數」誤認為全平台總數。<a href="https://docs.opencti.io/latest/usage/dashboards/">官方自訂儀表板與權限</a></p>
+</section>
+<section id="workspace-widgets" class="article-section">
+<h2>Widget 的關鍵不是圖形，而是統計的是什麼。</h2>
+<p>官方元件建立流程分成視覺化、資料角度、篩選與參數。先決定計算對象，再選圖形：報告數量用 Entities；某類實體之間的連結用 Knowledge graph；平台上的操作活動則是 Activity &amp; history。最後一種屬 EE，不能把帳號操作次數解讀成攻擊事件次數。<a href="https://docs.opencti.io/latest/usage/widgets/">官方 Widget 建立流程與資料角度</a></p>
+<div class="table-wrap"><table><thead><tr><th>想回答的問題</th><th>先選的呈現</th><th>核對方式</th></tr></thead><tbody><tr><td>目前有多少份待讀報告？</td><td>Number 搭配 List</td><td>確認清單篩選與數字相同。</td></tr><tr><td>各期間新增量如何變化？</td><td>Line 或 Vertical bars</td><td>標明時間欄位、分桶間隔與時區。</td></tr><tr><td>哪些類型占比最高？</td><td>橫條圖或 Donut</td><td>說明分母、分類欄位與未分類資料。</td></tr><tr><td>某威脅與哪些對象有特定關係？</td><td>以關係為基礎的元件</td><td>檢查來源、目標與關係方向，不能只篩兩端名稱。</td></tr></tbody></table></div>
+<p>有些關係型問題需要先篩選兩端實體，再查符合的關係。先用小範圍、已知答案驗證，例如既有的 Demo Intrusion Set <code>uses</code> Demo Malware，確認方向正確後才擴大範圍。這也比直接建一張全資料關係圖更容易排錯。<a href="https://docs.opencti.io/latest/usage/tips-widget-creation/">官方關係查詢與元件設計提示</a></p>
+<p>時間序列可依欄位值拆成多條系列，例如按作者比較報告量；目前文件列出 Vertical bars、Line、Area 與 Heatmap 支援此方式。系列數量與 Other 的設定會影響閱讀，請先檢查是否只顯示部分值。不要把「圖上沒有這個作者」直接寫成「這個作者沒有發布報告」。<a href="https://docs.opencti.io/latest/usage/time-series-breakdown/">官方時間序列拆分說明</a></p>
+</section>
+<section id="workspace-variables" class="article-section">
+<h2>Variables 與 Presets，讓一張儀表板服務不同問題。</h2>
+<p>當同樣版面只差一個作者或關注對象，不必複製十張儀表板。支援此功能的版本可建立有型別與預設值的變數，讓相容的 Widget 篩選引用它。練習建立「關注作者」變數，預設為 SecTools Lab，再把數字與清單元件都接到同一變數；改變選值後，檢查兩個元件是否同步變化。</p>
+<p>只有實際引用變數的元件會跟著更新。某張圖完全不動時，先檢查它是否仍使用固定值。變數名稱應說明用途，允許值也應符合工作範圍；刪除仍被使用的變數可能讓元件沒有資料。這種空白是設定問題，不是新的分析結論。</p>
+<p>Preset 可保存一組變數值與時間範圍，適合命名成「本月教學資料」這類可理解的情境。文件也區分儀表板預設值與檢視者自己的選擇；因此交接時，請說明使用哪個 Preset，而不只丟一張數字截圖。匯出、複製與跨平台匯入還涉及變數識別與實體對應；單獨搬移 Widget 時，缺少引用變數可能造成無資料。<a href="https://docs.opencti.io/latest/usage/dashboards-variables/">官方變數、預設組合與匯入限制</a></p>
+</section>
+<section id="workspace-custom-views" class="article-section">
+<h2>Custom Views：在物件頁面直接看到需要的資訊。</h2>
+<p>Dashboard 從工作問題出發，Custom View 則把元件放進特定實體類型的詳細頁。適合讓分析師每次打開 Report 或 Intrusion Set，都看到一致的摘要，不用另外切換到獨立儀表板。</p>
+<p>具備 Manage customization 能力的管理者，可依官方路徑進入 Settings → Customization → Entity types，選擇類型後管理 Custom Views。先做一個非預設的報告檢視，加入簡單元件，再用預覽切換兩份報告，確認結果真的隨目前實體改變，測完才考慮設為預設入口。</p>
+<p>關鍵是保留預先設定的「目前實體」篩選脈絡。若改成固定報告 ID，往後打開每份報告都可能看到同一份資料。Custom Views 也不能直接承接 Dashboard variables；匯入帶有此類變數的元件有對應限制。需要通用情境切換時用 Dashboard，需要隨實體切換時用 Custom View，維護起來會清楚許多。<a href="https://docs.opencti.io/latest/usage/custom-views/">官方 Custom Views 設定、預覽與匯入</a></p>
+</section>
+<section id="workspace-cases" class="article-section">
+<h2>用案件承接未知問題，讓分析不只停在報告裡。</h2>
+<p>login.example 的用途仍然未知，正好適合練習建立 Request for Information（RFI）。在 Cases 選擇對應類型，標題寫「確認教學網域的觀察來源與用途」，把既有報告與網域加入脈絡，描述需要什麼資訊才足以回答問題。這是虛構教學案件，不需要向任何外部單位發送訊息。</p>
+<p>Cases 還包含 Incident Response、Request for Takedown、Tasks 與 Feedbacks。Incident Response 是組織處理工作的案件，Incident 是描述事件的知識物件；兩者可以連結，卻不應混為同一個東西。Request for Takedown 則是追蹤下架請求，不代表建案後就會自動移除外部網站。<a href="https://docs.opencti.io/latest/usage/exploring-cases/">官方案件類型導覽</a></p>
+<div class="terminal"><div class="terminal-title">RFI 案件工作單 · 虛構練習，非平台輸出</div><pre><code>問題：login.example 在教學材料中代表什麼？
+已知脈絡：報告收錄了網域，但未提供真實連線紀錄。
+任務一：核對報告描述與外部參考資料。
+任務二：整理尚缺的觀察時間、來源與用途證據。
+完成條件：交付可追溯的回答；沒有證據時明確寫「尚未確認」。
+結案理由：記錄已回答的部分與仍保留的限制。</code></pre></div>
+<p>為任務設定負責人、狀態與適用的期限，用 Notes 留下分析過程；常用流程可由管理者整理為案件範本。驗收時核對每個任務的產出，再判斷案件是否可結束。勾完任務不等於威脅已消失；Feedbacks 可承接流程或資料品質的改進需求，讓同一個缺口不用每次重新發現。<a href="https://docs.opencti.io/latest/usage/case-management/">官方案件管理與範本流程</a></p>
+</section>
+<section id="workspace-notifications" class="article-section">
+<h2>通知的目的，是讓需要行動的人及時知道。</h2>
+<p>先決定觸發條件，再選即時通知或摘要。單一教學報告更新可用來測試即時通知；大量資料來源則較適合定期摘要，避免分析師每天被無法處理的通知淹沒。Notification Center 區分收到的 Alerts 與管理規則的 Triggers，看到通知規則存在，還不代表已有符合條件的事件發生。</p>
+<ol class="steps"><li><h3>限定一個可控制的測試對象</h3><p>訂閱自己的教學報告，確認關注的是建立、修改或刪除哪種事件，優先使用平台內通知。</p></li><li><h3>做一次有意義的小修改</h3><p>例如補上明確標為教學的說明，再查看是否收到相應提醒。把沒有命中的情況與篩選、事件類型逐一對照。</p></li><li><h3>確認收件人與傳送管道</h3><p>團隊使用前，檢查誰能管理規則、誰只是接收者，以及是否真的需要寄信或外部 webhook。</p></li></ol>
+<p>內建 User interface notifier 用於平台提示；郵件依賴 SMTP，其他傳遞方式也有各自設定與權限。不要把「沒有收到信」直接當成條件未命中，也不要把平台通知誤認為 SOC 偵測告警。<a href="https://docs.opencti.io/latest/usage/notifications/">官方通知、摘要與 Notifier</a></p>
+</section>
+<section id="workspace-notifier-templates" class="article-section">
+<h2>自訂 Notifier：先讓內容正確，再接外部通道。</h2>
+<p>在 Settings → Customization → Notifiers，依需求選擇簡化郵件、可自訂範本的 Platform mailer，或 HTTP webhook。先限定可使用的使用者、群組或組織，再設定目標與訊息內容；讓訊息包含物件名稱、變更摘要與平台連結，通常比整份原始資料更方便收件人採取行動。Webhook 範本在受限環境執行，不能假設能呼叫任意 JavaScript 功能。<a href="https://docs.opencti.io/latest/administration/notifiers/">官方自訂通知器與權限</a></p>
+<p>官方提供 Teams 的即時與摘要範本，可用來理解訊息結構：即時範本處理單次事件，摘要範本需要遍歷多筆事件。使用前先換成自己的 OpenCTI 位址，並依目前 Teams 的官方設定確認接收端；原始範例不是所有租戶與版本都能直接套用的成品。用專用測試頻道與虛構資料檢查排版、連結與事件數，確認摘要沒有只留下第一筆。<a href="https://docs.opencti.io/latest/administration/notifier-samples/">官方 Notifier 範例</a></p>
+<p>EJS 範本可取得 <code>data</code>、<code>content</code>、<code>notification</code> 與 <code>user</code> 等結構，分別承載資料、事件摘要、通知資訊與使用者資訊。最新技巧頁提醒平台連結優先使用穩定的 <code>entity_internal_id</code>，再以舊的 <code>instance_id</code> 相容舊通知。測試要涵蓋缺欄位、引號、換行及多筆摘要；HTML 與 JSON 的輸出處理不同，不要把未跳脫資料直接插進錯誤的格式。<a href="https://docs.opencti.io/latest/administration/tips-to-create-a-custom-notifier/">官方範本變數與通知器設計技巧</a></p>
+</section>
+<section id="workspace-background" class="article-section">
+<h2>背景任務：送出批次操作後，還要看它是否完成。</h2>
+<p>大量物件的修改不一定在按下按鈕時就全部完成。官方區分 Rule、Knowledge 與 User 等背景任務，分別處理規則運算、知識批次操作及使用者相關工作；這與 Connector 的匯入工作紀錄不是同一套觀察入口。</p>
+<p>練習時先選兩筆專用教學物件，確認選取範圍，再批次加上一個教學標籤。到 Data → Processing → Tasks 檢查狀態，完成後重新打開兩個物件確認結果；若卡住，先看任務狀態與錯誤，再決定是否重試。可見任務也受能力與帳號範圍限制，不能用另一個帳號「沒看到任務」判斷它未建立。<a href="https://docs.opencti.io/latest/usage/background-tasks/">官方背景任務分類與權限</a></p>
+<p>驗收紀錄至少留下選取條件、預期筆數、變更內容與完成結果。第一次練習用可回復的標籤操作就夠了；確認篩選與批次行為後，才有能力評估更大範圍的維護工作。</p>
+</section>
+<section id="workspace-consistency" class="article-section">
+<h2>Data consistency：資料修復要先估算影響。</h2>
+<p>Data sanity manager 用來執行特定一致性修復，與日常勾選物件做批次修改不同。查閱的官方頁目前以 GraphQL 操作為主，未提供圖形介面；遇到資料問題時，不應憑想像尋找一個通用的「自動修復全部」按鈕。</p>
+<p>先依目前版本確認適用的 operation，再使用 <code>dataSanityOperationDryRun</code> 估算影響，查看回傳的 <code>estimated_impact</code>。文件中的 <code>caseSensitiveDuplicatedId</code> 是針對大小寫造成的識別碼碰撞，涉及 Attack Pattern 與 Course of Action 的重新計算與合併，不是一般名稱相似度去重工具。</p>
+<p>確認備份、影響範圍與變更安排後，才評估是否排程實際操作；官方另有請求執行與停止停滯工作的 API。修復後應核對目標資料及日誌，因為個別合併失敗可能被記錄並略過。這裡不要求你在教學資料庫執行修復，而是學會先判斷問題是否真的符合該操作。<a href="https://docs.opencti.io/latest/usage/dataSanityManager/">官方 Data sanity manager 與 dry run</a></p>
+</section>
+<section id="workspace-coverage" class="article-section">
+<h2>Security Coverage：把防禦測試結果接回情資。</h2>
+<p>在報告或相關威脅脈絡下，Security Coverage 可記錄防禦評估，入口位於 Analyses 的對應區域。沒有 OpenAEV 時，可以選手動輸入，記錄實際完成的偵測、預防或弱點評估；自動模式則需要 OpenAEV 與其 Enrichment Connector 正確整合，結果頁也有 OpenAEV 版本要求。</p>
+<p>先準備一份真實測試紀錄，寫清測試日期、範圍、方法與結果，再決定哪些指標能填入。若目前只有本手冊的虛構報告，尚未執行防禦測試，就保留為設計練習，不要填上 100 分假裝通過。人工輸入的分數代表輸入者的評估，不會自行產生驗證證據。</p>
+<p>自動整合後，也要分辨「成功產生測試情境」「完成執行」與「取得有效結果」。沒有適用的測試內容或資產，可能需要補齊設定後重新評估；有一筆 Coverage 不能推出所有相關技術都能被阻擋。本手冊未部署 OpenAEV，這部分僅提供導讀與驗收方向。<a href="https://docs.opencti.io/latest/usage/security-coverage/">官方手動與 OpenAEV 自動 Security Coverage</a></p>
+</section>
+<section id="workspace-sharing" class="article-section">
+<h2>分享前先分清楚：版面設定、內部存取與公開快照。</h2>
+<p>匯出 Dashboard 設定適合搬移版面；授權成員適合平台內協作；Public Dashboard 則是可由未登入者開啟的公開快照。這三者的讀者與資料流向不同，不應用同一個「分享」概念帶過。</p>
+<p>公開儀表板需要對應管理能力，發布時要選擇允許的標記上限；群組也能限制最大可分享標記。公開內容是發布當下的快照，之後修改原始儀表板不會自動同步。先用純教學資料預覽，確認時間範圍、變數值、內容與收件對象都正確，再依團隊授權發布。<a href="https://docs.opencti.io/latest/usage/dashboards-share/">官方公開儀表板與標記限制</a></p>
+<p>分享完仍要留下版本或發布日期。收到一張舊快照的人，不應誤以為看見的是即時資料；停用不再使用的公開頁面，也應納入交付後的維護工作。</p>
+</section>
+<section id="workspace-check" class="article-section">
+<h2>驗收：數字能核對、案件有答案、通知有人處理。</h2>
+<p>請完成三個交接動作：用清單核對儀表板的數字；讓另一位讀者看懂 RFI 的完成條件；用一次受控修改驗證通知。若再加入 Security Coverage，附上的必須是實際測試證據與範圍。做到這裡，OpenCTI 才不只是一個資料庫，而是團隊能持續使用的工作環境。</p>
+<aside class="inline-promo"><div><h3>把情資工作延伸到日常防禦。</h3><p>儀表板讓問題被看見，案件讓問題有人接手。到 SecTools 探索更多資安工具與實務內容，繼續完善你的分析與防禦流程。</p><a href="https://sectools.tw/?utm_source=opencti-tutorial&amp;utm_medium=referral&amp;utm_campaign=opencti-handbook&amp;utm_content=chapter-dashboards-cases">前往 SecTools，串起下一段實務工作</a></div></aside>
+</section>

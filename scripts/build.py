@@ -4,6 +4,7 @@ from pathlib import Path
 from html import escape
 from html.parser import HTMLParser
 import re, json
+from coverage import render as render_coverage
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://octi-zh.sectools.tw'
 VERSION=(ROOT/'VERSION').read_text().strip()
@@ -18,10 +19,10 @@ class Plain(HTMLParser):
     def handle_data(self,data):self.parts.append(data)
 def plain(s):
     p=Plain();p.feed(s);return ' '.join(' '.join(p.parts).split())
-def head(title,description,path,article=False):
+def head(title,description,path,article=False,published=PUBLISHED):
     url=BASE+path
     schema={'@context':'https://schema.org','@type':'TechArticle' if article else 'WebSite','name':title,'headline':title,'description':description,'url':url,'inLanguage':'zh-Hant','publisher':{'@type':'Organization','name':'SecTools.tw','url':'https://sectools.tw/'}}
-    if article:schema.update(datePublished=PUBLISHED,dateModified=DATE,author={'@type':'Organization','name':'SecTools.tw','url':'https://sectools.tw/'},version=VERSION)
+    if article:schema.update(datePublished=published,dateModified=DATE,author={'@type':'Organization','name':'SecTools.tw','url':'https://sectools.tw/'},version=VERSION)
     prefix='../' if article else ''
     return f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}｜SecTools.tw</title><meta name="description" content="{escape(description,quote=True)}"><meta name="theme-color" content="#f5f9fd"><link rel="canonical" href="{url}"><meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="{SITE}"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary"><link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}assets/style.css"><link rel="stylesheet" href="{prefix}assets/glass.css"><script src="{prefix}assets/app.js" defer></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>'''
 def header(prefix):
@@ -34,6 +35,7 @@ def footer(prefix):
 def search_dialog():
     return '''<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">搜尋整份手冊</h2><button type="button" id="close-search" aria-label="關閉搜尋">✕</button></div><label for="search-input">輸入主題、指令或錯誤訊息</label><input id="search-input" type="search" placeholder="例如 Docker、TLP、Token、備份" autocomplete="off"><p id="search-status" role="status"></p><ul id="search-results"></ul></dialog>'''
 search=[]
+render_coverage()
 (ROOT/'chapters').mkdir(exist_ok=True)
 for i,c in enumerate(CHAPTERS):
     path=ROOT/'content'/f'{c["slug"]}.html'
@@ -53,13 +55,14 @@ for i,c in enumerate(CHAPTERS):
     else:pagination+='<a href="../index.html#roadmap"><small>繼續探索</small><strong>完整學習目錄</strong></a>'
     pagination+='</nav>'
     crumb={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':SITE,'item':BASE+'/'},{'@type':'ListItem','position':2,'name':c['title'],'item':BASE+'/chapters/'+c['slug']+'.html'}]}
-    html=head(c['title'],c['description'],'/chapters/'+c['slug']+'.html',True)+f'''<body data-prefix="../" data-page="{c['slug']}">{header('../')}<div class="layout">{sidebar('../',c['slug'])}<main id="main"><div class="chapter-hero"><nav class="breadcrumbs" aria-label="麵包屑"><a href="../index.html">手冊首頁</a><span>／</span><span>{c['group']}</span></nav><h1>{c['title']}</h1><p>{c['description']}</p><div class="chapter-meta"><span class="version-badge">手冊 {VERSION}</span><span>OpenCTI 7.261124.0</span><span>約 {minutes} 分鐘</span><time datetime="{DATE}">{DATE}</time></div></div><div class="reading-layout"><article>{body}{pagination}</article><aside class="on-this-page chapter-toc" aria-label="本章目錄"><span class="nav-label">本章閱讀路線</span>{toc}<div class="reading-progress"><span>本章閱讀進度</span><strong id="progress-text">0%</strong><div><span id="progress-bar"></span></div></div></aside></div>{footer('../')}</main></div>{search_dialog()}<script type="application/ld+json">{json.dumps(crumb,ensure_ascii=False)}</script></body></html>'''
+    html=head(c['title'],c['description'],'/chapters/'+c['slug']+'.html',True,c.get('published',PUBLISHED))+f'''<body data-prefix="../" data-page="{c['slug']}">{header('../')}<div class="layout">{sidebar('../',c['slug'])}<main id="main"><div class="chapter-hero"><nav class="breadcrumbs" aria-label="麵包屑"><a href="../index.html">手冊首頁</a><span>／</span><span>{c['group']}</span></nav><h1>{c['title']}</h1><p>{c['description']}</p><div class="chapter-meta"><span class="version-badge">手冊 {VERSION}</span><span>OpenCTI 7.261124.0</span><span>約 {minutes} 分鐘</span><time datetime="{DATE}">{DATE}</time></div></div><div class="reading-layout"><article>{body}{pagination}</article><aside class="on-this-page chapter-toc" aria-label="本章目錄"><span class="nav-label">本章閱讀路線</span>{toc}<div class="reading-progress"><span>本章閱讀進度</span><strong id="progress-text">0%</strong><div><span id="progress-bar"></span></div></div></aside></div>{footer('../')}</main></div>{search_dialog()}<script type="application/ld+json">{json.dumps(crumb,ensure_ascii=False)}</script></body></html>'''
     (ROOT/'chapters'/f'{c["slug"]}.html').write_text(html)
     search.append({'url':'chapters/'+c['slug']+'.html','title':c['title'],'text':plain(body)})
 hero=(ROOT/'content/home-hero.html').read_text().replace('href="#intro"','href="chapters/00-introduction.html"')
 catalogue=''.join(f'<a class="chapter-card" href="chapters/{c["slug"]}.html"><span class="section-kicker">{c["group"]}</span><h3>{c["short"]}</h3><p>{c["description"]}</p><span class="card-read">閱讀本章</span></a>' for c in CHAPTERS)
-home=f'''<section class="home-intro" id="intro"><div class="section-kicker">從第一個問題開始</div><h2>不只是把平台跑起來。<br>是讓每一條線索，都有可以追溯的來處。</h2><p>面對一份報告、一長串網域或一次突如其來的告警，我們常常缺的不是更多資料，而是能把它們說清楚的脈絡。這份手冊把觀念、操作、驗證與排錯連成一條路，陪你從第一次接觸 OpenCTI，走到能夠交付一份有依據的情資。</p><div class="learning-paths"><a href="chapters/00-introduction.html"><strong>我剛開始接觸情資</strong><span>從資料、證據與關係，建立基本觀念。</span></a><a href="chapters/02-docker.html"><strong>我想把 OpenCTI 跑起來</strong><span>使用固定版本，跟著 Docker 實驗部署。</span></a><a href="chapters/11-troubleshooting.html"><strong>我的環境遇到了問題</strong><span>從症狀出發，逐層找到可以驗證的原因。</span></a></div></section><section class="home-catalogue" id="roadmap"><div class="section-kicker">一份可以循序讀，也可以隨時查的手冊</div><h2>從理解，到能獨立完成一次分析。</h2><p>14 篇教學與驗證紀錄，依問題選擇入口。範例均使用虛構情境；正式環境指引與本機實測分開標示。</p><div class="chapter-grid">{catalogue}</div></section>'''
-(ROOT/'index.html').write_text(head(SITE+'：Docker 部署、情資分析與維運教學','SecTools.tw 維護的 OpenCTI 繁體中文實戰手冊，涵蓋 Docker 安裝、STIX、Connector、GraphQL、分析、安全、備份與實際驗證紀錄。','/')+f'<body data-prefix="" data-page="home">{header("")}<div class="layout">{sidebar("")}<main id="main">{hero}<div class="intro-strip"><span class="strip-mark">14 篇教學 · 從觀念到實戰</span><span>手冊 {VERSION} ／ OpenCTI 7.261124.0</span><a href="chapters/13-verification.html">查看版本與驗證</a></div>{home}{footer("")}</main></div>{search_dialog()}</body></html>')
+home=f'''<section class="home-intro" id="intro"><div class="section-kicker">從第一個問題開始</div><h2>不只是把平台跑起來。<br>是讓每一條線索，都有可以追溯的來處。</h2><p>面對一份報告、一長串網域或一次突如其來的告警，我們常常缺的不是更多資料，而是能把它們說清楚的脈絡。這份手冊把觀念、操作、驗證與排錯連成一條路，陪你從第一次接觸 OpenCTI，走到能夠交付一份有依據的情資。</p><div class="learning-paths"><a href="chapters/20-official-map.html"><strong>我想查某個官方功能</strong><span>159 個文件入口，直達中文說明與官方原文。</span></a><a href="chapters/00-introduction.html"><strong>我剛開始接觸情資</strong><span>從資料、證據與關係，建立基本觀念。</span></a><a href="chapters/02-docker.html"><strong>我想把 OpenCTI 跑起來</strong><span>使用固定版本，跟著 Docker 實驗部署。</span></a><a href="chapters/11-troubleshooting.html"><strong>我的環境遇到了問題</strong><span>從症狀出發，逐層找到可以驗證的原因。</span></a></div></section><section class="home-catalogue" id="roadmap"><div class="section-kicker">一份可以循序讀，也可以隨時查的手冊</div><h2>從理解，到能獨立完成一次分析。</h2><p>{len(CHAPTERS)} 篇教學與驗證紀錄，依問題選擇入口。範例均使用虛構情境；正式環境指引與本機實測分開標示。</p><div class="chapter-grid">{catalogue}</div></section>'''
+home=home.replace('<section class="home-catalogue"', (ROOT/'content/home-showcase.html').read_text()+'<section class="home-catalogue"')
+(ROOT/'index.html').write_text(head(SITE+'：Docker 部署、情資分析與維運教學','SecTools.tw 維護的 OpenCTI 繁體中文實戰手冊，涵蓋 Docker 安裝、STIX、Connector、GraphQL、分析、安全、備份與實際驗證紀錄。','/')+f'<body data-prefix="" data-page="home">{header("")}<div class="layout">{sidebar("")}<main id="main">{hero}<div class="intro-strip"><span class="strip-mark">{len(CHAPTERS)} 篇教學 · 從觀念到實戰</span><span>手冊 {VERSION} ／ OpenCTI 7.261124.0</span><a href="chapters/13-verification.html">查看版本與驗證</a></div>{home}{footer("")}</main></div>{search_dialog()}</body></html>')
 (ROOT/'assets/search-index.json').write_text(json.dumps(search,ensure_ascii=False,separators=(',',':')))
 urls=[BASE+'/']+[BASE+'/chapters/'+c['slug']+'.html' for c in CHAPTERS]
 (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{u}</loc><lastmod>{DATE}</lastmod></url>' for u in urls)+'</urlset>\n')
