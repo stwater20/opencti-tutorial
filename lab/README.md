@@ -72,6 +72,51 @@ docker --context colima-opencti-tutorial compose -f lab/compose.yaml exec -T wor
 
 第 16 章的本機 Feed 素材伺服器位於 [fixtures/serve.py](fixtures/serve.py)，使用方式與驗證範圍見 [fixtures/README.md](fixtures/README.md)。
 
+## CE 管理與權限驗證
+
+在 `lab` 目錄執行：
+
+```sh
+docker compose exec -T worker python < admin-check.py
+```
+
+每輪建立唯一命名的標籤、詞彙、報告、Task、角色、群組、使用者及兩種工作區，驗證讀取允許、修改拒絕、TLP 範圍、View 成員限制，以及只對本輪新空報告的 Trash 還原。使用既有 Report 狀態，不改全站工作流程；Task 沒有可用狀態時明確 SKIP。隨機密碼只留在記憶體，測試帳號最後設為 Inactive，暫時的工作區編輯能力也會收回。教學資料保留，不永久清除，也不自動刪除前次練習。
+
+輸出見 `verification/admin.txt`。保留 FAIL／PARTIAL 開發紀錄與後續修正，最後完整成功輪次另有 RESULT。停止登入的檢查會先等待 10 秒，並要求明確收到 account inactive 訊息，不能用任意登入錯誤冒充成功。加嚴後另以新帳號完成相同帳密的 Active／Inactive 定點測試，結果追加在原紀錄，沒有冒稱整套再次重跑。
+
+## 通知、背景任務與分析功能驗證
+
+同樣在 `lab` 目錄執行：
+
+```sh
+docker compose exec -T worker python < analysis-check.py
+```
+
+這支整合腳本會建立唯一教學報告、站內通知規則、三筆網域、批次標籤及指標樣本，並對只涵蓋本輪標籤的衰退／排除規則做初始選擇測試。通知與背景任務各有有限等待上限；每輪先記下 RUN，再核對本輪物件，避免拿舊結果當新成功。
+
+收尾會清空本輪 Trigger 的 notifiers、停用本輪指標規則，保留虛構素材。沒有 SMTP／Webhook 傳遞、30 天實際衰退或最終撤銷的完成聲明。`verification/analysis.txt` 保存結果；若中途失敗，先查 cleanup 再決定是否重跑。
+
+Data sanity 只呼叫 dry-run query，沒有執行修復；整支腳本仍有上述其他資料寫入。只想唯讀估算時，使用第 19 章的獨立 GraphQL 查詢，不執行整支分析驗證。
+
+## HTTP Feed 與分享
+
+另外啟動只在 Compose 網路內可見的來源服務。從儲存庫根目錄執行：
+
+```sh
+docker --context colima-opencti-tutorial compose -f lab/compose.yaml -f lab/compose.feeds.yaml up -d --no-deps --wait feed-fixture
+docker --context colima-opencti-tutorial compose -f lab/compose.yaml exec -T worker python < lab/feed-check.py
+```
+
+先執行 `verify.py` 建立 SecTools Lab 作者。`feed-check.py` 使用獨立 RUN 建立 CSV／JSON／RSS Feed、Mapper、受限分享與 TAXII Push／Pull，只寫入虛構資料；結束時停止自己的攝取入口，保留資料與分享設定供核對。Stream 只查 discovery 與 Test，不啟動自我同步。
+
+JSON offset 初值 `0` 在本次版本儲存後變成 `false`，腳本會保留錯誤並改用 next-URL 分頁。這項成功不代表持久化 offset 游標通過；完整失敗、復原與分享紀錄見 `verification/feed.txt`，第 16、17 章另有逐步說明。
+
+停止來源服務時使用同一組 Compose 檔案：
+
+```sh
+docker --context colima-opencti-tutorial compose -f lab/compose.yaml -f lab/compose.feeds.yaml stop feed-fixture
+```
+
 ## 收尾
 
 ```sh

@@ -1,0 +1,85 @@
+RUN 3327e1c92577 UTC 2026-11-29T11:32:34.688503+00:00
+PASS live schema/version 7.261124.0; fixture reachable from Docker worker
+CASE CSV/JSON/RSS HTTP ingestion
+PASS CSV Verify negative: nonexistent local source produced HTTP 404; correct URI used next
+ARTIFACT Csv {"id": "6ea674fb-655e-4ee9-ac1f-1e2203bdb5b1", "name": "SecTools Lab CSV HTTP 3327e1c92577", "ingestion_running": false}
+ARTIFACT Json {"id": "e46cbd2a-f025-4911-a26a-658dd1a64c3c", "name": "SecTools Lab JSON HTTP 3327e1c92577", "ingestion_running": false}
+ARTIFACT Rss {"id": "ced3c604-24a0-492c-afde-c13036d02f56", "name": "SecTools Lab RSS HTTP 3327e1c92577", "ingestion_running": false}
+PASS HTTP Verify: CSV two mapped objects; JSON first object and next offset=1; three feeds started
+WAIT CSV and paginated JSON HTTP -> queue -> worker -> knowledge
+WAIT CSV and paginated JSON HTTP -> queue -> worker -> knowledge
+WAIT CSV and paginated JSON HTTP -> queue -> worker -> knowledge
+WAIT CSV and paginated JSON HTTP -> queue -> worker -> knowledge
+WAIT CSV and paginated JSON HTTP -> queue -> worker -> knowledge
+WAIT CSV and paginated JSON HTTP -> queue -> worker -> knowledge
+FAIL CSV/JSON/RSS HTTP ingestion: RuntimeError: Timed out: CSV and paginated JSON HTTP -> queue -> worker -> knowledge
+CASE TAXII Push start/stop/auth/status
+ARTIFACT TaxiiCollection {"id": "9b5ecd17-dd59-4458-a7c6-d9e4860ce914", "name": "SecTools Lab TAXII Push 3327e1c92577", "ingestion_running": null}
+PASS stopped TAXII Push rejects request: HTTP 404
+PASS TAXII Push anonymous request rejected: HTTP 401
+PASS TAXII Push incorrect Content-Type rejected: HTTP 400
+PASS TAXII Push accepted: HTTP 200; status=pending
+PASS TAXII Push status and exact malware description read-back: {"id": "work_04ff6a14-9ee4-5bb8-b3f7-2f26b4f3e8b9_2026-11-29T11:36:06.279Z", "status": "complete", "total_count": 1, "success_count": 1, "failure_count": 0, "pending_count": 0}
+PASS stopped TaxiiCollection 9b5ecd17-dd59-4458-a7c6-d9e4860ce914
+CASE TAXII sharing/pull and Stream Verify
+PASS private TAXII collection denies anonymous read: HTTP 401
+PASS private TAXII GET pagination: 3 pages; exactly the two selected CSV domains
+ARTIFACT Taxii {"id": "e9337c3a-71f9-4bd9-82f1-57c817967d71", "name": "SecTools Lab TAXII Pull 3327e1c92577", "ingestion_running": false}
+PASS TAXII Pull fetched >=2 objects; same-platform replay kept the same observable IDs (upsert scope)
+PASS stopped Taxii e9337c3a-71f9-4bd9-82f1-57c817967d71
+PASS Stream remote discovery and connection test: Connection success; synchronizer NOT created or started, no self-ingestion
+PASS stopped Taxii e9337c3a-71f9-4bd9-82f1-57c817967d71
+PASS stopped TaxiiCollection 9b5ecd17-dd59-4458-a7c6-d9e4860ce914
+PASS stopped Rss ced3c604-24a0-492c-afde-c13036d02f56
+PASS stopped Json e46cbd2a-f025-4911-a26a-658dd1a64c3c
+PASS stopped Csv 6ea674fb-655e-4ee9-ac1f-1e2203bdb5b1
+RESULT {"run": "3327e1c92577", "version": "7.261124.0", "Csv": {"id": "6ea674fb-655e-4ee9-ac1f-1e2203bdb5b1", "name": "SecTools Lab CSV HTTP 3327e1c92577", "ingestion_running": false}, "Json": {"id": "e46cbd2a-f025-4911-a26a-658dd1a64c3c", "name": "SecTools Lab JSON HTTP 3327e1c92577", "ingestion_running": false}, "Rss": {"id": "ced3c604-24a0-492c-afde-c13036d02f56", "name": "SecTools Lab RSS HTTP 3327e1c92577", "ingestion_running": false}, "csv_mapper_id": "ff89e61d-1a55-40a6-afc4-25fca1396946", "json_mapper_id": "3f2661ff-e486-40e6-bf6c-1ce933c8e4e1", "TaxiiCollection": {"id": "9b5ecd17-dd59-4458-a7c6-d9e4860ce914", "name": "SecTools Lab TAXII Push 3327e1c92577", "ingestion_running": null}, "push_malware": {"id": "175e0a5e-7bc3-4002-91f9-74c26cb8e719", "name": "SecTools Lab TAXII Push Malware 3327e1c92577"}, "push_status": {"id": "work_04ff6a14-9ee4-5bb8-b3f7-2f26b4f3e8b9_2026-11-29T11:36:06.279Z", "status": "complete", "total_count": 1, "success_count": 1, "failure_count": 0, "pending_count": 0}, "taxii_collection": {"id": "f56bca61-9eb9-408b-809f-b7fdea9bcfab", "name": "SecTools Lab TAXII Sharing 3327e1c92577"}, "taxii_pages": 3, "Taxii": {"id": "e9337c3a-71f9-4bd9-82f1-57c817967d71", "name": "SecTools Lab TAXII Pull 3327e1c92577", "ingestion_running": false}, "taxii_pull_status": {"id": "e9337c3a-71f9-4bd9-82f1-57c817967d71", "name": "SecTools Lab TAXII Pull 3327e1c92577", "ingestion_running": true, "last_execution_date": "2026-11-29T11:36:35.313Z", "last_execution_status": "success"}, "taxii_pull_logs": [{"level": "success", "message": "Feed fetched successfully", "meta": {"objects_count": 2, "collection": "f56bca61-9eb9-408b-809f-b7fdea9bcfab", "uri": "http://opencti:8080/taxii2/root"}}, {"level": "info", "message": "Feed execution started", "meta": {"uri": "http://opencti:8080/taxii2/root", "collection": "f56bca61-9eb9-408b-809f-b7fdea9bcfab"}}], "stream_collection": {"id": "b9f6074f-cf6d-49e8-855d-3cb9c6ba1ceb", "name": "SecTools Lab Stream Verify 3327e1c92577", "stream_public": false}}
+FAILURES [{"case": "CSV/JSON/RSS HTTP ingestion", "error": "RuntimeError: Timed out: CSV and paginated JSON HTTP -> queue -> worker -> knowledge"}]
+LIMITS API/HTTP only; existing lab admin identity; no least-privilege role matrix; no cross-platform Stream replication; no EE or production data deletion
+RUN e931943e04ed UTC 2026-11-29T11:37:20.301362+00:00
+PASS live schema/version 7.261124.0; fixture reachable from Docker worker
+CASE CSV/JSON/RSS HTTP ingestion
+PASS CSV Verify negative: nonexistent local source produced HTTP 404; correct URI used next
+ARTIFACT Csv {"id": "b0ad4f5f-46b1-44a1-ae5e-070680d5f064", "name": "SecTools Lab CSV HTTP e931943e04ed", "ingestion_running": false}
+ARTIFACT Json {"id": "80f395e5-5650-4d42-84fe-4af4caf5ba83", "name": "SecTools Lab JSON HTTP e931943e04ed", "ingestion_running": false}
+OBSERVED JSON default changed after persistence: {"submitted": "0", "stored": "false"}
+ARTIFACT Rss {"id": "523a2ae5-4893-49eb-a44a-24da3de20352", "name": "SecTools Lab RSS HTTP e931943e04ed", "ingestion_running": false}
+PASS HTTP Verify: CSV two mapped objects; JSON first object and next offset=1; three feeds started
+KNOWN LIMIT JSON offset: saved default=false sent to integer-only source, HTTP 400; Verify alone did not reveal it
+PASS stopped Json 80f395e5-5650-4d42-84fe-4af4caf5ba83
+RECOVERY JSON uses supported next-URL sub-pagination with literal offset=0 initial URL
+WAIT CSV and paginated JSON HTTP -> queue -> worker -> knowledge
+PASS CSV/JSON ingestion: four unique Domain-Name values and descriptions read back from main
+PASS RSS ingestion: unique report, publication date, author, report type and original URL read back
+PASS JSON HTTP request offsets: ["0", "false", "0", "1", "2"]; offset=2 returned an empty items array
+PASS JSON sub-pagination exhausted next links; connector state={} (no offset cursor claimed)
+PASS execution {"id": "b0ad4f5f-46b1-44a1-ae5e-070680d5f064", "name": "SecTools Lab CSV HTTP e931943e04ed", "ingestion_running": true, "last_execution_date": "2026-11-29T11:37:35.477Z", "last_execution_status": "success"}
+PASS stopped Csv b0ad4f5f-46b1-44a1-ae5e-070680d5f064
+PASS execution {"id": "80f395e5-5650-4d42-84fe-4af4caf5ba83", "name": "SecTools Lab JSON HTTP e931943e04ed", "ingestion_running": true, "last_execution_date": "2026-11-29T11:38:05.756Z", "last_execution_status": "success"}
+PASS stopped Json 80f395e5-5650-4d42-84fe-4af4caf5ba83
+PASS execution {"id": "523a2ae5-4893-49eb-a44a-24da3de20352", "name": "SecTools Lab RSS HTTP e931943e04ed", "ingestion_running": true, "last_execution_date": "2026-11-29T11:37:35.456Z", "last_execution_status": "success"}
+PASS stopped Rss 523a2ae5-4893-49eb-a44a-24da3de20352
+SCOPE HTTP-only follow-up; previously passed TAXII/Stream cases are not repeated
+PASS stopped Rss 523a2ae5-4893-49eb-a44a-24da3de20352
+PASS stopped Json 80f395e5-5650-4d42-84fe-4af4caf5ba83
+PASS stopped Csv b0ad4f5f-46b1-44a1-ae5e-070680d5f064
+RESULT {"run": "e931943e04ed", "version": "7.261124.0", "Csv": {"id": "b0ad4f5f-46b1-44a1-ae5e-070680d5f064", "name": "SecTools Lab CSV HTTP e931943e04ed", "ingestion_running": false}, "Json": {"id": "80f395e5-5650-4d42-84fe-4af4caf5ba83", "name": "SecTools Lab JSON HTTP e931943e04ed", "ingestion_running": false}, "json_offset_default": {"submitted": "0", "stored": "false"}, "Rss": {"id": "523a2ae5-4893-49eb-a44a-24da3de20352", "name": "SecTools Lab RSS HTTP e931943e04ed", "ingestion_running": false}, "csv_mapper_id": "93af3379-f1b5-4191-a3a2-a4f3e6ad1bf8", "json_mapper_id": "95cad261-7cdb-437f-8d0b-a0603fea7294", "json_offset_failure": {"logs": [{"level": "error", "message": "Feed execution failed", "meta": {"error_code": "ERR_BAD_REQUEST", "http_status": 400, "http_status_text": "Bad Request"}}, {"level": "info", "message": "Feed execution started", "meta": {"uri": "http://feed-fixture:8090/json?run=e931943e04ed&offset=$offset"}}], "events": [{"run": "e931943e04ed", "path": "/missing", "offset": null, "utc": "2026-11-29T11:37:20.334291+00:00"}, {"run": "e931943e04ed", "path": "/csv", "offset": null, "utc": "2026-11-29T11:37:20.340237+00:00"}, {"run": "e931943e04ed", "path": "/json", "offset": "0", "utc": "2026-11-29T11:37:20.436276+00:00"}, {"run": "e931943e04ed", "path": "/rss", "offset": null, "utc": "2026-11-29T11:37:35.374344+00:00"}, {"run": "e931943e04ed", "path": "/json", "offset": "false", "utc": "2026-11-29T11:37:35.374671+00:00"}, {"run": "e931943e04ed", "path": "/csv", "offset": null, "utc": "2026-11-29T11:37:35.399830+00:00"}]}, "feed_observables": [{"id": "bc6f0d61-f979-4a16-ba1a-029f576b42fe", "standard_id": "domain-name--4a24f5d8-b03c-56ff-887f-b238ae7a2aab", "entity_type": "Domain-Name", "observable_value": "csv-feed-1-e931943e04ed.example", "x_opencti_description": "SecTools Lab CSV HTTP row 1 / e931943e04ed"}, {"id": "f08a8e72-f99c-4caa-a864-f1163b9176a0", "standard_id": "domain-name--32c0d81a-1897-5ea2-a9f5-89fe9e440394", "entity_type": "Domain-Name", "observable_value": "csv-feed-2-e931943e04ed.example", "x_opencti_description": "SecTools Lab CSV HTTP row 2 / e931943e04ed"}, {"id": "e6df2a1f-05e3-4232-9d26-0378e9b80671", "standard_id": "domain-name--3cdc9e70-5843-5b85-9066-1bde51fd1bda", "entity_type": "Domain-Name", "observable_value": "json-feed-1-e931943e04ed.example", "x_opencti_description": "SecTools Lab JSON HTTP row 1 / e931943e04ed"}, {"id": "7d6e2a4e-4c48-41af-b872-a4e7090e4141", "standard_id": "domain-name--13e3564a-2be8-5e84-855a-2d4e1a432e3d", "entity_type": "Domain-Name", "observable_value": "json-feed-2-e931943e04ed.example", "x_opencti_description": "SecTools Lab JSON HTTP row 2 / e931943e04ed"}], "rss_report": {"id": "86d731aa-c764-4626-915c-1dfa1207778d", "name": "SecTools Lab RSS HTTP e931943e04ed", "published": "2026-11-29T11:36:51.000Z", "description": "rss-feed-e931943e04ed.example is fictional; its role is unknown.", "createdBy": {"id": "2be18141-d486-40f8-aefb-cf6083a4108a", "name": "SecTools Lab"}, "report_types": ["threat-report"], "externalReferences": {"edges": [{"node": {"url": "http://feed-fixture:8090/article?run=e931943e04ed"}}]}}, "fixture_events": [{"run": "e931943e04ed", "path": "/missing", "offset": null, "utc": "2026-11-29T11:37:20.334291+00:00"}, {"run": "e931943e04ed", "path": "/csv", "offset": null, "utc": "2026-11-29T11:37:20.340237+00:00"}, {"run": "e931943e04ed", "path": "/json", "offset": "0", "utc": "2026-11-29T11:37:20.436276+00:00"}, {"run": "e931943e04ed", "path": "/rss", "offset": null, "utc": "2026-11-29T11:37:35.374344+00:00"}, {"run": "e931943e04ed", "path": "/json", "offset": "false", "utc": "2026-11-29T11:37:35.374671+00:00"}, {"run": "e931943e04ed", "path": "/csv", "offset": null, "utc": "2026-11-29T11:37:35.399830+00:00"}, {"run": "e931943e04ed", "path": "/json", "offset": "0", "utc": "2026-11-29T11:38:05.508832+00:00"}, {"run": "e931943e04ed", "path": "/json", "offset": "1", "utc": "2026-11-29T11:38:05.619655+00:00"}, {"run": "e931943e04ed", "path": "/json", "offset": "2", "utc": "2026-11-29T11:38:05.729068+00:00"}]}
+FAILURES []
+LIMITS API/HTTP only; existing lab admin identity; no least-privilege role matrix; no cross-platform Stream replication; no EE or production data deletion
+FOLLOW-UP native CSV sharing UTC 2026-11-29T11:41:25.255065+00:00
+CASE Native private CSV sharing
+PASS private CSV sharing rejects anonymous download: HTTP 403
+PASS private CSV sharing: header + exact 2 selected rows, descriptions preserved; JSON/RSS excluded
+RESULT {"run": "e931943e04ed", "csv_sharing": {"id": "66fb0e83-9db8-4c42-803a-dcd4c031eca3", "name": "SecTools Lab CSV Sharing e931943e04ed", "feed_public": false}, "csv_sharing_rows": [{"domain": "csv-feed-2-e931943e04ed.example", "source_note": "SecTools Lab CSV HTTP row 2 / e931943e04ed"}, {"domain": "csv-feed-1-e931943e04ed.example", "source_note": "SecTools Lab CSV HTTP row 1 / e931943e04ed"}]}
+FAILURES []
+PASS final read-only check: all 8 ingestions from both runs remain stopped
+PASS offline assertion strengthening: stopped Push accepts expected value and rejects 5 negative cases
+PASS offline assertion strengthening: Stream accepts expected value and rejects 4 negative cases
+FOCUSED assertion strengthening UTC 2026-11-29T11:48:24.054950+00:00
+SCOPE existing stopped Push and Stream only; not a full-suite rerun; no feeds or synchronizers created or started
+PASS focused stopped TAXII Push exact rejection: HTTP 404
+PASS focused existing Stream discovery + strict result: Connection success
+PASS focused check complete; no synchronizer created or started
+FOCUSED read-only RSS publication comparison UTC 2026-11-29T11:48:50.511040+00:00
+PASS RSS publication matches source pubDate in UTC: 2026-11-29T11:36:51+00:00
+SCOPE existing report and fixture read only; not a full-suite rerun; no pollers started

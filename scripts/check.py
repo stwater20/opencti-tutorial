@@ -51,6 +51,6 @@ for item in coverage['pages']:
 env=ROOT/'lab/.env'
 if env.exists():
     secrets=[line.split('=',1)[1] for line in env.read_text().splitlines() if '=' in line and any(k in line.split('=',1)[0] for k in ('PASSWORD','TOKEN','KEY'))]
-    for p in [*files,*(ROOT/'content').glob('*.html'),*(ROOT/'verification').glob('*'),*(ROOT/'lab').glob('*.py'),ROOT/'assets/search-index.json']:
+    for p in [*files,*(ROOT/'content').glob('*.html'),*(ROOT/'verification').glob('*'),*(ROOT/'lab').rglob('*.py'),ROOT/'assets/search-index.json']:
         for secret in secrets:assert secret not in p.read_text(),(p,'secret detected')
 print(f'PASS: {len(files)} pages; local links, anchors, unique IDs, metadata, versions, footer and secret checks')

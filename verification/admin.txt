@@ -1,0 +1,156 @@
+CE administration verification — local Docker OpenCTI 7.261124.0
+Command from lab/: docker compose exec -T worker python < admin-check.py
+Final complete run: 20261129T113250Z-056dc1, exit code 0.
+All earlier attempts are retained below; PARTIAL/FAIL entries are not successful full runs.
+Final scope: Labels/Vocabulary, existing Report states, Task fields, read-only RBAC,
+TLP read segregation, CE workspace member restrictions, new-report Trash restore.
+Task state transitions SKIPPED because the existing global Task workflow is disabled.
+No built-in workflow/role/marking changed. No permanent purge. All test users inactive.
+Credentials were memory-only and are absent from this record.
+
+UTC 2026-11-29T11:30:09.251044+00:00
+RUN 20261129T113009Z-0cfb09
+PASS CE lab version 7.261124.0; trash enabled; built-in workflow/marking definitions read only
+CREATED label {"id": "9f7ed87d-f509-4517-8369-d1d38f46a6b9", "value": "sectools-admin-20261129t113009z-0cfb09"}
+FAIL RuntimeError: GraphQL error: {"codes": ["GRAPHQL_VALIDATION_FAILED"], "paths": [null]}
+PARTIAL {"run": "20261129T113009Z-0cfb09", "objects": {"label": {"id": "9f7ed87d-f509-4517-8369-d1d38f46a6b9", "value": "sectools-admin-20261129t113009z-0cfb09"}}}
+UTC 2026-11-29T11:30:36.079897+00:00
+RUN 20261129T113036Z-768fd5
+PASS CE lab version 7.261124.0; trash enabled; built-in workflow/marking definitions read only
+CREATED label {"id": "b76ff021-30ee-4809-b9fa-d9e048503670", "value": "sectools-admin-20261129t113036z-768fd5"}
+CREATED vocabulary {"id": "6959bd91-cd11-4fa1-90d6-91ee5c5a8cb8", "name": "sectools-review-20261129t113036z-768fd5", "category": {"key": "report_types_ov"}}
+CREATED status_template {"id": "b573b054-7e26-4cb1-86d7-4458fdf7a2b1", "name": "SecTools Admin 20261129T113036Z-768fd5 Review template"}
+PASS custom status template created/read; not attached to or replacing a global workflow
+CREATED Readable Report {"id": "d1cb9d6e-3a45-4863-9003-1480425ddb02", "name": "SecTools Admin 20261129T113036Z-768fd5 Readable Report"}
+CREATED Restricted Report {"id": "0179315d-1622-4014-8394-211728b5e9aa", "name": "SecTools Admin 20261129T113036Z-768fd5 Restricted Report"}
+PASS label create/attach/filter + custom report_types vocabulary create/attach/read
+PASS new Report existing workflow transition: NEW -> IN_PROGRESS
+CREATED task {"id": "9a3daa04-ae6b-4bd9-81fc-88d087e500aa", "name": "SecTools Admin 20261129T113036Z-768fd5 Task", "due_date": "2026-12-01T11:30:36.000Z", "description": "Fictional task; existing workflows are not changed.", "workflowEnabled": false}
+PASS new Task creation and due-date/description readback
+SKIP Task workflow transition: workflowEnabled=false or insufficient existing statuses; not a test failure
+CREATED role {"id": "cfc3096b-f67c-40e2-9dbc-bddd9832d47b", "name": "SecTools Admin 20261129T113036Z-768fd5 Reader role"}
+CREATED group {"id": "3f2d1861-e4f8-4bbc-b4d8-6f5a44245bb4", "name": "SecTools Admin 20261129T113036Z-768fd5 Readers"}
+CREATED reader {"id": "8fded2fb-9738-43f6-b982-593730f99769", "name": "SecTools Admin 20261129T113036Z-768fd5 Reader"}
+PASS reader Report write blocked: FORBIDDEN_ACCESS
+PASS dedicated role/group/user: exact read capabilities; no default groups; login + readable Report
+PASS TLP:CLEAR allowed and TLP:RED denied: direct read + filtered search; admin positive control
+FAIL RuntimeError: GraphQL error: {"codes": ["FUNCTIONAL_ERROR"], "paths": [["token"]]}
+PARTIAL {"run": "20261129T113036Z-768fd5", "objects": {"label": {"id": "b76ff021-30ee-4809-b9fa-d9e048503670", "value": "sectools-admin-20261129t113036z-768fd5"}, "vocabulary": {"id": "6959bd91-cd11-4fa1-90d6-91ee5c5a8cb8", "name": "sectools-review-20261129t113036z-768fd5", "category": {"key": "report_types_ov"}}, "status_template": {"id": "b573b054-7e26-4cb1-86d7-4458fdf7a2b1", "name": "SecTools Admin 20261129T113036Z-768fd5 Review template"}, "Readable Report": {"id": "d1cb9d6e-3a45-4863-9003-1480425ddb02", "name": "SecTools Admin 20261129T113036Z-768fd5 Readable Report"}, "Restricted Report": {"id": "0179315d-1622-4014-8394-211728b5e9aa", "name": "SecTools Admin 20261129T113036Z-768fd5 Restricted Report"}, "task": {"id": "9a3daa04-ae6b-4bd9-81fc-88d087e500aa", "name": "SecTools Admin 20261129T113036Z-768fd5 Task", "due_date": "2026-12-01T11:30:36.000Z", "description": "Fictional task; existing workflows are not changed.", "workflowEnabled": false}, "role": {"id": "cfc3096b-f67c-40e2-9dbc-bddd9832d47b", "name": "SecTools Admin 20261129T113036Z-768fd5 Reader role"}, "group": {"id": "3f2d1861-e4f8-4bbc-b4d8-6f5a44245bb4", "name": "SecTools Admin 20261129T113036Z-768fd5 Readers"}, "reader": {"id": "8fded2fb-9738-43f6-b982-593730f99769", "name": "SecTools Admin 20261129T113036Z-768fd5 Reader"}}}
+CLEANUP test account Inactive; existing admin and built-in settings untouched
+UTC 2026-11-29T11:31:37.209042+00:00
+RUN 20261129T113137Z-27fcb6
+PASS CE lab version 7.261124.0; trash enabled; built-in workflow/marking definitions read only
+CREATED label {"id": "a92e6f60-3f98-4c86-b7ee-b3c5ba096145", "value": "sectools-admin-20261129t113137z-27fcb6"}
+CREATED vocabulary {"id": "0677b5ad-451f-4e1c-a172-613fe919736d", "name": "sectools-review-20261129t113137z-27fcb6", "category": {"key": "report_types_ov"}}
+CREATED status_template {"id": "9e7af094-9bda-425c-8b4d-cd6a7ff7e584", "name": "SecTools Admin 20261129T113137Z-27fcb6 Review template"}
+PASS custom status template created/read; not attached to or replacing a global workflow
+CREATED Readable Report {"id": "06208fb3-bf8e-4fc1-8a66-959d1b84c1d7", "name": "SecTools Admin 20261129T113137Z-27fcb6 Readable Report"}
+CREATED Restricted Report {"id": "5afd9e74-6588-4250-8f31-8664c033d3e6", "name": "SecTools Admin 20261129T113137Z-27fcb6 Restricted Report"}
+PASS label create/attach/filter + custom report_types vocabulary create/attach/read
+PASS new Report existing workflow transition: NEW -> IN_PROGRESS
+CREATED task {"id": "df98060d-0abd-4645-9811-1f122b9c27df", "name": "SecTools Admin 20261129T113137Z-27fcb6 Task", "due_date": "2026-12-01T11:31:37.000Z", "description": "Fictional task; existing workflows are not changed.", "workflowEnabled": false}
+PASS new Task creation and due-date/description readback
+SKIP Task workflow transition: workflowEnabled=false or insufficient existing statuses; not a test failure
+CREATED role {"id": "8dc6a4e1-4a44-4bbb-a0f4-cb2bcda12c71", "name": "SecTools Admin 20261129T113137Z-27fcb6 Reader role"}
+CREATED group {"id": "2b1c5ed4-da82-4ea8-bbf1-53b6944c2834", "name": "SecTools Admin 20261129T113137Z-27fcb6 Readers"}
+CREATED reader {"id": "7bb87804-7b99-403c-b88e-110ce75a86ce", "name": "SecTools Admin 20261129T113137Z-27fcb6 Reader"}
+PASS reader Report write blocked: FORBIDDEN_ACCESS
+PASS dedicated role/group/user: exact read capabilities; no default groups; login + readable Report
+PASS TLP:CLEAR allowed and TLP:RED denied: direct read + filtered search; admin positive control
+FAIL RuntimeError: GraphQL error: {"codes": ["FUNCTIONAL_ERROR"], "paths": [["token"]]}
+PARTIAL {"run": "20261129T113137Z-27fcb6", "objects": {"label": {"id": "a92e6f60-3f98-4c86-b7ee-b3c5ba096145", "value": "sectools-admin-20261129t113137z-27fcb6"}, "vocabulary": {"id": "0677b5ad-451f-4e1c-a172-613fe919736d", "name": "sectools-review-20261129t113137z-27fcb6", "category": {"key": "report_types_ov"}}, "status_template": {"id": "9e7af094-9bda-425c-8b4d-cd6a7ff7e584", "name": "SecTools Admin 20261129T113137Z-27fcb6 Review template"}, "Readable Report": {"id": "06208fb3-bf8e-4fc1-8a66-959d1b84c1d7", "name": "SecTools Admin 20261129T113137Z-27fcb6 Readable Report"}, "Restricted Report": {"id": "5afd9e74-6588-4250-8f31-8664c033d3e6", "name": "SecTools Admin 20261129T113137Z-27fcb6 Restricted Report"}, "task": {"id": "df98060d-0abd-4645-9811-1f122b9c27df", "name": "SecTools Admin 20261129T113137Z-27fcb6 Task", "due_date": "2026-12-01T11:31:37.000Z", "description": "Fictional task; existing workflows are not changed.", "workflowEnabled": false}, "role": {"id": "8dc6a4e1-4a44-4bbb-a0f4-cb2bcda12c71", "name": "SecTools Admin 20261129T113137Z-27fcb6 Reader role"}, "group": {"id": "2b1c5ed4-da82-4ea8-bbf1-53b6944c2834", "name": "SecTools Admin 20261129T113137Z-27fcb6 Readers"}, "reader": {"id": "7bb87804-7b99-403c-b88e-110ce75a86ce", "name": "SecTools Admin 20261129T113137Z-27fcb6 Reader"}}}
+CLEANUP temporary workspace edit capabilities absent from test role
+CLEANUP test account Inactive; existing admin and built-in settings untouched
+UTC 2026-11-29T11:32:08.820538+00:00
+RUN 20261129T113208Z-a135c6
+PASS CE lab version 7.261124.0; trash enabled; built-in workflow/marking definitions read only
+CREATED label {"id": "01ada918-d9b9-453f-8311-e11f7b56894d", "value": "sectools-admin-20261129t113208z-a135c6"}
+CREATED vocabulary {"id": "c9d85cf0-ee13-441a-beef-4eb00f5fbe6b", "name": "sectools-review-20261129t113208z-a135c6", "category": {"key": "report_types_ov"}}
+CREATED status_template {"id": "29a710f3-6a02-4653-8020-5b3655e59fad", "name": "SecTools Admin 20261129T113208Z-a135c6 Review template"}
+PASS custom status template created/read; not attached to or replacing a global workflow
+CREATED Readable Report {"id": "da89ecc8-ccc0-41ff-8f2e-048abc5c6009", "name": "SecTools Admin 20261129T113208Z-a135c6 Readable Report"}
+CREATED Restricted Report {"id": "e5803332-79bc-4074-a150-89d65f71953a", "name": "SecTools Admin 20261129T113208Z-a135c6 Restricted Report"}
+PASS label create/attach/filter + custom report_types vocabulary create/attach/read
+PASS new Report existing workflow transition: NEW -> IN_PROGRESS
+CREATED task {"id": "0a62bfba-4e93-4535-b089-74ad1a983471", "name": "SecTools Admin 20261129T113208Z-a135c6 Task", "due_date": "2026-12-01T11:32:09.000Z", "description": "Fictional task; existing workflows are not changed.", "workflowEnabled": false}
+PASS new Task creation and due-date/description readback
+SKIP Task workflow transition: workflowEnabled=false or insufficient existing statuses; not a test failure
+CREATED role {"id": "3c882d19-e620-4187-8afc-764a17354743", "name": "SecTools Admin 20261129T113208Z-a135c6 Reader role"}
+CREATED group {"id": "0967b1b1-cd7e-4af8-818c-2cc4568d980e", "name": "SecTools Admin 20261129T113208Z-a135c6 Readers"}
+CREATED reader {"id": "c0aba91f-05c6-4797-869e-1d9c58b9b5e1", "name": "SecTools Admin 20261129T113208Z-a135c6 Reader"}
+PASS reader Report write blocked: FORBIDDEN_ACCESS
+PASS dedicated role/group/user: exact read capabilities; no default groups; login + readable Report
+PASS TLP:CLEAR allowed and TLP:RED denied: direct read + filtered search; admin positive control
+CREATED dashboard {"id": "ea854649-b262-4ccd-a59b-8a6be7dfb349", "name": "SecTools Admin 20261129T113208Z-a135c6 Dashboard", "type": "dashboard"}
+PASS dashboard View write blocked despite edit capability: FORBIDDEN_ACCESS
+PASS dashboard View read / edit denied / removed member read denied; admin retained
+CREATED investigation {"id": "405a3252-5ce2-494d-9aaa-bac7b943b1b4", "name": "SecTools Admin 20261129T113208Z-a135c6 Investigation", "type": "investigation"}
+PASS investigation View write blocked despite edit capability: FORBIDDEN_ACCESS
+PASS investigation View read / edit denied / removed member read denied; admin retained
+PASS temporary workspace edit capabilities removed from test role
+CREATED Trash Restore Report {"id": "e925b2a0-aac8-493c-94d3-751a76ff524a", "name": "SecTools Admin 20261129T113208Z-a135c6 Trash Restore Report"}
+FAIL RuntimeError: GraphQL error: {"codes": ["LOCK_ERROR"], "paths": [["deleteOperationRestore"]]}
+PARTIAL {"run": "20261129T113208Z-a135c6", "objects": {"label": {"id": "01ada918-d9b9-453f-8311-e11f7b56894d", "value": "sectools-admin-20261129t113208z-a135c6"}, "vocabulary": {"id": "c9d85cf0-ee13-441a-beef-4eb00f5fbe6b", "name": "sectools-review-20261129t113208z-a135c6", "category": {"key": "report_types_ov"}}, "status_template": {"id": "29a710f3-6a02-4653-8020-5b3655e59fad", "name": "SecTools Admin 20261129T113208Z-a135c6 Review template"}, "Readable Report": {"id": "da89ecc8-ccc0-41ff-8f2e-048abc5c6009", "name": "SecTools Admin 20261129T113208Z-a135c6 Readable Report"}, "Restricted Report": {"id": "e5803332-79bc-4074-a150-89d65f71953a", "name": "SecTools Admin 20261129T113208Z-a135c6 Restricted Report"}, "task": {"id": "0a62bfba-4e93-4535-b089-74ad1a983471", "name": "SecTools Admin 20261129T113208Z-a135c6 Task", "due_date": "2026-12-01T11:32:09.000Z", "description": "Fictional task; existing workflows are not changed.", "workflowEnabled": false}, "role": {"id": "3c882d19-e620-4187-8afc-764a17354743", "name": "SecTools Admin 20261129T113208Z-a135c6 Reader role"}, "group": {"id": "0967b1b1-cd7e-4af8-818c-2cc4568d980e", "name": "SecTools Admin 20261129T113208Z-a135c6 Readers"}, "reader": {"id": "c0aba91f-05c6-4797-869e-1d9c58b9b5e1", "name": "SecTools Admin 20261129T113208Z-a135c6 Reader"}, "dashboard": {"id": "ea854649-b262-4ccd-a59b-8a6be7dfb349", "name": "SecTools Admin 20261129T113208Z-a135c6 Dashboard", "type": "dashboard"}, "investigation": {"id": "405a3252-5ce2-494d-9aaa-bac7b943b1b4", "name": "SecTools Admin 20261129T113208Z-a135c6 Investigation", "type": "investigation"}, "Trash Restore Report": {"id": "e925b2a0-aac8-493c-94d3-751a76ff524a", "name": "SecTools Admin 20261129T113208Z-a135c6 Trash Restore Report"}}, "trash_operation_id": "7ed00708-00e0-4692-80cf-14994e56e6b2"}
+CLEANUP temporary workspace edit capabilities absent from test role
+CLEANUP test account Inactive; existing admin and built-in settings untouched
+
+FOLLOW-UP: delayed retry restored test report e925b2a0-aac8-493c-94d3-751a76ff524a after transient LOCK_ERROR; ID/name readback confirmed. No other trash item touched.
+UTC 2026-11-29T11:32:50.909693+00:00
+RUN 20261129T113250Z-056dc1
+PASS CE lab version 7.261124.0; trash enabled; built-in workflow/marking definitions read only
+CREATED label {"id": "4fbd3ff5-d1d0-4249-ac11-093d567555fa", "value": "sectools-admin-20261129t113250z-056dc1"}
+CREATED vocabulary {"id": "0da2d1ce-a19b-4720-8797-885d0178dfa3", "name": "sectools-review-20261129t113250z-056dc1", "category": {"key": "report_types_ov"}}
+CREATED status_template {"id": "bed87227-f10d-444b-871d-f5de70616b0a", "name": "SecTools Admin 20261129T113250Z-056dc1 Review template"}
+PASS custom status template created/read; not attached to or replacing a global workflow
+CREATED Readable Report {"id": "e449e6aa-cc81-42b4-bed5-6916e2c533b2", "name": "SecTools Admin 20261129T113250Z-056dc1 Readable Report"}
+CREATED Restricted Report {"id": "0b7a19ec-23e6-42e8-b428-1396edfaf377", "name": "SecTools Admin 20261129T113250Z-056dc1 Restricted Report"}
+PASS label create/attach/filter + custom report_types vocabulary create/attach/read
+PASS new Report existing workflow transition: NEW -> IN_PROGRESS
+CREATED task {"id": "2d6f9ea4-79df-468b-a6a9-a25c608f57a0", "name": "SecTools Admin 20261129T113250Z-056dc1 Task", "due_date": "2026-12-01T11:32:51.000Z", "description": "Fictional task; existing workflows are not changed.", "workflowEnabled": false}
+PASS new Task creation and due-date/description readback
+SKIP Task workflow transition: workflowEnabled=false or insufficient existing statuses; not a test failure
+CREATED role {"id": "30438d7f-b963-4111-9400-d86a11f49f09", "name": "SecTools Admin 20261129T113250Z-056dc1 Reader role"}
+CREATED group {"id": "40e5e51d-ea32-4440-ab4a-875dad05c79e", "name": "SecTools Admin 20261129T113250Z-056dc1 Readers"}
+CREATED reader {"id": "89c67d83-e3ae-4c2d-bd0a-d350bb24a1d1", "name": "SecTools Admin 20261129T113250Z-056dc1 Reader"}
+PASS reader Report write blocked: FORBIDDEN_ACCESS
+PASS dedicated role/group/user: exact read capabilities; no default groups; login + readable Report
+PASS TLP:CLEAR allowed and TLP:RED denied: direct read + filtered search; admin positive control
+CREATED dashboard {"id": "d23b5398-e7ee-4d63-9126-1bff69f99a05", "name": "SecTools Admin 20261129T113250Z-056dc1 Dashboard", "type": "dashboard"}
+PASS dashboard View write blocked despite edit capability: FORBIDDEN_ACCESS
+PASS dashboard View read / edit denied / removed member read denied; admin retained
+CREATED investigation {"id": "707fdeb0-2314-46a4-a84f-0cfb5e9f8180", "name": "SecTools Admin 20261129T113250Z-056dc1 Investigation", "type": "investigation"}
+PASS investigation View write blocked despite edit capability: FORBIDDEN_ACCESS
+PASS investigation View read / edit denied / removed member read denied; admin retained
+PASS temporary workspace edit capabilities removed from test role
+CREATED Trash Restore Report {"id": "98b85902-0fd5-4efb-bfa5-13f44a4659e7", "name": "SecTools Admin 20261129T113250Z-056dc1 Trash Restore Report"}
+WAIT restore lock still held; bounded retry 1
+WAIT restore lock still held; bounded retry 2
+WAIT restore lock still held; bounded retry 3
+PASS new empty Report delete -> Trash -> restore; same ID/name; no purge or existing object deletion
+PASS Report/Task global workflow definitions unchanged
+OBSERVED inactive-account login response: ["Your account has been marked inactive. If you would like to reactivate your account, please contact your administrator."]
+PASS test account verified Inactive; fresh login did not succeed (see response); random credentials not retained
+RESULT {"run": "20261129T113250Z-056dc1", "objects": {"label": {"id": "4fbd3ff5-d1d0-4249-ac11-093d567555fa", "value": "sectools-admin-20261129t113250z-056dc1"}, "vocabulary": {"id": "0da2d1ce-a19b-4720-8797-885d0178dfa3", "name": "sectools-review-20261129t113250z-056dc1", "category": {"key": "report_types_ov"}}, "status_template": {"id": "bed87227-f10d-444b-871d-f5de70616b0a", "name": "SecTools Admin 20261129T113250Z-056dc1 Review template"}, "Readable Report": {"id": "e449e6aa-cc81-42b4-bed5-6916e2c533b2", "name": "SecTools Admin 20261129T113250Z-056dc1 Readable Report"}, "Restricted Report": {"id": "0b7a19ec-23e6-42e8-b428-1396edfaf377", "name": "SecTools Admin 20261129T113250Z-056dc1 Restricted Report"}, "task": {"id": "2d6f9ea4-79df-468b-a6a9-a25c608f57a0", "name": "SecTools Admin 20261129T113250Z-056dc1 Task", "due_date": "2026-12-01T11:32:51.000Z", "description": "Fictional task; existing workflows are not changed.", "workflowEnabled": false}, "role": {"id": "30438d7f-b963-4111-9400-d86a11f49f09", "name": "SecTools Admin 20261129T113250Z-056dc1 Reader role"}, "group": {"id": "40e5e51d-ea32-4440-ab4a-875dad05c79e", "name": "SecTools Admin 20261129T113250Z-056dc1 Readers"}, "reader": {"id": "89c67d83-e3ae-4c2d-bd0a-d350bb24a1d1", "name": "SecTools Admin 20261129T113250Z-056dc1 Reader"}, "dashboard": {"id": "d23b5398-e7ee-4d63-9126-1bff69f99a05", "name": "SecTools Admin 20261129T113250Z-056dc1 Dashboard", "type": "dashboard"}, "investigation": {"id": "707fdeb0-2314-46a4-a84f-0cfb5e9f8180", "name": "SecTools Admin 20261129T113250Z-056dc1 Investigation", "type": "investigation"}, "Trash Restore Report": {"id": "98b85902-0fd5-4efb-bfa5-13f44a4659e7", "name": "SecTools Admin 20261129T113250Z-056dc1 Trash Restore Report"}}, "trash_operation_id": "a91959a0-90b7-4db1-a032-e1e1e7ebd2b0"}
+SCOPE API/session tests only; no UI screenshot assertion, EE/SSO/mail/organization segregation, retention deletion or full DR claim.
+CLEANUP temporary workspace edit capabilities absent from test role
+CLEANUP test account Inactive; existing admin and built-in settings untouched
+
+FOLLOW-UP READ-ONLY AUDIT:
+PASS Task 2d6f9ea4-79df-468b-a6a9-a25c608f57a0 description matches fixture and due_date is 2026-12-01T11:32:51.000Z.
+PASS all 4 created test users Inactive; all 4 test roles retain only KNOWLEDGE/EXPLORE/INVESTIGATION.
+PASS both new reports used for Trash exercises are restored and readable: e925b2a0-aac8-493c-94d3-751a76ff524a and 98b85902-0fd5-4efb-bfa5-13f44a4659e7.
+FOCUSED AFTER ASSERTION FIX UTC 2026-11-29T11:43:27.208455+00:00
+PASS updated helper rejects rate-limit-like and GraphQL-validation errors as inactive evidence
+PASS focused positive control: same generated credentials log in while Active
+CLEANUP focused test user Inactive; generated password not retained; original admin unchanged
+Traceback (most recent call last):
+  File "<stdin>", line 52, in <module>
+  File "<stdin>", line 24, in assert_inactive_login
+AssertionError: Login failed for a reason other than inactive account
+FOCUSED RECHECK UTC 2026-11-29T11:44:22.684087+00:00
+FOCUSED ARTIFACT {"id": "60254422-51b1-43a5-9b36-5fb5d775cef3", "name": "SecTools Inactive Focus 893928437fa4"}
+PASS same-credentials Active login positive control
+OBSERVED after 10-second wait: ["Your account has been marked inactive. If you would like to reactivate your account, please contact your administrator."]
+PASS updated helper: explicit account inactive rejection, same credentials after valid Active login
+SCOPE focused validation of updated assertion only; no full admin-suite rerun
+CLEANUP focused user Inactive; credentials discarded; original admin unchanged

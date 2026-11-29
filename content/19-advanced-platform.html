@@ -10,6 +10,36 @@ docker compose stats --no-stream
 docker compose logs --since 15m --tail 100 opencti worker</code></pre></div><p>保留相同時間窗的紀錄，再用一個已知物件追蹤流程。停用 manager 可能使對應功能停止前進，不是單純省下資源；調整前先記下受影響功能與恢復方式。</p><h3>追蹤一項背景工作，找出真正的處理者</h3><p><strong>前置條件：</strong>具備平台狀態與對應資料功能的讀取能力；準備一份教學報告。</p><ol><li>先執行本節的 ps、stats 與 logs 命令，記下觀察開始時間。</li><li>開啟 Settings 的平台狀態，記錄使用中的 manager；對照官方清單寫下各自負責的流程，不依名稱猜測。</li><li>建立一項範圍限定教學報告的背景變更，例如加入測試標籤，記下任務 ID；觀察任務狀態與同時段平台日誌。</li><li>確認物件上的標籤確實變更，再記下負責 manager、等候時間與是否產生下游工作。</li></ol><p><strong>預期結果：</strong>任務完成與物件結果一致，而非只有 Worker 容器在執行。</p><p><strong>排錯與退出：</strong>若任務停留等待，先查 manager 是否啟用、平台狀態及佇列；未確定工作擁有者前，不停用多個 manager，也不重複提交同一批工作。</p></section>
 <section id="advanced-health"><h2>健康、效能與產品統計，要分開看。</h2><p>Liveness 回答程序是否可用；操作指標則幫你理解服務與工作負載。不要只因為首頁回應成功，就認定資料寫入、通知和匯出全部正常。正式驗收至少包含登入、查詢、寫入教學物件與一次背景工作。<a href="https://docs.opencti.io/latest/deployment/advanced/liveness-probe/">官方 Liveness probe</a>。</p><p>Observability metrics 可接到 Prometheus 或 OTLP 等監控管線，依部署需求啟用與限制端點存取。先挑五個真正會影響使用者的訊號：錯誤、等待時間、佇列、資源與來源新鮮度，再設定處理窗口。<a href="https://docs.opencti.io/latest/deployment/telemetry/">官方操作指標</a>。</p><p>Usage telemetry 是另外一項產品使用統計機制。是否啟用、傳送內容與組織政策應獨立審視，不能因為要監控本機健康，就把兩者當成同一個必要開關。<a href="https://docs.opencti.io/latest/reference/usage-telemetry/">官方使用統計說明</a>。驗收時保留數值基準，對單一條件做變更，再比較趨勢。</p><h3>將健康檢查與監控分兩次接通</h3><p><strong>前置條件：</strong>本機 lab 可做下方健康讀取；Prometheus／OTLP 需另備收集端。操作監控設定依 <a href="https://docs.opencti.io/latest/deployment/configuration/">同版本 Configuration</a> 核對。</p><ol><li>在 lab 內執行下方 health 請求。金鑰由容器既有環境讀取，不手動貼入終端或網址紀錄。保存回應時間與相依狀態。</li><li>需要 liveness 時，在隔離部署設定該版本的 APP__LIVENESS_PORT，依 Liveness 文件配置專屬探針；它與主服務 health 不是同一個端點。</li><li>另備監控練習時，先記錄原設定，再啟用 APP__TELEMETRY__METRICS__ENABLED，核對 exporter 的埠與監聽範圍；僅讓收集端存取，不對公網開放。</li><li>在收集端搜尋 opencti_api_requests 與 opencti_api_errors，做一次教學查詢再比較。若要容量數值，另核對 platform_usage_metrics_manager；不要把未匯出的指標補成 0。</li><li>獨立檢查 Usage telemetry 的組織政策與設定，不因為啟用操作監控就推定產品統計也經過審核。</li></ol><div class="terminal"><div class="terminal-title">讀者操作範例；本節未新增執行驗證</div><pre><code>cd lab
 docker compose exec -T opencti sh -c &#x27;wget -T 15 -qO- &quot;http://localhost:8080/health?health_access_key=$APP__HEALTH_ACCESS_KEY&quot;&#x27; </code></pre></div><p><strong>預期結果：</strong>health 有可解析回應；監控端能看到查詢後的變化，並能區分沒有數據與數值為零。</p><p><strong>排錯與退出：</strong>health 失敗先檢查既有金鑰及平台啟動狀態；監控無數值先查 exporter、網路與設定是否套用，不先把防火牆全面放行。恢復時回復原監控設定與暴露範圍。</p></section>
+<section id="advanced-sanity-verified">
+<h2>Data sanity：先用唯讀 dry run 看清楚這次要處理什麼。</h2>
+<p>資料一致性操作有特定目的，不能當成「修好全部資料」的按鈕。2026 年 11 月 29 日的 Docker CE 7.261124.0 實驗，先查可用 operations，再對 <code>caseSensitiveDuplicatedId</code> 執行 dry run；沒有送出排程修復的 mutation。此 operation 針對特定類型識別碼的大小寫問題，並非一般名稱相似度去重。<a href="https://docs.opencti.io/latest/usage/dataSanityManager/">官方 Data sanity manager</a>。</p>
+<h3>只重做這項檢查：使用下面兩個 query</h3>
+<p><strong>前置條件：</strong>目前版本 schema 支援對應欄位，且帳號具所需管理權限；使用已驗證的 GraphQL 介面或 API 客戶端。這次管理 API 測試不證明一般閱讀者也有權執行。</p>
+<ol>
+<li>記錄平台版本，先執行下方 operation 清單 query，確認其中存在 caseSensitiveDuplicatedId，並觀察 is_running。若有正在執行的維護工作，先與負責人協調，不另行要求修復。</li>
+<li>執行第二個 query，只要求 estimated_impact。檢查請求類型仍是 query，沒有 RequestRun 或其他修復 mutation。</li>
+<li>保存每個 key 與 count。最終 RUN <code>202b001aa69e</code> 的 Attack-Pattern、Course-Of-Action 都是 0；自己的環境可能不同，應保留實際結果。</li>
+<li>若 count 非零，先核對該 operation 的適用問題、備份、可能合併的資料及維護窗口。本練習到此停止，不因有數字就自動啟動修復。</li>
+<li>將版本、operation 名稱、執行時間與回應一起交接。count=0 只代表這一次指定操作的估算，不能宣稱全資料庫乾淨，也不能寫成修復完成。</li>
+</ol>
+<div class="terminal"><div class="terminal-title">GraphQL · 分開執行的兩個唯讀查詢</div><pre><code>query ListSanityOperations {
+  dataSanityOperations { identifier is_running }
+}
+
+query InspectIdentifierCase {
+  dataSanityOperationDryRun(operation_name: "caseSensitiveDuplicatedId") {
+    estimated_impact { key count }
+  }
+}</code></pre></div>
+<div class="terminal" data-output data-kind="verified"><div class="terminal-title">本機實際 dry-run 回應 · RUN 202b001aa69e</div><pre><code>{
+  "estimated_impact": [
+    {"key": "Attack-Pattern", "count": 0},
+    {"key": "Course-Of-Action", "count": 0}
+  ]
+}</code></pre></div>
+<p><strong>排錯與退出：</strong>Unknown field 先查版本 schema，Forbidden 先查能力；不要把 query 改成修復 mutation 試圖消除錯誤。檢查失敗時保留錯誤分類與時間，不反覆要求修復。唯讀 dry run 沒有資料變更可回滾，實際修復則是另一項需要備份與結果核對的工作。</p>
+<p><a href="../verification/analysis.txt">完整實測紀錄</a>與 <a href="../lab/analysis-check.py">整合驗證腳本</a>包含此檢查。請注意：整支腳本還會建立通知、批次與指標教學素材；若你的目的只是唯讀檢查，不要執行整支腳本，使用上面的兩個 query 即可。</p>
+</section>
 <section id="advanced-cluster"><h2>擴充之前，先決定要解決哪個瓶頸。</h2><p>OpenCTI 可水平擴充平台與 Worker，相依服務也需要各自的部署規劃。官方叢集建議區分面向使用者的服務與處理匯入的服務，避免同一組資源互相擠壓；多節點也需要一致的設定與工作階段管理。<a href="https://docs.opencti.io/latest/deployment/advanced/clustering/">官方 Clustering</a>。</p><ol><li>先記錄單機基準：典型查詢、固定教學匯入的完成時間，以及 CPU、記憶體、磁碟與佇列。</li><li>畫出入口、平台、Worker、搜尋引擎、Redis、RabbitMQ 與 S3 的故障邊界，確認沒有把單點只是移到另一個元件。</li><li>先擴一個層次，再測試工作階段、長連線、背景工作分配與下游處理；不要同時換搜尋引擎又倍增 Worker。</li><li>在維護窗口演練單一節點不可用，量測中斷時間與資料一致性，並確認恢復後沒有重複處理。</li></ol><p>「有兩個容器」不等於高可用。若它們仍在同一台主機、使用相同單點磁碟，主機故障時仍可能一起消失。效能擴充與災難復原是兩份需要分別驗收的工作。</p><h3>建立一份可以逐項驗收的擴充計畫</h3><p><strong>前置條件：</strong>另備至少能承載多節點的隔離環境、負載平衡與相依服務方案；本機 compose 沒有完成這些條件。</p><ol><li>用下方只讀命令取得單機基準；另外量測同一教學查詢與匯入的完成時間。</li><li>畫出使用者入口與 ingestion 入口，逐一標示共享相依服務、網路、憑證、工作階段與資料卷，不共用不相容的設定。</li><li>以官方 Clustering 範例為起點，固定所有平台版本，先增加一個平台節點；確認兩個入口都能看到同一教學物件，切換節點不造成登入異常。</li><li>再增加一個 Worker，重跑同一份教學資料，核對最終數量、任務狀態及重複處理；一次只調整一層。</li><li>經維護安排後，才在隔離環境演練一個節點離線，記錄可用性與恢復結果；相依服務故障另列測試，不併稱全部通過。</li></ol><div class="terminal"><div class="terminal-title">讀者操作範例；本節未新增執行驗證</div><pre><code>cd lab
 docker compose ps
 docker compose stats --no-stream

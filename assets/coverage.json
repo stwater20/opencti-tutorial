@@ -1328,6 +1328,11 @@
           "slug": "15-dashboards-cases",
           "label": "儀表板、案件與通知",
           "anchor": "workspace-consistency"
+        },
+        {
+          "slug": "19-advanced-platform",
+          "label": "進階部署與開發實作",
+          "anchor": "advanced-sanity-verified"
         }
       ],
       "verification": "未逐項實測；已驗證流程另列於第 13 章"

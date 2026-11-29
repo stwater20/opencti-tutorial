@@ -102,6 +102,48 @@
       "width": 1280,
       "height": 720,
       "sha256": "33db8dd495580520c9ef176aaec910a55fbe59408f31099f85c27b789a4c1487"
+    },
+    {
+      "file": "investigation-expanded.jpg",
+      "title": "調查擴展後的關係方向",
+      "width": 1280,
+      "height": 720,
+      "sha256": "cf25a6fabea26d696728398e40ee7b83315a0be5445d73cace601ef49611b865"
+    },
+    {
+      "file": "notification-alert.jpg",
+      "title": "站內通知實際送達",
+      "width": 1280,
+      "height": 720,
+      "sha256": "2fa7e2e38121c15c9248f91cf994376abb8dffdc41df311099ed4779395644c4"
+    },
+    {
+      "file": "dashboard-preset.jpg",
+      "title": "儀表板變數與具名預設",
+      "width": 1280,
+      "height": 720,
+      "sha256": "a41ab9871e1b618d8a5e74ed651b778c3780e286dbf8f5c07961fd5b0b1c0ed2"
+    },
+    {
+      "file": "admin-report.jpg",
+      "title": "管理實測報告",
+      "width": 1280,
+      "height": 720,
+      "sha256": "612af9724c60475d0f5325658af229743f23df3b4be6e7884d0f404f14e63653"
+    },
+    {
+      "file": "json-feed-works.jpg",
+      "title": "JSON Feed 工作完成",
+      "width": 1280,
+      "height": 720,
+      "sha256": "9b1f90a3769e29d73f7648f716b740b01e2b0251fc6b19531f5ba3650e14b841"
+    },
+    {
+      "file": "json-feed-recovery.jpg",
+      "title": "JSON Feed 錯誤與復原",
+      "width": 1280,
+      "height": 720,
+      "sha256": "0cfd28ea3a07ffc6698e36c0401272c8c86f540f359f2b32806b18b951f388d3"
     }
   ]
 }

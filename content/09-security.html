@@ -1,4 +1,23 @@
-<section id="security-start"><h2>讓同事放心使用，從權限邊界開始。</h2><p>當 OpenCTI 只有你自己使用，最方便的做法似乎是一路用管理員帳號。但當第二位同事加入、第一支 Connector 開始持續匯入，原本方便的設定就可能變成難以追查的責任。這一章要做的，是把「誰能看、誰能改、誰能帶走」分開說清楚。</p><p>本章以教學版本的操作概念為基礎，提供團隊上線前的設計與驗收方法。SSO、反向代理、多人隔離與正式資安設定並未在本機實驗中完整部署，請先在自己的測試環境驗證；不要把本機啟動成功，當成正式上線已經驗收。</p></section>
+<section id="security-start"><h2>讓同事放心使用，從權限邊界開始。</h2><p>當 OpenCTI 只有你自己使用，最方便的做法似乎是一路用管理員帳號。但當第二位同事加入、第一支 Connector 開始持續匯入，原本方便的設定就可能變成難以追查的責任。這一章要做的，是把「誰能看、誰能改、誰能帶走」分開說清楚。</p><p>本章以教學版本的操作概念為基礎，提供團隊上線前的設計與驗收方法。SSO、反向代理、EE 組織隔離與正式資安設定並未在本機實驗中完整部署，請先在自己的測試環境驗證；不要把本機啟動成功，當成正式上線已經驗收。</p></section>
+<section id="security-ce-verified">
+<h2>已實測的權限邊界：讀得到，也要改不了。</h2>
+<p>本機 CE 7.261124.0 已完成一組可重跑的正反測試。<a href="../lab/admin-check.py">測試腳本</a>建立專用角色、群組及普通使用者，並明確阻止自動加入預設群組；新角色最初只有知識、Dashboard 與 Investigation 的讀取能力，沒有 Bypass 或知識寫入能力。群組允許 TLP:CLEAR，最高信心水準設為 50。</p>
+<p>所有測試資料都有唯一名稱，沒有拿真實情資試錯。這一套測試的目的，是把「角色已建立」推進到「實際邊界已檢查」。</p>
+<ol>
+<li>以管理者建立兩份假報告，分別標 TLP:CLEAR 與 TLP:RED，記下 ID；管理者能讀兩份，作為資料確實存在的對照。</li>
+<li>測試者透過本機帳密取得工作階段，查 <code>me</code> 核對實際能力及群組；不是只看角色表單上勾了什麼。</li>
+<li>用這個身分直接讀取 CLEAR 報告，接著嘗試修改描述。讀取成功，修改回 <code>FORBIDDEN_ACCESS</code>，管理者再讀回確認描述未變。</li>
+<li>用相同身分查 RED 報告，直接查詢沒有物件，按本輪標籤搜尋也不會列出它；沒有把看不見誤認成已刪除。</li>
+<li>另建 Dashboard 與 Investigation，給測試者 View。為排除「只是缺少編輯能力」的混淆，暫時只給工作區編輯能力，再驗 View 仍不可改；移除成員後，直接查詢也不可讀。最後收回新增能力並保留管理者。</li>
+<li>把這個測試帳號設為 Inactive，再以新工作階段嘗試登入；實際收到帳號 inactive 的拒絕訊息。密碼沒有輸出或保留，也未修改原管理員。</li>
+</ol>
+<div class="terminal"><div class="terminal-title">隔離 lab 重跑 · 會新增唯一教學物件與帳號</div><pre><code>cd lab
+docker compose exec -T worker python &lt; admin-check.py</code></pre></div>
+<p><a href="../verification/admin.txt">完整終端證據</a>保留每輪 ID、失敗修正與最後成功結果；最後一次完整套件的執行識別為 <code>20261129T113250Z-056dc1</code>。之後加嚴停用帳號的錯誤訊息判斷，於 11:44 UTC 另做 Active／Inactive 定點正反複核；這項追加紀錄不代表整套再次執行。</p>
+<p>這是 GraphQL／登入工作階段的實測，不是 Token 驗證、圖譜與匯出可見性、SSO 或 EE 組織隔離的完成證明。更多標籤、工作流程與還原細節，接續<a href="18-administration.html#administration-ce-verified">管理章 CE 驗證</a>。</p>
+<p><strong>排錯時的順序：</strong>先讀實際 <code>me.capabilities</code> 與群組；若有多餘能力，核對預設群組與其他角色累加，再查標記。工作區的 View／Edit 成員權限要與角色能力一起看。</p>
+<p>更換角色後應重新讀取有效能力，不因短時間再次登入被拒，就立刻認為密碼錯誤或停用保護；本次腳本改用原工作階段核對更新後的能力。</p>
+</section>
 <section id="security-boundary"><h2>先畫出資料會經過哪些地方。</h2><p>拿紙畫下使用者、入口代理、OpenCTI，以及 Elasticsearch、Redis、RabbitMQ 和物件儲存服務。再替每一條連線回答：誰需要這條路？從哪個網段進來？用了什麼憑證？紀錄會留在哪裡？如果沒有使用者必須直接連進資料庫，就不該為了方便而把資料庫連接埠一起發布。</p><div class="terminal"><div class="terminal-title">只讀檢查 · 在儲存庫根目錄執行</div><pre><code>cd lab
 docker compose ps
 docker compose port opencti 8080
@@ -8,4 +27,4 @@ docker compose config --services</code></pre></div><p>這些指令用來確認�
 <section id="security-proxy"><h2>正式入口要驗證整段連線。</h2><p>正式服務通常需要 HTTPS、可信任的入口、身分驗證與可追查的連線紀錄。反向代理不只負責顯示鎖頭圖示，還要讓平台知道對外網址與協定；若使用子路徑，必須同步核對平台的路徑設定。官方安裝文件提供代理相關設定方向，具體設定應配合你的代理產品與版本。<a href="https://docs.opencti.io/latest/deployment/installation/">參考官方反向代理說明</a>。</p><ol><li>先在受限的測試入口設定正式預計使用的網址，確認憑證鏈與重新導向。</li><li>測試登入、登出、重新整理深層連結，以及一個小檔案的上傳與下載。</li><li>測試長時間操作與連線中斷後的恢復，核對代理逾時、上傳限制及平台日誌。</li><li>關閉不需要的直接對外入口，再從外部測試主機確認沒有繞過代理的路徑。</li></ol><p>同時檢查工作階段逾時、速率限制及日誌去識別化。OpenCTI 的官方安全設定文件列有相關選項；先寫下組織政策，再選值，避免套用一份不知道適用情境的「安全設定大全」。<a href="https://docs.opencti.io/latest/deployment/advanced/security-configuration/">核對平台安全設定</a>。</p></section>
 <section id="security-secrets"><h2>密鑰的生命週期，也是一段工作流程。</h2><p>為每個憑證記錄用途、負責人、存放位置與輪替方式。不要把真實密碼、Token 或未遮蔽的 <code>.env</code> 貼進 GitHub Issue、教學 terminal 或群組對話。檢查日誌前，也要想到錯誤訊息可能含有請求內容與來源資料。</p><p>輪替時先建立新憑證並更新單一測試整合，確認可以完成任務，再處理其他使用者；最後撤銷舊憑證並驗證它已經失效。應用程式的加密金鑰另有用途，不能把任意重產當成一般 API Token 輪替；它需要受保護的備份與對應版本的復原程序。</p></section>
 <section id="security-check"><h2>這一章的完成標準</h2><ul><li>你能列出每一個對外入口，並指出誰需要它。</li><li>一般使用者與整合帳號都經過「允許成功、禁止失敗」的雙向測試。</li><li>受限報告的搜尋、直連與匯出結果符合預期。</li><li>每個憑證都有負責人，且沒有被提交到版本控制。</li><li>入口故障或權限異常時，團隊知道誰處理、去哪裡找紀錄。</li></ul><p>安全設定不是完成一次就永遠結束。下一位同事加入、下一個資料源接進來，都值得重新問一次：這個權限，還剛剛好嗎？如果想把這些問題帶回日常工作，繼續到 <a href="https://sectools.tw/?utm_source=opencti-tutorial&amp;utm_medium=referral&amp;utm_campaign=opencti-handbook&amp;utm_content=security">SecTools.tw 閱讀更多資安觀點與工具文章</a>。</p></section>
-<section id="security-auth-migration"><h2>設定 SSO 前，先核對授權與遷移路徑。</h2><p>較舊的部署文章常直接貼出 LDAP、SAML 或 OIDC 環境變數，但不能據此推定目前的社群版也能照用。官方 <a href="https://docs.opencti.io/latest/deployment/authentication/">驗證策略文件</a>明示，自 7.260224.0 起，外部驗證策略屬於 EE；CE 使用本地驗證。官方也正將驗證設定轉向介面管理，環境變數方式有後續汰換規劃。</p><p>要接入公司的身分系統，先確認授權，再依相同版本的設定與遷移指南核對 base URL、callback、角色映射與登出。用隔離測試帳號確認成功與拒絕兩條路徑，並保留已驗證的管理員復原入口。本站沒有用這套本機 CE 實驗冒充 SSO 驗收；進階步驟請接續閱讀<a href="18-administration.html">平台管理章</a>。</p></section>
+<section id="security-auth-migration"><h2>設定 SSO 前，先核對授權與遷移路徑。</h2><p>較舊的部署文章常直接貼出 LDAP、SAML 或 OIDC 環境變數，但不能據此推定目前的社群版也能照用。官方 <a href="https://docs.opencti.io/latest/deployment/authentication/">驗證策略文件</a>明示，自 7.260224.0 起，外部驗證策略屬於 EE；CE 使用本地驗證。官方也正將驗證設定轉向介面管理，環境變數方式有後續汰換規劃。</p><p>要接入公司的身分系統，先確認授權，再依相同版本的設定與遷移指南核對 base URL、角色映射與登出；OIDC／SAML 另查 callback，LDAP 則查目錄連線、Bind 與搜尋條件。用隔離測試帳號確認成功與拒絕兩條路徑，並保留已驗證的管理員復原入口。本站沒有用這套本機 CE 實驗冒充 SSO 驗收；進階步驟請接續閱讀<a href="18-administration.html">平台管理章</a>。</p></section>
