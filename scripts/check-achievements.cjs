@@ -1,0 +1,28 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { empty, normalize, derive, toggle } = require('../assets/achievements.js');
+const chapters = JSON.parse(fs.readFileSync(path.join(__dirname, '../content/chapters.json'), 'utf8'));
+const ids = chapters.map(c => c.slug);
+assert.equal(derive(empty(), ids).badges.length, 0);
+assert.equal(derive(empty(), ids).next, ids[0]);
+let state = empty();
+for (const id of ids.slice(0, 5)) state = toggle(state, 'read', id, ids);
+assert.deepEqual(derive(state, ids).badges, ['first', 'five']);
+assert.equal(derive(state, ids).next, ids[5]);
+state = toggle(state, 'read', ids[4], ids);
+assert.deepEqual(derive(state, ids).badges, ['first']);
+assert.equal(derive(state, ids).next, ids[4]);
+state = { version: 1, read: ids.slice(0, 10), practice: ['docker', 'sources', 'report'] };
+assert.equal(derive(state, ids).badges.length, 6);
+assert.equal(derive(toggle(state, 'practice', 'sources', ids), ids).badges.length, 5);
+assert.equal(derive({ ...state, read: ids }, ids).next, null);
+assert.deepEqual(normalize(JSON.parse(JSON.stringify(state)), ids), state);
+assert.deepEqual(normalize({version:1,read:[ids[0],ids[0],'unknown',null,{}],practice:['docker','docker','unknown']},ids), {version:1,read:[ids[0]],practice:['docker']});
+for (const invalid of [null, {}, {version:2,read:ids,practice:[]}, {version:1,read:'all',practice:[]}]) assert.deepEqual(normalize(invalid,ids),empty());
+assert.deepEqual(toggle(state,'read','unknown',ids),state);
+assert.deepEqual(toggle(state,'arbitrary','docker',ids),state);
+assert.deepEqual(state.practice,['docker','sources','report']); // No mutation of previous state.
+assert.equal(derive(empty(),ids).read,0);
+console.log('PASS achievement rules: thresholds, revoke, self-assessment, next chapter, round trip, malformed data and reset');

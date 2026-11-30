@@ -38,6 +38,14 @@
 
 新增 [公開情資串接章](https://octi-zh.sectools.tw/chapters/21-open-source-intelligence.html)，用官方 Connector 匯入 CISA KEV 與固定版 Enterprise ATT&CK。Compose 分別在 `lab/compose.cisa.yaml`、`lab/compose.mitre.yaml`；檢查來源版本、工作完成與實體關係讀回，另提供私人工作台。這部分使用真實公開資料，與虛構功能測試分開。沒有宣稱所有 IOC 服務、需 API Key 來源或跨平台 MISP 都已串接。
 
+## 學習成就
+
+首頁「我的成就」提供 1／5／10 章閱讀里程碑及三項實作自評徽章。每章末可手動標記已讀或撤銷；Docker 部署、公開情資來源及綜合實作章另有自評勾選。徽章不代表平台驗證或能力認證。
+
+學習紀錄只使用目前來源的 `localStorage`（`sectools.opencti.learning.v1`），不需帳號、不會上傳或跨裝置同步。清除網站資料會清除進度；「重設學習進度」只刪除此 key。儲存受限時以頁面暫存並顯示提醒。純狀態檢查：`node scripts/check-achievements.cjs`。
+
+`node scripts/check-achievements-browser.cjs` 以 Node VM 和模擬 DOM／儲存環境驗證跨分頁操作意圖、重載、故障及重設隔離。v1.7.0 的程式測試與靜態設計審查已通過；本次瀏覽器工具不可用，尚未完成真實桌機／手機畫面、鍵盤與原生對話框驗收，不能將 VM 檢查視為實際瀏覽器測試。
+
 ## 編輯與建置
 
 網站是純靜態 HTML/CSS/JavaScript，建置只需 Python 標準庫，無 npm 套件或外部字型依賴。
