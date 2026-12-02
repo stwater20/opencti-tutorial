@@ -1,0 +1,222 @@
+OpenCTI handbook quick-start verification
+Date: 2026-12-02 (Asia/Taipei)
+Engine: existing local Colima profile opencti-tutorial
+Scope: rerun on the existing initialized lab; not a fresh-host installation.
+
+RUN 1: OPENCTI_DOCKER_CONTEXT=colima-opencti-tutorial bash lab/start.sh
+KEEP: lab/.env already exists; its credentials and encryption key are unchanged.
+PASS: Compose configuration is valid. The bundled web port binds only to 127.0.0.1:18080.
+START: Starting the core lab; health wait limit is 600 seconds after startup begins.
+PASS homepage: HTTP 200
+PASS administrator password authentication: accepted; session value hidden
+PASS authenticated cookie session: admin / 7.261124.0
+
+READY: http://localhost:18080
+Read OPENCTI_ADMIN_EMAIL and OPENCTI_ADMIN_PASSWORD privately in lab/.env to sign in.
+This verifies the core platform and login, not every connector or intelligence import.
+Stop without deleting data: bash lab/stop.sh (from the repository root; use the same context setting).
+time="2026-12-02T15:49:11+08:00" level=warning msg="Found orphan containers (sectools-opencti-lab-connector-mitre-1, sectools-opencti-lab-connector-cisa-1, sectools-opencti-lab-feed-fixture-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container sectools-opencti-lab-worker-1 Running 
+ Container sectools-opencti-lab-connector-import-1 Running 
+ Container sectools-opencti-lab-connector-export-1 Running 
+ Container sectools-opencti-lab-redis-1 Running 
+ Container sectools-opencti-lab-elasticsearch-1 Running 
+ Container sectools-opencti-lab-minio-1 Running 
+ Container sectools-opencti-lab-rabbitmq-1 Running 
+ Container sectools-opencti-lab-opencti-1 Running 
+ Container sectools-opencti-lab-elasticsearch-1 Waiting 
+ Container sectools-opencti-lab-rabbitmq-1 Waiting 
+ Container sectools-opencti-lab-minio-1 Waiting 
+ Container sectools-opencti-lab-redis-1 Waiting 
+ Container sectools-opencti-lab-redis-1 Healthy 
+ Container sectools-opencti-lab-minio-1 Healthy 
+ Container sectools-opencti-lab-elasticsearch-1 Healthy 
+ Container sectools-opencti-lab-rabbitmq-1 Healthy 
+ Container sectools-opencti-lab-opencti-1 Waiting 
+ Container sectools-opencti-lab-opencti-1 Waiting 
+ Container sectools-opencti-lab-opencti-1 Waiting 
+ Container sectools-opencti-lab-opencti-1 Healthy 
+ Container sectools-opencti-lab-opencti-1 Healthy 
+ Container sectools-opencti-lab-opencti-1 Healthy 
+ Container sectools-opencti-lab-minio-1 Waiting 
+ Container sectools-opencti-lab-rabbitmq-1 Waiting 
+ Container sectools-opencti-lab-opencti-1 Waiting 
+ Container sectools-opencti-lab-worker-1 Waiting 
+ Container sectools-opencti-lab-connector-import-1 Waiting 
+ Container sectools-opencti-lab-connector-export-1 Waiting 
+ Container sectools-opencti-lab-redis-1 Waiting 
+ Container sectools-opencti-lab-elasticsearch-1 Waiting 
+ Container sectools-opencti-lab-connector-export-1 Healthy 
+ Container sectools-opencti-lab-connector-import-1 Healthy 
+ Container sectools-opencti-lab-rabbitmq-1 Healthy 
+ Container sectools-opencti-lab-redis-1 Healthy 
+ Container sectools-opencti-lab-elasticsearch-1 Healthy 
+ Container sectools-opencti-lab-opencti-1 Healthy 
+ Container sectools-opencti-lab-minio-1 Healthy 
+ Container sectools-opencti-lab-worker-1 Healthy 
+
+EXIT 0
+PASS .env preserved byte-for-byte: True
+
+RUN 2: OPENCTI_DOCKER_CONTEXT=colima-opencti-tutorial bash lab/start.sh
+KEEP: lab/.env already exists; its credentials and encryption key are unchanged.
+PASS: Compose configuration is valid. The bundled web port binds only to 127.0.0.1:18080.
+START: Starting the core lab; health wait limit is 600 seconds after startup begins.
+PASS homepage: HTTP 200
+PASS administrator password authentication: accepted; session value hidden
+PASS authenticated cookie session: admin / 7.261124.0
+
+READY: http://localhost:18080
+Read OPENCTI_ADMIN_EMAIL and OPENCTI_ADMIN_PASSWORD privately in lab/.env to sign in.
+This verifies the core platform and login, not every connector or intelligence import.
+Stop without deleting data: bash lab/stop.sh (from the repository root; use the same context setting).
+time="2026-12-02T15:49:13+08:00" level=warning msg="Found orphan containers (sectools-opencti-lab-connector-mitre-1, sectools-opencti-lab-connector-cisa-1, sectools-opencti-lab-feed-fixture-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container sectools-opencti-lab-minio-1 Running 
+ Container sectools-opencti-lab-rabbitmq-1 Running 
+ Container sectools-opencti-lab-opencti-1 Running 
+ Container sectools-opencti-lab-worker-1 Running 
+ Container sectools-opencti-lab-connector-import-1 Running 
+ Container sectools-opencti-lab-connector-export-1 Running 
+ Container sectools-opencti-lab-redis-1 Running 
+ Container sectools-opencti-lab-elasticsearch-1 Running 
+ Container sectools-opencti-lab-redis-1 Waiting 
+ Container sectools-opencti-lab-elasticsearch-1 Waiting 
+ Container sectools-opencti-lab-rabbitmq-1 Waiting 
+ Container sectools-opencti-lab-minio-1 Waiting 
+ Container sectools-opencti-lab-redis-1 Healthy 
+ Container sectools-opencti-lab-minio-1 Healthy 
+ Container sectools-opencti-lab-rabbitmq-1 Healthy 
+ Container sectools-opencti-lab-elasticsearch-1 Healthy 
+ Container sectools-opencti-lab-opencti-1 Waiting 
+ Container sectools-opencti-lab-opencti-1 Waiting 
+ Container sectools-opencti-lab-opencti-1 Waiting 
+ Container sectools-opencti-lab-opencti-1 Healthy 
+ Container sectools-opencti-lab-opencti-1 Healthy 
+ Container sectools-opencti-lab-opencti-1 Healthy 
+ Container sectools-opencti-lab-connector-export-1 Waiting 
+ Container sectools-opencti-lab-redis-1 Waiting 
+ Container sectools-opencti-lab-elasticsearch-1 Waiting 
+ Container sectools-opencti-lab-minio-1 Waiting 
+ Container sectools-opencti-lab-rabbitmq-1 Waiting 
+ Container sectools-opencti-lab-opencti-1 Waiting 
+ Container sectools-opencti-lab-worker-1 Waiting 
+ Container sectools-opencti-lab-connector-import-1 Waiting 
+ Container sectools-opencti-lab-connector-export-1 Healthy 
+ Container sectools-opencti-lab-elasticsearch-1 Healthy 
+ Container sectools-opencti-lab-connector-import-1 Healthy 
+ Container sectools-opencti-lab-worker-1 Healthy 
+ Container sectools-opencti-lab-redis-1 Healthy 
+ Container sectools-opencti-lab-opencti-1 Healthy 
+ Container sectools-opencti-lab-minio-1 Healthy 
+ Container sectools-opencti-lab-rabbitmq-1 Healthy 
+
+EXIT 0
+PASS .env preserved byte-for-byte: True
+
+READ-ONLY persistence check after two reruns:
+PASS read-only persistence: report, domain and uses relationship survive restart
+PASS no create/update operation was used to satisfy this check
+
+
+LIMIT: No clean Docker installation, first image download, full import pipeline, Windows/WSL or Linux host was tested in this run.
+LIMIT: stop.sh was mock-tested only; the platform remains running for the parallel source lab.
+POST-RUN HARDENING: Mock tests also passed for OPENCTI_DOCKER_CONTEXT > DOCKER_CONTEXT > DOCKER_HOST precedence in both scripts, remote context with a local DOCKER_HOST, a local context with a remote DOCKER_HOST, Compose-help failure, and invalid/overflowing health timeouts. No containers were changed by these isolated tests.
+
+FINAL SCRIPT VERIFICATION 2026-12-02
+Includes the final context-precedence and wait-validation fixes.
+
+$ bash lab/stop.sh
+STOPPED: Core lab containers stopped. Configuration, containers and volumes are preserved.
+Optional external-source connectors belong to their overlays; stop those separately using their documented commands.
+ Container sectools-opencti-lab-worker-1 Stopping 
+ Container sectools-opencti-lab-connector-export-1 Stopping 
+ Container sectools-opencti-lab-connector-import-1 Stopping 
+ Container sectools-opencti-lab-worker-1 Stopped 
+ Container sectools-opencti-lab-connector-export-1 Stopped 
+ Container sectools-opencti-lab-connector-import-1 Stopped 
+ Container sectools-opencti-lab-opencti-1 Stopping 
+ Container sectools-opencti-lab-opencti-1 Stopped 
+ Container sectools-opencti-lab-minio-1 Stopping 
+ Container sectools-opencti-lab-redis-1 Stopping 
+ Container sectools-opencti-lab-elasticsearch-1 Stopping 
+ Container sectools-opencti-lab-rabbitmq-1 Stopping 
+ Container sectools-opencti-lab-minio-1 Stopped 
+ Container sectools-opencti-lab-redis-1 Stopped 
+ Container sectools-opencti-lab-rabbitmq-1 Stopped 
+ Container sectools-opencti-lab-elasticsearch-1 Stopped 
+
+EXIT 0
+
+$ docker --context colima-opencti-tutorial compose --env-file lab/.env -f lab/compose.yaml ps --status running --services
+
+
+EXIT 0
+
+$ bash lab/start.sh
+KEEP: lab/.env already exists; its credentials and encryption key are unchanged.
+PASS: Compose configuration is valid. The bundled web port binds only to 127.0.0.1:18080.
+START: Starting the core lab; health wait limit is 600 seconds after startup begins.
+PASS homepage: HTTP 200
+PASS administrator password authentication: accepted; session value hidden
+PASS authenticated cookie session: admin / 7.261124.0
+
+READY: http://localhost:18080
+Read OPENCTI_ADMIN_EMAIL and OPENCTI_ADMIN_PASSWORD privately in lab/.env to sign in.
+This verifies the core platform and login, not every connector or intelligence import.
+Stop without deleting data: bash lab/stop.sh (from the repository root; use the same context setting).
+time="2026-12-02T16:04:21+08:00" level=warning msg="Found orphan containers (sectools-opencti-lab-connector-mitre-capec-1, sectools-opencti-lab-connector-mitre-ics-1, sectools-opencti-lab-connector-mitre-1, sectools-opencti-lab-connector-cisa-1, sectools-opencti-lab-feed-fixture-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container sectools-opencti-lab-redis-1 Starting 
+ Container sectools-opencti-lab-minio-1 Starting 
+ Container sectools-opencti-lab-elasticsearch-1 Starting 
+ Container sectools-opencti-lab-rabbitmq-1 Starting 
+ Container sectools-opencti-lab-redis-1 Started 
+ Container sectools-opencti-lab-minio-1 Started 
+ Container sectools-opencti-lab-elasticsearch-1 Started 
+ Container sectools-opencti-lab-rabbitmq-1 Started 
+ Container sectools-opencti-lab-minio-1 Waiting 
+ Container sectools-opencti-lab-redis-1 Waiting 
+ Container sectools-opencti-lab-elasticsearch-1 Waiting 
+ Container sectools-opencti-lab-rabbitmq-1 Waiting 
+ Container sectools-opencti-lab-redis-1 Healthy 
+ Container sectools-opencti-lab-minio-1 Healthy 
+ Container sectools-opencti-lab-rabbitmq-1 Healthy 
+ Container sectools-opencti-lab-elasticsearch-1 Healthy 
+ Container sectools-opencti-lab-opencti-1 Starting 
+ Container sectools-opencti-lab-opencti-1 Started 
+ Container sectools-opencti-lab-opencti-1 Waiting 
+ Container sectools-opencti-lab-opencti-1 Waiting 
+ Container sectools-opencti-lab-opencti-1 Waiting 
+ Container sectools-opencti-lab-opencti-1 Healthy 
+ Container sectools-opencti-lab-worker-1 Starting 
+ Container sectools-opencti-lab-opencti-1 Healthy 
+ Container sectools-opencti-lab-connector-export-1 Starting 
+ Container sectools-opencti-lab-opencti-1 Healthy 
+ Container sectools-opencti-lab-connector-import-1 Starting 
+ Container sectools-opencti-lab-worker-1 Started 
+ Container sectools-opencti-lab-connector-export-1 Started 
+ Container sectools-opencti-lab-connector-import-1 Started 
+ Container sectools-opencti-lab-redis-1 Waiting 
+ Container sectools-opencti-lab-elasticsearch-1 Waiting 
+ Container sectools-opencti-lab-minio-1 Waiting 
+ Container sectools-opencti-lab-rabbitmq-1 Waiting 
+ Container sectools-opencti-lab-opencti-1 Waiting 
+ Container sectools-opencti-lab-worker-1 Waiting 
+ Container sectools-opencti-lab-connector-import-1 Waiting 
+ Container sectools-opencti-lab-connector-export-1 Waiting 
+ Container sectools-opencti-lab-elasticsearch-1 Healthy 
+ Container sectools-opencti-lab-opencti-1 Healthy 
+ Container sectools-opencti-lab-minio-1 Healthy 
+ Container sectools-opencti-lab-worker-1 Healthy 
+ Container sectools-opencti-lab-connector-export-1 Healthy 
+ Container sectools-opencti-lab-connector-import-1 Healthy 
+ Container sectools-opencti-lab-rabbitmq-1 Healthy 
+ Container sectools-opencti-lab-redis-1 Healthy 
+
+EXIT 0
+PASS final stop/start .env preserved byte-for-byte
+
+$ docker --context colima-opencti-tutorial compose --env-file lab/.env -f lab/compose.yaml exec -T worker python
+PASS read-only persistence: report, domain and uses relationship survive restart
+PASS no create/update operation was used to satisfy this check
+
+EXIT 0

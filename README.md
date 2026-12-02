@@ -6,6 +6,8 @@
 
 **English edition: [OpenCTI Hands-on Handbook](https://octi-zh.sectools.tw/en/)** · Original code: [MIT](LICENSE) · Original prose: [CC BY 4.0](CONTENT-LICENSE.md) · [Scope and third-party exclusions](LICENSING.md)
 
+**一鍵啟動本機實驗：** 安裝並啟動 Docker、Compose v2 與 Python 3 後，在本專案根目錄執行 `bash lab/start.sh`。腳本會保留既有密鑰、啟動核心服務並驗證登入；`bash lab/stop.sh` 停止核心服務而不刪除資料。[完整一鍵部署教學](https://octi-zh.sectools.tw/chapters/02-docker.html#docker-quickstart)說明資源需求、專用 context 與排錯。這不是公網多人服務的部署模板。
+
 以完整可閱讀的章節，串起情資觀念、Docker 部署、資料模型、分析、Connector、GraphQL、安全、維運及驗證。網站採淺藍玻璃視覺，正文保留清楚對比，實驗紀錄使用可搜尋的 terminal 文字。
 
 ## 內容與版本
@@ -32,7 +34,7 @@
 - 私人雙來源 Number／List 工作台；Dashboard 配置匯出入、匿名公開條件與停用。
 - 表單能力隔離、強制草稿，以及 Observed Data／Sighting 的同識別碼與時間窗計數。
 
-目前三十三張實際 UI 截圖存於 `assets/screenshots/`，manifest 記錄版本、擷取日期與 SHA-256；手機可切換原始尺寸。官方功能對照表將 2026-11-29 官方目錄的 159 個文件入口連到本站段落，這是閱讀對照，並非所有功能、參數或企業版功能皆已實測。
+目前三十五張實際 UI 截圖存於 `assets/screenshots/`，manifest 記錄版本、擷取日期與 SHA-256；手機可切換原始尺寸。官方功能對照表將 2026-11-29 官方目錄的 159 個文件入口連到本站段落，這是閱讀對照，並非所有功能、參數或企業版功能皆已實測。
 
 原始紀錄在 `verification/`，執行方式見 [lab/README.md](lab/README.md)。本實驗採 `localhost:18080`；不要把它和教學網站網址混淆。正式反向代理、SSO、高可用、跨版本升級、完整權限矩陣及整套災難復原並未宣稱實測。
 
@@ -40,7 +42,11 @@
 
 新增 [公開情資串接章](https://octi-zh.sectools.tw/chapters/21-open-source-intelligence.html)，用官方 Connector 匯入 CISA KEV 與固定版 Enterprise ATT&CK。Compose 分別在 `lab/compose.cisa.yaml`、`lab/compose.mitre.yaml`；檢查來源版本、工作完成與實體關係讀回，另提供私人工作台。這部分使用真實公開資料，與虛構功能測試分開。沒有宣稱所有 IOC 服務、需 API Key 來源或跨平台 MISP 都已串接。
 
+v1.10.0 再加入官方 ICS ATT&CK 19.1 與 CAPEC 3.9，Compose 在 `lab/compose.mitre-expanded.yaml`。完整核對 109／559 個未撤回攻擊模式及同批次重播識別碼，演練 CAPEC 404 後復原，並建立使用既有 Stuxnet → T0836 關係的來源分析報告。驗收程式 `lab/mitre-expanded-check.py` 與原始紀錄 `verification/mitre-expanded.txt` 保留失敗反例與範圍限制；固定快照不代表已測長期排程或未來來源更新。
+
 ## 學習成就
+
+v1.10.0 首頁新增「第一次部署、串接情資、分析調查」三條目標路線。每條五章，依既有已讀紀錄推薦下一章；重疊章節共用進度，中英文與跨分頁同步。閱讀順序使用原生可收合區塊，沒有 JavaScript 仍可開啟章節。路線不會把閱讀紀錄當成實作完成或能力認證。檢查：`node scripts/check-learning-paths.cjs`。
 
 首頁「我的成就」提供 1／5／10 章閱讀里程碑及三項實作自評徽章。每章末可手動標記已讀或撤銷；Docker 部署、公開情資來源及綜合實作章另有自評勾選。徽章不代表平台驗證或能力認證。
 
@@ -87,6 +93,8 @@ python3 -m http.server 4173 --bind 127.0.0.1
 每次發布需更新 `VERSION` 與更新紀錄，執行建置、檢查，完成適當的桌面與手機驗證，再提交推送。GitHub Pages 使用 `main / (root)`；保留根目錄 `CNAME`，Cloudflare 自訂網域為 `octi-zh.sectools.tw`。
 
 ## 導流與 SEO
+
+搜尋收錄與成效維護見 [SEARCH-CONSOLE.md](SEARCH-CONSOLE.md)，包含正確資源選擇、sitemap 提交、雙語網址檢查及查詢字詞觀察。實際提交需要網站擁有者的 Search Console 存取權；本指南不是已提交或已收錄的證明。
 
 頂部導覽、側欄、文章延伸閱讀、結尾主按鈕與維護宣言均導向 SecTools.tw，各入口以 `utm_content` 區分。共用參數為：
 

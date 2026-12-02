@@ -1,0 +1,7 @@
+# Deliberate, reversible HTTP 404 exercise for ONLY the new CAPEC lab connector.
+# Apply after compose.yaml and compose.mitre-expanded.yaml. Never use in production.
+# Remove this overlay from the command and recreate connector-mitre-capec to recover.
+services:
+  connector-mitre-capec:
+    environment:
+      MITRE_CAPEC_FILE_URL: https://raw.githubusercontent.com/mitre/cti/e79c7c53d13c08cc21ba3ad77d4f8f49bf64ff07/capec/2.1/sectools-intentional-missing.json

@@ -235,6 +235,22 @@
       "width": 1280,
       "height": 720,
       "sha256": "1e0a95137ee4b3bfb09d91b501f1864f29857eb2e9ca35d04267911155b12a1c"
+    },
+    {
+      "file": "opencti-ics-relationship.jpg",
+      "title": "ICS 公開來源報告的 Stuxnet uses 關係",
+      "width": 1280,
+      "height": 720,
+      "captured_on": "2026-12-02",
+      "sha256": "44b46eb037dfde0d955e12c7fcde90d9cbaa25e5647d219621693413aa94e884"
+    },
+    {
+      "file": "opencti-ics-evidence.jpg",
+      "title": "ICS 關係來源、作者與授權標記",
+      "width": 1280,
+      "height": 720,
+      "captured_on": "2026-12-02",
+      "sha256": "147793f718697da83d58bf79f52c9b7bacc0d8eaeeeb2f7874654cd64a288085"
     }
   ]
 }

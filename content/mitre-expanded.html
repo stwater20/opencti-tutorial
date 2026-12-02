@@ -1,0 +1,86 @@
+<section id="mitre-expanded">
+<h2>MITRE ATT&amp;CK® ICS 與 CAPEC 實戰：從官方來源匯入，到重播與 404 復原。</h2>
+<p>有了 Enterprise ATT&amp;CK，下一步可以把工控技術與通用攻擊模式放進同一個分析環境。但「放在一起」不等於「全部連成同一件事」。這個實驗使用 OpenCTI 官方 MITRE Connector，分別匯入 ICS 19.1 與 CAPEC 3.9，練習辨認來源、確認資料真正入庫，以及處理一個看起來成功、其實沒有取得來源的工作。</p>
+<p>以下操作沿用本手冊的社群版實驗環境與 OpenCTI 7.261124.0。兩個新 Connector 使用獨立 ID，不改動先前 Enterprise ATT&amp;CK 或 CISA 的入口；這些 ID 只供本教學實驗使用，不要複製到另一個用途不同、卻連向同一平台的 Connector。</p>
+
+<h3 id="mitre-expanded-pins">1. 先認識這次取得的資料，以及筆數代表什麼。</h3>
+<p>來源固定到 Git commit，而不是會隨時間變動的分支。ICS 使用 <a href="https://raw.githubusercontent.com/mitre-attack/attack-stix-data/6c3719993d0401de199203ecc3f369544d9e091c/ics-attack/ics-attack-19.1.json" target="_blank" rel="noopener noreferrer">MITRE 官方 ICS ATT&amp;CK 19.1 快照</a>；CAPEC 使用 <a href="https://raw.githubusercontent.com/mitre/cti/e79c7c53d13c08cc21ba3ad77d4f8f49bf64ff07/capec/2.1/stix-capec.json" target="_blank" rel="noopener noreferrer">MITRE 官方 CAPEC 3.9 STIX 2.1 快照</a>。驗證程式另核對完整檔案的 SHA-256，避免只看檔名便認定版本相同。</p>
+<div class="table-wrap"><table><thead><tr><th>來源</th><th>原始 objects</th><th>撤回／停用過濾後</th><th>本輪 Work 預期／處理</th><th>逐筆核對的 attack-pattern</th></tr></thead><tbody><tr><td>ICS 19.1</td><td>2,174</td><td>2,152</td><td>987／987</td><td>109</td></tr><tr><td>CAPEC 3.9</td><td>2,666</td><td>2,610</td><td>2,610／2,610</td><td>559</td></tr></tbody></table></div>
+<p>這四種數字不能互換。過濾會排除 <code>revoked</code>、CAPEC 的 <code>Deprecated</code> 項目，以及連向被排除物件的關係；過濾後的來源仍可能包含 Connector 不以相同方式送進 Worker 的自訂類型。Work 是這一輪匯入工作的追蹤數，不能直接當成全站新增物件數。本次完整比對的是篩選後 109 與 559 個 attack-pattern 的來源 STIX ID、內部 ID、名稱及外部引用，另抽驗來源標記、ICS 戰術與一條直接關係。</p>
+<div class="terminal"><div class="terminal-title">驗收使用的固定來源雜湊</div><pre><code>ICS SHA-256:   a91f659d6d03095e84089630b098edb2ed9d5cd5b1ea41369b27846cd32f2a43
+CAPEC SHA-256: ee6244f48259c1963d0507535e1843d67ba08fe58b4dfe351c1b74f9e376fa69</code></pre></div>
+
+<h3 id="mitre-expanded-start">2. 準備環境，再啟動兩個獨立入口。</h3>
+<p>先完成<a href="02-docker.html#docker-quickstart">一鍵啟動與登入驗收</a>，保留原有 <code>lab/.env</code>，確認 Worker、RabbitMQ 與 Elasticsearch 正常。Docker 必須能連到 GitHub 的 raw 檔案服務。這個 overlay 為每個 Connector 設定 2 GiB 記憶體上限；這不是整套平台的需求，也不代表兩個容器會立即使用滿額。若主機資源吃緊，分次啟動、等待與驗收單一來源，避免把資源不足誤判為來源失效。</p>
+<p>以下指令都從專案根目錄、同一個終端機執行。先確認你選的是本機實驗引擎；使用本手冊專用 Colima profile 時，先設定下列環境變數。若使用 Docker Desktop 或其他已選定的本機 context，略過這一行。</p>
+<div class="terminal"><div class="terminal-title">僅 Colima 專用環境需要</div><pre><code>export DOCKER_CONTEXT=colima-opencti-tutorial</code></pre></div>
+<p>建立一個只對本次終端機有效的捷徑，確保後面的指令一直使用相同的 Compose 組合。<code>config --quiet</code> 只驗證設定，不把展開後的密鑰印出來。</p>
+<div class="terminal"><div class="terminal-title">設定捷徑並啟動</div><pre><code>mitre_lab() {
+  docker compose --env-file lab/.env \
+    -f lab/compose.yaml -f lab/compose.mitre-expanded.yaml "$@"
+}
+mitre_lab config --quiet
+mitre_lab up -d --no-deps connector-mitre-ics connector-mitre-capec
+mitre_lab wait connector-mitre-ics connector-mitre-capec
+mitre_lab ps -a connector-mitre-ics connector-mitre-capec</code></pre></div>
+<p>這裡的 <code>--no-deps</code> 以核心平台已啟動為前提；<code>wait</code> 等的是 Connector 結束，不是 Worker 全部入庫。兩者都設定 <code>CONNECTOR_RUN_AND_TERMINATE=true</code>、<code>restart: 'no'</code>，所以容器完成後停止是預期行為。後面的驗證仍不可省略。</p>
+<p>兩個入口也明確設定 <code>OPENCTI_TLS_REJECT_UNAUTHORIZED=true</code>。本輪 Connector 連向 Docker 內網的 <code>http://opencti:8080</code>，因此不構成平台 HTTPS 的端到端驗收；官方 HTTPS 來源的下載則保留憑證驗證。這兩段連線要分開理解。</p>
+
+<h3 id="mitre-expanded-verify">3. 驗收最新工作與來源基準，也讀回真正存進平台的物件。</h3>
+<p>執行下面的 baseline 驗證。程式會重新取得固定來源並核對雜湊，等待最新工作完成，檢查預期數量與已處理數量，再分頁讀回所有目標 attack-pattern；它不會為了通過驗收而補建缺少的來源物件。baseline 可能讀到既有的成功工作，不會強制產生新工作；後面的重播與恢復驗證才會要求 work ID 必須更新。Worker 處理等待上限預設為每個來源 1,800 秒。</p>
+<div class="terminal"><div class="terminal-title">建立首次驗收基準</div><pre><code>mitre_lab exec -T -e SOURCE_LAB_ACTION=baseline worker \
+  python - &lt; lab/mitre-expanded-check.py</code></pre></div>
+<p>最後應看到 <code>RESULT PASS</code>。下面是 2026-12-02 實機基準驗收的原始輸出節錄；你的 work ID 與內部 UUID 會不同，核對重點是來源範圍與驗收結果。</p>
+<div class="terminal"><div class="terminal-title">真實終端機紀錄節錄</div><pre><code>PASS source readback ics {"matched_attack_patterns": 109, "sample_id": "ed5874c8-ecd5-4107-bac2-218c8c8e1d25", "unique_internal_ids": 109, "work_expected": 987, "work_id": "work_76a96260-973f-4a2f-bc16-1d3f8727c7e8_2026-12-02T07:49:53.838Z"}
+PASS source readback capec {"matched_attack_patterns": 559, "sample_id": "8e38011e-8a9b-4c74-ac87-e8590fc79f90", "unique_internal_ids": 559, "work_expected": 2610, "work_id": "work_39d2cf16-8725-4b38-870b-5b631fd2b8ab_2026-12-02T07:49:53.837Z"}
+RESULT PASS</code></pre></div>
+<p>若採分次匯入，啟動與等待時只列一個服務，再於驗收指令增加 <code>-e SOURCE_LAB_LABEL=ics</code> 或 <code>-e SOURCE_LAB_LABEL=capec</code>；兩個來源都完成後，才進行下方同時重播兩者的步驟。每次 baseline 會在 Worker 的 <code>/tmp</code> 保存該來源的 ID 對照，供後續比對；它不是資料備份，Worker 容器重建後可能消失。若遺失，先對目前成功工作重建 baseline，才能開始新一輪重播實驗。</p>
+
+<h3 id="mitre-expanded-read">4. 到畫面上核對兩個樣本，別被相同名稱誤導。</h3>
+<ol class="steps"><li><p>進入 <code>Integrations → Connectors</code>，分別找到名稱帶有 <code>MITRE ICS ATT&amp;CK 19.1</code> 與 <code>MITRE CAPEC 3.9</code> 的入口。檢查最新工作時間，先辨認它是剛產生的工作，還是間隔判斷略過後留下的既有紀錄。</p></li><li><p>到 <code>Techniques → Attack patterns</code> 搜尋 <code>Modify Parameter</code>，開啟並核對 <code>T0836</code>、作者 <code>The MITRE Corporation</code>、ICS 的 <code>Impair Process Control</code> 戰術及外部引用。可對照 <a href="https://attack.mitre.org/techniques/T0836/" target="_blank" rel="noopener noreferrer">MITRE 的技術說明</a>；網站現行內容可能晚於本實驗固定快照。</p></li><li><p>搜尋 <code>Brute Force</code>，開啟候選物件，將網址中的內部 ID 與本次 baseline 輸出 <code>PASS source readback capec</code> 的 <code>sample_id</code> 比對；驗證程式已將它對上固定來源的 STIX ID。接著核對 External references 內的 <code>source_name=capec</code>、<code>external_id=CAPEC-112</code> 與 <a href="https://capec.mitre.org/data/definitions/112.html" target="_blank" rel="noopener noreferrer">CAPEC-112 原文</a>。其他物件也可能合法引用同一條目，因此不能只靠名稱或外部編號確認身分。本次匯入的 CAPEC-112，其 <code>x_mitre_id</code> 是 <code>null</code>；用這個欄位找 CAPEC 編號會漏掉它。</p></li><li><p>CAPEC-112 還保留 <code>source_name=ATTACK</code>、<code>external_id=T1110</code> 的外部引用。這是來源提供的參照，不是 ICS 的 <code>T0806</code>（Brute Force I/O），也不代表平台建立了 <code>uses</code> 或因果關係。即使名稱相近，也不能直接合併或自行補上一條事實關係。</p></li></ol>
+<p>若要練習有來源的關係，改看這次已讀回的 <code>Stuxnet → uses → Modify Parameter（T0836）</code>。驗收逐項比對關係說明、作者與原始引用，並確認它不是推論關係。接著可做<a href="12-capstone.html#public-source-case">公開來源分析報告練習</a>，把來源知識整理成有依據、也清楚交代限制的分析。</p>
+
+<h3 id="mitre-expanded-replay">5. 先辨認排程略過，再測真正重播。</h3>
+<p><code>MITRE_INTERVAL=7</code> 將間隔設為七天，Connector 依儲存的 <code>last_run</code> 判斷是否已到執行時間；一個執行後結束的容器，並不會自己每天醒來下載。完成匯入後，先以只讀的 checkpoint 保存最新 work ID，再於間隔內重啟兩個容器；未重設狀態時，work ID 應維持不變。這是本次實測的預期略過，不能當成完成新一輪匯入。checkpoint 不改 Connector 狀態，也不取代來源 ID 的 baseline。</p>
+<div class="terminal"><div class="terminal-title">先記錄最新工作，確認短時間重啟會略過</div><pre><code>mitre_lab exec -T -e SOURCE_LAB_ACTION=checkpoint worker \
+  python - &lt; lab/mitre-expanded-check.py
+mitre_lab restart connector-mitre-ics connector-mitre-capec
+mitre_lab wait connector-mitre-ics connector-mitre-capec
+mitre_lab exec -T -e SOURCE_LAB_ACTION=unchanged worker \
+  python - &lt; lab/mitre-expanded-check.py</code></pre></div>
+<p>要測同一快照的真正重播，先確認上一輪工作已完成，再使用本實驗限定的 reset。它只重設這兩個教學 Connector 的狀態，不清空資料庫或重建物件；此操作會改變下次是否執行的判斷，不應套用到用途不明的正式入口。</p>
+<div class="terminal"><div class="terminal-title">重設教學狀態，重播並比對 ID</div><pre><code>mitre_lab exec -T -e SOURCE_LAB_ACTION=reset worker \
+  python - &lt; lab/mitre-expanded-check.py
+mitre_lab restart connector-mitre-ics connector-mitre-capec
+mitre_lab wait connector-mitre-ics connector-mitre-capec
+mitre_lab exec -T -e SOURCE_LAB_ACTION=rerun worker \
+  python - &lt; lab/mitre-expanded-check.py</code></pre></div>
+<p>預期會出現 <code>PASS same-batch identity stability</code>：必須是新的 work ID，但同一批 109／559 個來源 attack-pattern 仍對應原來的內部 ID。這驗證了本批 attack-pattern 的識別穩定性，沒有聲稱所有關係、所有物件類型或未來版本都不會重複。</p>
+
+<h3 id="mitre-expanded-recovery">6. 遇到 404：為什麼 complete 甚至 1／1 仍可能是假成功？</h3>
+<p>本次在獨立 CAPEC 入口刻意改用不存在的檔案，觀察到 Connector 記錄 HTTP 404，卻仍以 exit 0 結束、寫出成功訊息並推進 <code>last_run</code>。Work 也變成 <code>complete</code>、沒有 errors，追蹤數為預設的 <code>1／1</code>。這不是成功匯入了一個情資物件，更不是本次 CAPEC 應有的 <code>2,610／2,610</code>。舊的 559 個物件仍可查到，也不能證明新工作成功。</p>
+<p>以下是可選的故障演練。先完成 baseline 與前一輪工作，只對本章獨立 CAPEC 入口加入 <code>compose.mitre-failure.yaml</code>；不要把這個故意失敗的 overlay 加進日常部署。</p>
+<div class="terminal"><div class="terminal-title">只讓教學 CAPEC 入口取得不存在的來源</div><pre><code>mitre_lab exec -T -e SOURCE_LAB_ACTION=reset -e SOURCE_LAB_LABEL=capec worker \
+  python - &lt; lab/mitre-expanded-check.py
+docker compose --env-file lab/.env -f lab/compose.yaml \
+  -f lab/compose.mitre-expanded.yaml -f lab/compose.mitre-failure.yaml \
+  up -d --no-deps connector-mitre-capec
+mitre_lab wait connector-mitre-capec
+mitre_lab logs --tail 30 connector-mitre-capec
+mitre_lab exec -T -e SOURCE_LAB_ACTION=failure -e SOURCE_LAB_LABEL=capec worker \
+  python - &lt; lab/mitre-expanded-check.py</code></pre></div>
+<p>把同一輪的 HTTP 404 日誌、work ID 與 failure 檢查一起看；failure 模式通過，代表「預期故障已重現」，不代表來源可用。正常驗收必須拒絕這個工作。復原時不只拿掉錯誤 URL：因為 <code>last_run</code> 已前進，還要明確重設這個教學入口，再以原本兩份 Compose 檔重新建立容器，讓正確環境設定生效。</p>
+<div class="terminal"><div class="terminal-title">還原來源，產生新工作並驗證恢復</div><pre><code>mitre_lab exec -T -e SOURCE_LAB_ACTION=reset -e SOURCE_LAB_LABEL=capec worker \
+  python - &lt; lab/mitre-expanded-check.py
+mitre_lab up -d --no-deps --force-recreate connector-mitre-capec
+mitre_lab wait connector-mitre-capec
+mitre_lab exec -T -e SOURCE_LAB_ACTION=recovery -e SOURCE_LAB_LABEL=capec worker \
+  python - &lt; lab/mitre-expanded-check.py</code></pre></div>
+<p>恢復的驗收標準是新的 work ID、正確來源雜湊、CAPEC 的固定工作數與 559 個來源物件讀回，以及相同來源 ID 仍對應原有內部 ID。若尚未完成、筆數不對或沒有新工作，先查日誌、佇列與狀態；不要刪除資料或反覆重新產生密鑰。</p>
+
+<h3 id="mitre-expanded-stop">7. 停止入口，保留資料與來源權利。</h3>
+<div class="terminal"><div class="terminal-title">只停止本章兩個 Connector</div><pre><code>mitre_lab stop connector-mitre-ics connector-mitre-capec</code></pre></div>
+<p>停止不會刪除已匯入的情資，也不會撤回 Worker 已收到的工作；若要關閉核心平台，先確認佇列處理狀態。平常保留原本的 Connector ID、<code>.env</code> 與資料 Volume，下次依是否需要新工作決定啟動或重播。</p>
+<p>本設定保留 <code>MITRE_REMOVE_STATEMENT_MARKING=false</code>，並抽驗 ICS 與 CAPEC 樣本的原始著作權／授權聲明仍在。分享或匯出時也應保留來源資訊，分別查閱 <a href="https://attack.mitre.org/resources/legal-and-branding/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK 的使用與品牌規範</a>及 <a href="https://capec.mitre.org/about/termsofuse.html" target="_blank" rel="noopener noreferrer">CAPEC 使用條款</a>。本站的原創文章授權不會取代第三方資料的授權；這份教學也不代表 MITRE 或 OpenCTI 官方背書。</p>
+<div class="note"><strong>這一節證明了什麼，又還沒有證明什麼？</strong><p>實測範圍是本手冊社群版環境、指定版本與固定來源的匯入、attack-pattern 逐筆讀回、選定關係與標記、同批重播及指定 404 情境。固定快照不是每天的新情資；本次沒有驗證長期排程、上游未來更新、所有 STIX／自訂類型或企業版功能。<a href="../verification/mitre-expanded.txt">原始驗收紀錄</a>保留開發過程中的失敗與修正，請對照最後各階段的通過結果。接續實作與工具整理由 <a href="https://sectools.tw/" target="_blank" rel="noopener noreferrer">SecTools.tw</a> 維護。</p></div>
+</section>

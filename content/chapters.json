@@ -15,10 +15,10 @@
   },
   {
     "slug": "02-docker",
-    "title": "OpenCTI Docker 安裝教學：從 Compose 到啟動驗收",
+    "title": "OpenCTI Docker 一鍵部署教學：安裝、啟動與排錯",
     "short": "Docker 安裝與啟動",
     "group": "建置",
-    "description": "使用 Docker Compose 部署 OpenCTI 7.261124.0，產生專屬密鑰、確認依賴服務、啟動平台並保留資料。"
+    "description": "使用一鍵腳本啟動 OpenCTI 本機 Docker 環境，保留密鑰與資料，驗證登入；附 Compose 手動部署、停止重啟與排錯。"
   },
   {
     "slug": "03-first-login",
@@ -85,10 +85,10 @@
   },
   {
     "slug": "12-capstone",
-    "title": "OpenCTI 完整練習：從報告到可交付的情資",
+    "title": "OpenCTI 情資分析實戰：從報告建模到 Stuxnet 來源查核",
     "short": "端到端案例與驗收",
     "group": "實戰",
-    "description": "沿用同一份 SecTools Lab 報告，完成需求、物件、關係、交付、驗證與交接，將前面章節串成一次完整工作流程。"
+    "description": "先用虛構案例練習建模，再以真實 ICS ATT&CK 的 Stuxnet 關係完成來源查核、報告、驗收與交付，區分證據和待查假設。"
   },
   {
     "slug": "13-verification",
@@ -155,10 +155,10 @@
   },
   {
     "slug": "21-open-source-intelligence",
-    "title": "OpenCTI 公開情資串接：CISA KEV、MITRE ATT&CK 與私人工作台",
+    "title": "OpenCTI 情資串接教學：CISA KEV、ATT&CK、CAPEC",
     "short": "接入真實公開情資",
     "group": "實際串接",
-    "description": "用 Docker 串接官方 CISA KEV 與 MITRE ATT&CK，驗證真實資料入庫、來源關係、更新狀態與私人儀表板；附設定、截圖及排錯。",
+    "description": "用 Docker 接入官方 CISA KEV、Enterprise／ICS ATT&CK 與 CAPEC，核對來源、重播去重與失敗復原；附指令、實測截圖和排錯。",
     "published": "2026-11-29"
   }
 ]

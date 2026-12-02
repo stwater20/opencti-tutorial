@@ -2,7 +2,15 @@
 
 固定 OpenCTI `7.261124.0`，搭配八個 Docker Compose 服務。這是單機教學實驗，不是正式環境部署模板。功能驗證使用虛構資料；可選的 CISA 與 MITRE Connector 另匯入真實官方公開情資。主機入口 `http://localhost:18080`；容器內平台入口 `http://opencti:8080`。
 
+新增的 ICS ATT&CK／CAPEC 固定來源、同批次去重、HTTP 404 假成功與恢復演練，請見 [EXPANDED-SOURCES.md](EXPANDED-SOURCES.md)。這些是可選的隔離 Connector，不會由一鍵啟動自動開啟。
+
 ## 啟動
+
+最短入口：先啟動本機 Docker，在儲存庫根目錄執行 `bash lab/start.sh`。需要 Docker Compose v2（支援 `up --wait --wait-timeout`）及 Python 3。若使用本教學的專用 Colima profile，先啟動它，再執行 `OPENCTI_DOCKER_CONTEXT=colima-opencti-tutorial bash lab/start.sh`；不會改變全域 Docker context。
+
+腳本首次建立 `.env`，已有設定則完整保留，再驗證 Compose、啟動服務與檢查 HTTP／密碼登入／session。停止核心服務用 `bash lab/stop.sh`，指定 context 時帶相同設定；不刪除具名 Volume。額外的來源 Connector 須按各節命令另行停止。預設健康等待 600 秒，`OPENCTI_WAIT_SECONDS` 可設 1–3600 秒，映像下載時間另計。
+
+隔離反例測試：`python3 scripts/check-quickstart.py`。真實既有環境重跑紀錄在 [verification/quickstart.txt](../verification/quickstart.txt)。下列逐步方式保留供理解各階段；不要先初始化後又期待初始化腳本覆蓋原設定。
 
 在儲存庫根目錄：
 
@@ -162,3 +170,7 @@ colima stop --profile opencti-tutorial
 資料、映像與設定保留。下次先啟動 Colima，再 `docker compose up -d --wait --wait-timeout 600`。
 
 完整文章：[OpenCTI 繁體中文實戰手冊](https://octi-zh.sectools.tw/)。由 [SecTools.tw](https://sectools.tw/) 維護。
+
+## ICS ATT&CK、CAPEC 與來源復原
+
+v1.10.0 的兩個獨立官方 Connector、完整模式讀回、同批次重播、HTTP 404 假成功與復原步驟，以及 Stuxnet 報告，見 [EXPANDED-SOURCES.md](EXPANDED-SOURCES.md)。它們與原有 Enterprise／CISA 入口分開，預設單次執行並保留來源授權標記；固定快照不會自動取得每日最新情資。

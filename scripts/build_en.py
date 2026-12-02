@@ -4,6 +4,8 @@ from html import escape
 import json,re
 from english_ui import en_ui
 from achievements import chapter_completion,achievements_home
+from fragments import expand_fragments
+from learning_paths import learning_paths
 
 def build_english(ctx):
     root,base,date,version=(ctx[k] for k in ['ROOT','BASE','DATE','VERSION'])
@@ -35,7 +37,7 @@ def build_english(ctx):
     for i,c in enumerate(chapters):
         source=root/'content/en'/f'{c["slug"]}.html'
         if not source.exists(): raise SystemExit(f'Missing English chapter: {source}')
-        body=source.read_text()
+        body=expand_fragments(source.read_text(),source.parent)
         body=re.sub(r'\{\{evidence:([a-z-]+\.txt)\}\}',lambda m:escape((root/'verification'/m.group(1)).read_text()),body)
         body=shared_assets(re.sub(r'<section(?![^>]*class=)', '<section class="article-section"',body))
         body=body.replace('href="../../assets/coverage.json"','href="../assets/coverage.json"')
@@ -54,7 +56,7 @@ def build_english(ctx):
         search.append({'url':'chapters/'+c['slug']+'.html','title':c['title'],'text':ctx['plain'](body)})
     catalogue=''.join(f'<a class="chapter-card" data-read-slug="{c["slug"]}" href="chapters/{c["slug"]}.html"><span class="section-kicker">{escape(c["group"])}</span><h3>{escape(c["short"])}</h3><p>{escape(c["description"])}</p><span class="card-read">Read chapter</span><small class="chapter-read-marker" data-read-marker hidden>✓ Read</small></a>' for c in chapters)
     hero=(root/'content/en/home-hero.html').read_text()
-    home=(root/'content/en/home-intro.html').read_text()+en_ui(achievements_home(chapters))+(root/'content/en/home-showcase.html').read_text().replace('{{screenshot-count}}',str(len(json.loads((root/'assets/screenshots/manifest.json').read_text())['images'])))
+    home=(root/'content/en/home-intro.html').read_text()+learning_paths(chapters,'en')+en_ui(achievements_home(chapters))+(root/'content/en/home-showcase.html').read_text().replace('{{screenshot-count}}',str(len(json.loads((root/'assets/screenshots/manifest.json').read_text())['images'])))
     home+=f'<section class="home-catalogue" id="roadmap"><div class="section-kicker">A handbook to read in order or keep within reach</div><h2>From understanding the platform to completing an investigation.</h2><p>22 chapters of tutorials and evidence. Practice exercises use fictional scenarios; the public-intelligence chapter connects real CISA and MITRE sources. Each identifies its sources and testing boundaries.</p><div class="chapter-grid">{catalogue}</div></section>'
     (output/'index.html').write_text(head('OpenCTI Tutorial: Docker Setup, Threat Intelligence and Automation','Learn OpenCTI with 22 hands-on chapters: Docker installation, CISA KEV, MITRE ATT&CK, analysis, APIs and troubleshooting. Real lab screenshots and clear Enterprise Edition limits.','/')+f'<body data-prefix="" data-page="home">{header("","/")}<div class="layout">{sidebar("")}<main id="main">{hero}<div class="intro-strip"><span class="strip-mark">22 chapters · From concepts to practice</span><span>Handbook {version} / OpenCTI 7.261124.0</span><a href="chapters/13-verification.html">Version and evidence</a></div>{home}{footer("")}</main></div>{search_dialog()}</body></html>')
     for slug,title,description in [('privacy','Privacy policy','How this handbook handles browser-local learning progress, backup files, search and hosting data.'),('terms','Terms and licensing','Independent educational status, testing boundaries, MIT code and CC BY 4.0 original content.')]:

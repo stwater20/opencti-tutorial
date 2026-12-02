@@ -1,0 +1,130 @@
+{
+  "scope": "OpenCTI 7.261124.0 isolated optional official MITRE connector lab",
+  "verification_date_utc": "2026-12-02",
+  "sources": {
+    "ics": {
+      "source": {
+        "after_connector_revoked_filter": 2152,
+        "expected_attack_patterns": 109,
+        "raw_objects": 2174,
+        "sha256": "a91f659d6d03095e84089630b098edb2ed9d5cd5b1ea41369b27846cd32f2a43",
+        "types_after_filter": {
+          "attack-pattern": 109,
+          "campaign": 9,
+          "course-of-action": 52,
+          "identity": 1,
+          "intrusion-set": 14,
+          "malware": 30,
+          "marking-definition": 1,
+          "relationship": 1657,
+          "x-mitre-analytic": 97,
+          "x-mitre-asset": 18,
+          "x-mitre-collection": 1,
+          "x-mitre-data-component": 36,
+          "x-mitre-data-source": 17,
+          "x-mitre-detection-strategy": 97,
+          "x-mitre-matrix": 1,
+          "x-mitre-tactic": 12
+        },
+        "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/6c3719993d0401de199203ecc3f369544d9e091c/ics-attack/ics-attack-19.1.json",
+        "version": "ATT&CK ICS 19.1"
+      },
+      "readback": {
+        "matched_attack_patterns": 109,
+        "sample_id": "ed5874c8-ecd5-4107-bac2-218c8c8e1d25",
+        "unique_internal_ids": 109,
+        "work_expected": 987,
+        "work_id": "work_76a96260-973f-4a2f-bc16-1d3f8727c7e8_2026-12-02T07:54:33.195Z"
+      },
+      "identity_stability": {
+        "fresh_work": "work_76a96260-973f-4a2f-bc16-1d3f8727c7e8_2026-12-02T07:54:33.195Z",
+        "label": "ics",
+        "unchanged_objects": 109
+      }
+    },
+    "capec": {
+      "source": {
+        "after_connector_revoked_filter": 2610,
+        "expected_attack_patterns": 559,
+        "raw_objects": 2666,
+        "sha256": "ee6244f48259c1963d0507535e1843d67ba08fe58b4dfe351c1b74f9e376fa69",
+        "types_after_filter": {
+          "attack-pattern": 559,
+          "course-of-action": 877,
+          "identity": 1,
+          "marking-definition": 1,
+          "relationship": 1172
+        },
+        "url": "https://raw.githubusercontent.com/mitre/cti/e79c7c53d13c08cc21ba3ad77d4f8f49bf64ff07/capec/2.1/stix-capec.json",
+        "version": "CAPEC 3.9, STIX 2.1"
+      },
+      "readback": {
+        "matched_attack_patterns": 559,
+        "sample_id": "8e38011e-8a9b-4c74-ac87-e8590fc79f90",
+        "unique_internal_ids": 559,
+        "work_expected": 2610,
+        "work_id": "work_39d2cf16-8725-4b38-870b-5b631fd2b8ab_2026-12-02T07:57:00.834Z"
+      },
+      "identity_stability": {
+        "fresh_work": "work_39d2cf16-8725-4b38-870b-5b631fd2b8ab_2026-12-02T07:57:00.834Z",
+        "label": "capec",
+        "unchanged_objects": 559
+      }
+    }
+  },
+  "failure": {
+    "counter_is_not_downloaded_objects": true,
+    "label": "capec",
+    "state_advanced": true,
+    "work": {
+      "completed_time": "2026-12-02T07:55:31.211Z",
+      "errors": [],
+      "id": "work_39d2cf16-8725-4b38-870b-5b631fd2b8ab_2026-12-02T07:55:30.780Z",
+      "status": "complete",
+      "timestamp": "2026-12-02T07:55:30.780Z",
+      "tracking": {
+        "import_expected_number": 1,
+        "import_processed_number": 1
+      }
+    }
+  },
+  "report": {
+    "description_matches": true,
+    "external_reference_ids": [
+      "32a743c9-169e-4621-8e8f-fd8fec257326",
+      "6fc5c9ce-180e-4d9a-b063-73961b4b3a6a"
+    ],
+    "id": "98a7a3f4-74b3-4473-9e2d-3cd12ee54f68",
+    "name": "SecTools Lab — Stuxnet 與工控參數變更：公開來源分析練習",
+    "objects": [
+      "4a7f114b-fda2-40e6-972b-574d71740b5a",
+      "95facf2d-a7ac-4810-a4ea-7c03de9ce8ad",
+      "ed5874c8-ecd5-4107-bac2-218c8c8e1d25"
+    ],
+    "source_statement_retained": true,
+    "url": "http://localhost:18080/dashboard/analyses/reports/98a7a3f4-74b3-4473-9e2d-3cd12ee54f68"
+  },
+  "final_connectors": [
+    {
+      "Service": "connector-mitre-capec",
+      "State": "exited",
+      "ExitCode": 0,
+      "Image": "opencti/connector-mitre:7.261124.0"
+    },
+    {
+      "Service": "connector-mitre-ics",
+      "State": "exited",
+      "ExitCode": 0,
+      "Image": "opencti/connector-mitre:7.261124.0"
+    }
+  ],
+  "final_tls_setting": "OPENCTI_TLS_REJECT_UNAUTHORIZED=true; state-skip start passed for both connectors; internal platform endpoint is HTTP, so no platform HTTPS handshake was tested",
+  "connector_image_digest": "sha256:d80cb96c3184cc4bbfacec8fb1fe726015d44abbe88983ee472ba2d0c9fe49b9",
+  "limits": [
+    "All non-revoked source attack patterns checked; not all custom STIX object types supported or verified.",
+    "Fixed-snapshot rerun and recovery tested; not a seven-day timer wait or future upstream release update.",
+    "CAPEC references are citations, not automatically created cross-framework or causal relationships.",
+    "No operational ICS device, malware execution, detection or containment test.",
+    "Original failures and reviewer corrections retained in mitre-expanded.txt."
+  ]
+}

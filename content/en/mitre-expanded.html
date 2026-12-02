@@ -1,0 +1,86 @@
+<section id="mitre-expanded">
+<h2>MITRE ATT&amp;CK® ICS and CAPEC: import official data, replay it and recover from a 404.</h2>
+<p>After Enterprise ATT&amp;CK, you can bring industrial-control techniques and general attack patterns into the same analysis environment. Sharing an environment does not make them one incident. This lab uses the official OpenCTI MITRE connector to import ICS 19.1 and CAPEC 3.9 separately, identify their provenance, verify stored data and diagnose a work item that appears successful despite failing to retrieve its source.</p>
+<p>The steps use this handbook's Community Edition lab and OpenCTI 7.261124.0. Two new connector IDs keep these imports separate from the earlier Enterprise ATT&amp;CK and CISA entry points. These IDs belong to this teaching lab; do not reuse them for a different connector connected to the same platform.</p>
+
+<h3 id="mitre-expanded-pins">1. Understand the snapshots and what each count measures.</h3>
+<p>Each source is pinned to a Git commit, rather than a moving branch. ICS uses <a href="https://raw.githubusercontent.com/mitre-attack/attack-stix-data/6c3719993d0401de199203ecc3f369544d9e091c/ics-attack/ics-attack-19.1.json" target="_blank" rel="noopener noreferrer">MITRE's official ICS ATT&amp;CK 19.1 snapshot</a>; CAPEC uses <a href="https://raw.githubusercontent.com/mitre/cti/e79c7c53d13c08cc21ba3ad77d4f8f49bf64ff07/capec/2.1/stix-capec.json" target="_blank" rel="noopener noreferrer">MITRE's official CAPEC 3.9 STIX 2.1 snapshot</a>. The checker also verifies the complete file's SHA-256 instead of assuming that an unchanged filename means unchanged content.</p>
+<div class="table-wrap"><table><thead><tr><th>Source</th><th>Raw objects</th><th>After revoked/deprecated filtering</th><th>Work expected/processed</th><th>Attack patterns individually reconciled</th></tr></thead><tbody><tr><td>ICS 19.1</td><td>2,174</td><td>2,152</td><td>987/987</td><td>109</td></tr><tr><td>CAPEC 3.9</td><td>2,666</td><td>2,610</td><td>2,610/2,610</td><td>559</td></tr></tbody></table></div>
+<p>These four measures are not interchangeable. Filtering removes <code>revoked</code> objects, CAPEC <code>Deprecated</code> entries and relationships pointing to excluded objects. The remaining source can still contain custom types that the connector does not submit to workers in the same way. Work tracking describes this import, not the platform-wide number of newly created objects. This test reconciles all 109 and 559 retained attack patterns by source STIX ID, internal ID, name and external reference, with additional samples for source markings, an ICS tactic and one direct relationship.</p>
+<div class="terminal"><div class="terminal-title">Pinned source hashes used by the checker</div><pre><code>ICS SHA-256:   a91f659d6d03095e84089630b098edb2ed9d5cd5b1ea41369b27846cd32f2a43
+CAPEC SHA-256: ee6244f48259c1963d0507535e1843d67ba08fe58b4dfe351c1b74f9e376fa69</code></pre></div>
+
+<h3 id="mitre-expanded-start">2. Prepare the environment and start two separate connectors.</h3>
+<p>Complete the <a href="02-docker.html#docker-quickstart">one-command startup and sign-in checks</a>, keep the existing <code>lab/.env</code> and confirm that the worker, RabbitMQ and Elasticsearch are healthy. Docker needs access to GitHub's raw-file service. The overlay caps each connector at 2 GiB of memory; that is not the whole platform's requirement or a claim that both containers immediately use their full allowance. If resources are tight, start, wait for and verify one source at a time before treating a resource failure as a source failure.</p>
+<p>Run the following commands from the repository root in the same terminal. Confirm that you selected your local lab engine. Set the following variable only for the handbook's dedicated Colima profile; skip it when using Docker Desktop or another already-selected local context.</p>
+<div class="terminal"><div class="terminal-title">Only for the dedicated Colima environment</div><pre><code>export DOCKER_CONTEXT=colima-opencti-tutorial</code></pre></div>
+<p>Define a shortcut for this terminal session so every subsequent command uses the same Compose files. <code>config --quiet</code> validates configuration without printing expanded secrets.</p>
+<div class="terminal"><div class="terminal-title">Define the shortcut and start the connectors</div><pre><code>mitre_lab() {
+  docker compose --env-file lab/.env \
+    -f lab/compose.yaml -f lab/compose.mitre-expanded.yaml "$@"
+}
+mitre_lab config --quiet
+mitre_lab up -d --no-deps connector-mitre-ics connector-mitre-capec
+mitre_lab wait connector-mitre-ics connector-mitre-capec
+mitre_lab ps -a connector-mitre-ics connector-mitre-capec</code></pre></div>
+<p><code>--no-deps</code> assumes the core platform is already running. <code>wait</code> waits for connector exit, not for workers to finish importing every object. Both connectors use <code>CONNECTOR_RUN_AND_TERMINATE=true</code> and <code>restart: 'no'</code>, so stopping after the run is expected. The verification step is still required.</p>
+<p>Both entry points also explicitly set <code>OPENCTI_TLS_REJECT_UNAUTHORIZED=true</code>. In this run, connectors reach <code>http://opencti:8080</code> on Docker's internal network, so this is not an end-to-end test of platform HTTPS. Downloads from the official HTTPS sources retain certificate verification. Treat these as separate connections.</p>
+
+<h3 id="mitre-expanded-verify">3. Verify the latest work and source baseline, then read back stored objects.</h3>
+<p>Run the baseline check below. It retrieves the pinned sources again, verifies their hashes, waits for the latest work to complete, checks expected and processed counts, then paginates through the target attack patterns. It does not create missing source objects to make verification pass. Baseline can read an existing successful work item; it does not force a new one. The replay and recovery checks below require a new work ID. The default worker-processing wait limit is 1,800 seconds per source.</p>
+<div class="terminal"><div class="terminal-title">Record the initial verification baseline</div><pre><code>mitre_lab exec -T -e SOURCE_LAB_ACTION=baseline worker \
+  python - &lt; lab/mitre-expanded-check.py</code></pre></div>
+<p>The final line should be <code>RESULT PASS</code>. The following excerpt comes from the real baseline run on 2026-12-02. Your work IDs and internal UUIDs will differ; compare the source scope and verification results.</p>
+<div class="terminal"><div class="terminal-title">Excerpt from the real terminal record</div><pre><code>PASS source readback ics {"matched_attack_patterns": 109, "sample_id": "ed5874c8-ecd5-4107-bac2-218c8c8e1d25", "unique_internal_ids": 109, "work_expected": 987, "work_id": "work_76a96260-973f-4a2f-bc16-1d3f8727c7e8_2026-12-02T07:49:53.838Z"}
+PASS source readback capec {"matched_attack_patterns": 559, "sample_id": "8e38011e-8a9b-4c74-ac87-e8590fc79f90", "unique_internal_ids": 559, "work_expected": 2610, "work_id": "work_39d2cf16-8725-4b38-870b-5b631fd2b8ab_2026-12-02T07:49:53.837Z"}
+RESULT PASS</code></pre></div>
+<p>For sequential imports, name just one service in the startup and wait commands, and add <code>-e SOURCE_LAB_LABEL=ics</code> or <code>-e SOURCE_LAB_LABEL=capec</code> to verification. Finish both sources before replaying them together below. Each baseline stores that source's ID mapping in the worker's <code>/tmp</code> for comparison. This is not a backup and can disappear if the worker container is recreated. If it is lost, rebuild the baseline from a currently successful work item before beginning another replay experiment.</p>
+
+<h3 id="mitre-expanded-read">4. Inspect two samples without mistaking a shared name for identity.</h3>
+<ol class="steps"><li><p>Open <code>Integrations → Connectors</code> and find the entries containing <code>MITRE ICS ATT&amp;CK 19.1</code> and <code>MITRE CAPEC 3.9</code>. Inspect the latest work's timestamp to distinguish a new run from an existing record left after an interval skip.</p></li><li><p>Under <code>Techniques → Attack patterns</code>, search for <code>Modify Parameter</code>. Open it and check <code>T0836</code>, author <code>The MITRE Corporation</code>, the ICS <code>Impair Process Control</code> tactic and its external reference. Compare <a href="https://attack.mitre.org/techniques/T0836/" target="_blank" rel="noopener noreferrer">MITRE's technique page</a>, remembering that the live page may be newer than this pinned snapshot.</p></li><li><p>Search for <code>Brute Force</code>, open a candidate and compare the internal ID in its URL with <code>sample_id</code> from this baseline's <code>PASS source readback capec</code> output. The checker has matched that object to the pinned source's STIX ID. Then check External references for <code>source_name=capec</code>, <code>external_id=CAPEC-112</code> and the <a href="https://capec.mitre.org/data/definitions/112.html" target="_blank" rel="noopener noreferrer">original CAPEC-112 entry</a>. Other objects can legitimately cite the same entry, so a name or external identifier alone does not establish identity. In this import, CAPEC-112 has <code>x_mitre_id</code> set to <code>null</code>; looking for its CAPEC identifier in that field would miss it.</p></li><li><p>CAPEC-112 also retains an external reference with <code>source_name=ATTACK</code> and <code>external_id=T1110</code>. It is a source citation, not ICS <code>T0806</code> (Brute Force I/O), and does not establish a <code>uses</code> or causal relationship in the platform. Similar names do not justify merging objects or inventing a factual relationship.</p></li></ol>
+<p>For an actual sourced relationship, inspect the verified <code>Stuxnet → uses → Modify Parameter (T0836)</code> link. The checker compares its description, author and original citation, and confirms it is not inferred. Continue with the <a href="12-capstone.html#public-source-case">public-source analysis report exercise</a> to turn source knowledge into an assessment with explicit evidence and limits.</p>
+
+<h3 id="mitre-expanded-replay">5. Distinguish an interval skip from a genuine replay.</h3>
+<p><code>MITRE_INTERVAL=7</code> sets a seven-day interval; the connector uses its saved <code>last_run</code> to decide whether another run is due. A container that exits after one run does not wake up each day to download data. After import, use the read-only checkpoint to save the latest work IDs, then restart both containers within the interval. Without a state reset, the work IDs should remain unchanged. This observed skip is not a fresh import. The checkpoint neither changes connector state nor replaces the source-ID baseline.</p>
+<div class="terminal"><div class="terminal-title">Record the latest work before checking that a restart is skipped</div><pre><code>mitre_lab exec -T -e SOURCE_LAB_ACTION=checkpoint worker \
+  python - &lt; lab/mitre-expanded-check.py
+mitre_lab restart connector-mitre-ics connector-mitre-capec
+mitre_lab wait connector-mitre-ics connector-mitre-capec
+mitre_lab exec -T -e SOURCE_LAB_ACTION=unchanged worker \
+  python - &lt; lab/mitre-expanded-check.py</code></pre></div>
+<p>To replay the same snapshots, first confirm that the previous work has completed, then use the restricted lab reset. It resets only these two teaching connectors' state, without clearing the database or recreating objects. It changes whether the next run is due; do not apply it to a production entry point whose behavior you have not established.</p>
+<div class="terminal"><div class="terminal-title">Reset the lab state, replay and compare identifiers</div><pre><code>mitre_lab exec -T -e SOURCE_LAB_ACTION=reset worker \
+  python - &lt; lab/mitre-expanded-check.py
+mitre_lab restart connector-mitre-ics connector-mitre-capec
+mitre_lab wait connector-mitre-ics connector-mitre-capec
+mitre_lab exec -T -e SOURCE_LAB_ACTION=rerun worker \
+  python - &lt; lab/mitre-expanded-check.py</code></pre></div>
+<p>Expect <code>PASS same-batch identity stability</code>: the work IDs must be new, while the same 109/559 source attack patterns retain their internal IDs. This establishes identity stability for this batch of attack patterns, not deduplication of every relationship, every object type or future source version.</p>
+
+<h3 id="mitre-expanded-recovery">6. Recover from a 404: why complete and even 1/1 can be false success.</h3>
+<p>For this test, the isolated CAPEC entry point deliberately used a nonexistent file. The connector logged HTTP 404 but still exited with code 0, reported success and advanced <code>last_run</code>. Work became <code>complete</code> with no errors and default tracking values of <code>1/1</code>. This does not mean one intelligence object was imported, and it is not the expected CAPEC <code>2,610/2,610</code>. The 559 previously imported objects remaining readable does not prove that the new work succeeded.</p>
+<p>The following failure exercise is optional. Complete the baseline and previous work first, then add <code>compose.mitre-failure.yaml</code> only for this chapter's isolated CAPEC connector. Do not include this intentionally failing overlay in routine deployment.</p>
+<div class="terminal"><div class="terminal-title">Point only the teaching CAPEC connector at a missing source</div><pre><code>mitre_lab exec -T -e SOURCE_LAB_ACTION=reset -e SOURCE_LAB_LABEL=capec worker \
+  python - &lt; lab/mitre-expanded-check.py
+docker compose --env-file lab/.env -f lab/compose.yaml \
+  -f lab/compose.mitre-expanded.yaml -f lab/compose.mitre-failure.yaml \
+  up -d --no-deps connector-mitre-capec
+mitre_lab wait connector-mitre-capec
+mitre_lab logs --tail 30 connector-mitre-capec
+mitre_lab exec -T -e SOURCE_LAB_ACTION=failure -e SOURCE_LAB_LABEL=capec worker \
+  python - &lt; lab/mitre-expanded-check.py</code></pre></div>
+<p>Read the same run's HTTP 404 logs, work ID and failure check together. Passing failure mode means the expected fault was reproduced, not that the source is usable. Normal verification must reject this work. Recovery requires more than removing the bad URL: because <code>last_run</code> advanced, explicitly reset this teaching entry point, then recreate its container using the original two Compose files so the correct environment takes effect.</p>
+<div class="terminal"><div class="terminal-title">Restore the source and verify a new successful work item</div><pre><code>mitre_lab exec -T -e SOURCE_LAB_ACTION=reset -e SOURCE_LAB_LABEL=capec worker \
+  python - &lt; lab/mitre-expanded-check.py
+mitre_lab up -d --no-deps --force-recreate connector-mitre-capec
+mitre_lab wait connector-mitre-capec
+mitre_lab exec -T -e SOURCE_LAB_ACTION=recovery -e SOURCE_LAB_LABEL=capec worker \
+  python - &lt; lab/mitre-expanded-check.py</code></pre></div>
+<p>Recovery requires a new work ID, the correct source hash, CAPEC's fixed work count, readback of 559 source objects and the same source-to-internal-ID mapping. If work is incomplete, counts differ or no new work appears, check logs, queues and state. Do not delete data or repeatedly regenerate secrets.</p>
+
+<h3 id="mitre-expanded-stop">7. Stop the entry points and preserve data and source rights.</h3>
+<div class="terminal"><div class="terminal-title">Stop only this chapter's two connectors</div><pre><code>mitre_lab stop connector-mitre-ics connector-mitre-capec</code></pre></div>
+<p>Stopping does not delete imported intelligence or cancel work already received by workers. Check queue processing before shutting down the core platform. Preserve connector IDs, <code>.env</code> and data volumes, and decide whether your next session needs a restart or a deliberate replay.</p>
+<p>The configuration keeps <code>MITRE_REMOVE_STATEMENT_MARKING=false</code>, and the ICS and CAPEC samples retain their original copyright/license statements. Preserve provenance when sharing or exporting, and consult <a href="https://attack.mitre.org/resources/legal-and-branding/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK's usage and branding rules</a> and the <a href="https://capec.mitre.org/about/termsofuse.html" target="_blank" rel="noopener noreferrer">CAPEC terms of use</a>. This site's original-article license does not replace third-party data licenses. This tutorial does not imply endorsement by MITRE or OpenCTI.</p>
+<div class="note"><strong>What does this test establish, and what remains untested?</strong><p>The scope is this handbook's Community Edition environment, pinned versions and sources: import, individual attack-pattern readback, selected relationships and markings, same-batch replay and the specified 404 scenario. Fixed snapshots are not new daily intelligence. This run does not validate long-term scheduling, future upstream changes, every STIX/custom type or Enterprise Edition features. The <a href="../verification/mitre-expanded.txt">raw verification record</a> retains development failures and corrections; use the final passing result for each stage. Further practical guidance and tool notes are maintained by <a href="https://sectools.tw/" target="_blank" rel="noopener noreferrer">SecTools.tw</a>.</p></div>
+</section>

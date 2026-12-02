@@ -3,6 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import json,re,xml.etree.ElementTree as ET
+from fragments import expand_fragments
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://octi-zh.sectools.tw'
 
@@ -42,8 +43,8 @@ for route in routes:
         if route.startswith('chapters/'):
             assert p.read==[Path(route).stem],(path,'shared progress chapter ID')
     if route.startswith('chapters/'):
-        a=Inspect();a.feed((ROOT/'content'/Path(route).name).read_text())
-        b=Inspect();b.feed((ROOT/'content/en'/Path(route).name).read_text())
+        a=Inspect();a.feed(expand_fragments((ROOT/'content'/Path(route).name).read_text(),ROOT/'content'))
+        b=Inspect();b.feed(expand_fragments((ROOT/'content/en'/Path(route).name).read_text(),ROOT/'content/en'))
         assert a.ids==b.ids,(route,'translated section IDs differ')
         # The English translation must keep every section, figure, code block and table row.
         for tag in ['section','figure','pre','code','table','tr','li','details']:

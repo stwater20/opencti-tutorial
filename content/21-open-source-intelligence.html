@@ -41,3 +41,6 @@ docker --context colima-opencti-tutorial compose \
   -f lab/compose.yaml -f lab/compose.mitre.yaml stop connector-mitre</code></pre></div><p>停止 Connector 不會移除已匯入的情資。教學實驗完成後保留資料與狀態；若要持續每日接收 CISA，需讓平台、Worker 與 Connector 保持執行，並處理主機休眠、服務帳號、監控與備份。本章驗證的是實際匯入及列出的重跑行為，不是連續多日營運保證。</p></section>
 
 <section id="osint-next"><h2>下一步，拿一個真實問題來用這些資料。</h2><ol class="steps"><li><p>挑一項你確實使用的產品，查 CISA KEV 中是否有相關漏洞；名稱命中後仍要核對受影響版本與部署條件。</p></li><li><p>將來源公告、查核日期與仍待確認的資產條件放進自己的 Report。保留來源作者，把自己的分析另寫清楚。</p></li><li><p>有事件證據或報告明確提到技術時，再對照 ATT&amp;CK。沒有映射依據，就先留下待查問題。</p></li><li><p>把下一個動作交給任務：確認版本、檢查暴露面或閱讀供應商修補指引。下次回來看的是問題是否被回答，而不只是物件總數變多。</p></li></ol><p>更多情資工具、實務觀點與應用教學，請到 <a href="https://sectools.tw/tools?utm_source=opencti-tutorial&amp;utm_medium=referral&amp;utm_campaign=opencti-handbook&amp;utm_content=osint-chapter">SecTools.tw</a> 繼續探索。先讓來源可靠，再讓分析可交付，平台裡的資料才會成為真的用得上的知識。</p></section>
+
+{{include:mitre-expanded.html}}
+{{include:source-operations.html}}

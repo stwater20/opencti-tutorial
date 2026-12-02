@@ -1,0 +1,43 @@
+OpenCTI handbook v1.10.0 browser verification
+Date: 2026-12-02 (Asia/Taipei)
+Browser: Codex in-app browser, local preview http://127.0.0.1:4174
+
+PASS Chinese and English routes reviewed at 1440x1000, 1024x900 and 390x844.
+PASS Desktop three columns, medium-width horizontal cards, mobile single column.
+PASS Native details expanded/collapsed and displayed all five chapter links.
+PASS Enter keyboard action expanded the Chinese deployment route.
+PASS English chapter 04 marked read through its visible completion control.
+PASS An already-open Chinese homepage updated both source and analysis routes
+     from 0/5 to 1/5, with their distinct correct next chapters.
+PASS Same-page confirmed reset restored all three routes to 0/5 immediately.
+     The initial local QA progress was empty and was restored to empty.
+PASS Chinese one-command start block Copy control displayed success.
+
+Found during QA: the new quick-start troubleshooting table caused whole-page
+horizontal overflow at 390px. Both language tables were wrapped in the existing
+table-scroll container. Final narrow-screen verification is recorded below.
+
+Docker platform browser checks, separate from website QA:
+PASS Signed into the actual local OpenCTI 7.261124.0 platform.
+PASS Report contains the Stuxnet / Modify Parameter source analysis and limits.
+PASS Knowledge graph's accessible list and counters: two entities, one uses.
+PASS Relationships view: one Stuxnet -> T0836 relationship, MITRE author/marking.
+PASS Relationship detail: source description, author, marking and original
+     W32.Stuxnet Dossier external reference visible.
+Two original JPEG screenshots added to assets/screenshots/manifest.json.
+
+Independent reviews: learning route design/content discussed in two rounds;
+source tutorial reviewed against final Docker scripts and evidence. Corrected
+external-reference identity ambiguity and clarified baseline versus fresh work.
+
+LIMIT: browser viewport tests are not physical-device or screen-reader tests.
+Malformed/unavailable storage and BFCache event paths are covered separately
+by Node VM tests; no claim that all browser/storage combinations were tested.
+
+FINAL NARROW-SCREEN RETEST
+PASS Chinese and English chapter 02: document scroll width 375 <= viewport 390.
+PASS Both editions of chapter 21: document scroll width 375 <= viewport 390.
+Found and fixed new chapter 12 figures missing the established screenshot classes.
+PASS Both editions of chapter 12 after fix: scroll width 375 <= viewport 390.
+PASS Both new JPEGs loaded with natural width 1280; bilingual screenshot dialog
+     opened, displayed original-size scrolling and closed through its control.

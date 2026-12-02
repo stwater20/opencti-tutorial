@@ -1,0 +1,43 @@
+# Opt-in public data lab. Keeps the earlier Enterprise and CISA connectors separate.
+# Run from repository root with -f lab/compose.yaml -f lab/compose.mitre-expanded.yaml.
+# Source statement markings are retained; see each upstream's terms of use.
+services:
+  connector-mitre-ics:
+    image: opencti/connector-mitre:${OPENCTI_VERSION:?Run init-env.py}
+    environment:
+      OPENCTI_URL: http://opencti:8080
+      OPENCTI_TOKEN: ${OPENCTI_ADMIN_TOKEN}
+      OPENCTI_TLS_REJECT_UNAUTHORIZED: 'true'
+      CONNECTOR_ID: 76a96260-973f-4a2f-bc16-1d3f8727c7e8
+      CONNECTOR_NAME: SecTools Lab MITRE ICS ATT&CK 19.1
+      CONNECTOR_AUTO_CREATE_SERVICE_ACCOUNT: 'false'
+      CONNECTOR_RUN_AND_TERMINATE: 'true'
+      CONNECTOR_LOG_LEVEL: info
+      MITRE_INTERVAL: '7'
+      MITRE_REMOVE_STATEMENT_MARKING: 'false'
+      MITRE_ENTERPRISE_FILE_URL: 'false'
+      MITRE_MOBILE_ATTACK_FILE_URL: 'false'
+      MITRE_ICS_ATTACK_FILE_URL: https://raw.githubusercontent.com/mitre-attack/attack-stix-data/6c3719993d0401de199203ecc3f369544d9e091c/ics-attack/ics-attack-19.1.json
+      MITRE_CAPEC_FILE_URL: 'false'
+    mem_limit: 2g
+    restart: 'no'
+
+  connector-mitre-capec:
+    image: opencti/connector-mitre:${OPENCTI_VERSION:?Run init-env.py}
+    environment:
+      OPENCTI_URL: http://opencti:8080
+      OPENCTI_TOKEN: ${OPENCTI_ADMIN_TOKEN}
+      OPENCTI_TLS_REJECT_UNAUTHORIZED: 'true'
+      CONNECTOR_ID: 39d2cf16-8725-4b38-870b-5b631fd2b8ab
+      CONNECTOR_NAME: SecTools Lab MITRE CAPEC 3.9
+      CONNECTOR_AUTO_CREATE_SERVICE_ACCOUNT: 'false'
+      CONNECTOR_RUN_AND_TERMINATE: 'true'
+      CONNECTOR_LOG_LEVEL: info
+      MITRE_INTERVAL: '7'
+      MITRE_REMOVE_STATEMENT_MARKING: 'false'
+      MITRE_ENTERPRISE_FILE_URL: 'false'
+      MITRE_MOBILE_ATTACK_FILE_URL: 'false'
+      MITRE_ICS_ATTACK_FILE_URL: 'false'
+      MITRE_CAPEC_FILE_URL: https://raw.githubusercontent.com/mitre/cti/e79c7c53d13c08cc21ba3ad77d4f8f49bf64ff07/capec/2.1/stix-capec.json
+    mem_limit: 2g
+    restart: 'no'

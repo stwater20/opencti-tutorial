@@ -140,6 +140,9 @@
       el.classList.toggle('storage-warning', Boolean(warning));
     });
     document.querySelectorAll('[data-learning-feedback]').forEach(el => { el.textContent = message ? message + (warning ? ' ' + warning : '') : ''; });
+    if (typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+      window.dispatchEvent(new CustomEvent('sectools:learning-change', {detail: {read: state.read.slice(), temporary: !canStore}}));
+    }
   }
   function change(kind, id, selected) {
     state = readStore(); // Merge a deliberate change with the latest state from another tab.
@@ -235,6 +238,9 @@
     if (!canStore) return; // Keep this page's unsaved changes instead of claiming a sync.
     if (event.key !== KEY && event.key !== null) return;
     state = readStore(); render('已同步這個瀏覽器其他分頁的學習紀錄。');
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && canStore) { state = readStore(); render(); }
   });
   state = readStore(); render();
 })();

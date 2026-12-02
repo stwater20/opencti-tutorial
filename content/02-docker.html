@@ -1,3 +1,4 @@
+{{include:quickstart-zh.html}}
 <section id="docker-start"><h2>先有一套能重現的環境，再談你要匯入多少資料。</h2><p>這章的目標很單純：用版本固定、密鑰各自產生的 Compose 範例，建立只在本機存取的 OpenCTI 實驗環境。你會知道每一步應看見什麼，而不是貼上一大串指令後，只能祈禱它成功。</p><p>本手冊提供的是從官方部署方式整理出的精簡教學配置，並非官方 Compose 原檔。平台、Worker 與兩個 STIX Connector 統一固定在 <code>7.261124.0</code>；相依映像也固定標籤。完整檔案可從 <a href="../lab/compose.yaml">下載 Compose 範例</a>查看，變更原因與實測結果集中在最後的驗證章。</p></section>
 <section id="get-lab"><h2>取得範例，先確認自己在哪個目錄。</h2><div class="terminal"><div class="terminal-title">主機終端機 · 首次取得教學儲存庫</div><pre><code>git clone https://github.com/stwater20/opencti-tutorial.git
 cd opencti-tutorial

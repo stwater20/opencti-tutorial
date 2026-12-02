@@ -1,0 +1,29 @@
+.learning-routes{width:calc(100% - 10.8%);max-width:1115px;margin:20px auto 56px;scroll-margin-top:calc(var(--header) + 24px)}
+.learning-routes h2{max-width:780px;line-height:1.4;color:#173e53}
+.routes-lead{max-width:760px;color:#456477;font-size:1rem;line-height:1.9}
+.learning-routes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin-top:28px}
+.learning-route{min-width:0;max-width:none;padding:24px 22px;border:1px solid #cbdfe9;border-radius:20px;background:linear-gradient(145deg,#f8fcff,#edf7fb);box-shadow:0 10px 32px #17435c08}
+.learning-route .route-audience{font-size:.8125rem;font-weight:600;line-height:1.7;color:#526d7d;margin:0 0 10px}
+.learning-route h3{font-size:1.25rem;line-height:1.5;color:#0b5874;margin:0 0 14px}
+.learning-route .route-description,.learning-route .route-outcome{font-size:1rem;line-height:1.85;color:#355a70;margin:0 0 16px}
+.learning-route .route-outcome{font-size:.875rem;color:#42667c;padding-top:16px;border-top:1px solid #d5e4ed}
+.route-progress{margin:22px 0 12px}
+.route-progress p{font-size:.875rem!important;line-height:1.7!important;color:#48687c;margin:0 0 9px!important;font-variant-numeric:tabular-nums}
+.route-progress progress{display:block;width:100%;height:7px;border:0;border-radius:10px;overflow:hidden;background:#dceaf2;accent-color:#087e9d}
+.route-progress progress::-webkit-progress-bar{background:#dceaf2}.route-progress progress::-webkit-progress-value{background:#087e9d;border-radius:10px}.route-progress progress::-moz-progress-bar{background:#087e9d}
+.route-next{display:flex;align-items:center;min-height:48px;padding:11px 13px;border:1px solid #bdd5e3;border-radius:9px;background:#ffffffd1;color:#006589;text-decoration:none;font-size:.9375rem;font-weight:600;line-height:1.65;overflow-wrap:anywhere}
+.route-next:hover{background:#e0f2fa;border-color:#84b7d0}
+.learning-route details{padding:0;margin-top:18px;border:0}
+.learning-route summary{min-height:44px;font-size:.875rem;line-height:1.7;gap:8px;color:#315b73}
+.route-chapter-total{margin-left:auto;color:#59788a;font-size:.8125rem}
+.learning-route ol{margin:9px 0 0;padding:0 0 0 24px;color:#58778a;font-variant-numeric:tabular-nums}
+.learning-route li{padding:5px 0;margin:0;font-size:.9375rem;line-height:1.7}
+.learning-route li a{color:#285b76;display:inline-block;padding:5px 0;text-decoration-thickness:1px;text-decoration-color:#b5ccd9;overflow-wrap:anywhere}
+.route-read-mark{display:inline-block;margin-left:7px;padding:2px 5px;background:#def0f7;border-radius:4px;font-size:.75rem;color:#006282;font-weight:600}
+.learning-route.route-is-read{border-color:#87bbcf;background:linear-gradient(145deg,#f8fdff,#e5f5fa)}
+.learning-routes .routes-privacy,.learning-routes .routes-status{font-size:.875rem;line-height:1.85;color:#536f80;margin:18px 0 0}
+.learning-routes .routes-status:empty{display:none}
+.learning-routes [hidden]{display:none!important}
+@media(max-width:1280px){.learning-routes-grid{grid-template-columns:1fr}.learning-route{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.learning-route .route-audience,.learning-route h3,.learning-route .route-description,.learning-route .route-outcome{grid-column:1}.learning-route .route-progress{grid-column:2;grid-row:1 / span 2;align-self:end;margin-top:0}.learning-route .route-next{grid-column:2;grid-row:3;align-self:start}.learning-route details{grid-column:2;grid-row:4;align-self:start;margin:0}.learning-route .route-outcome{margin-bottom:0}}
+@media(max-width:720px){.learning-routes{width:calc(100% - 32px);margin:32px auto}.learning-route{display:block;padding:23px 20px;border-radius:17px}.learning-route .route-outcome{margin-bottom:18px}.learning-route .route-progress{margin-top:20px}.learning-route details{margin-top:16px}.learning-routes h2{font-size:1.8rem}}
+@media print{.learning-routes{width:100%;max-width:none}.learning-routes-grid{display:block}.learning-route{display:block;break-inside:avoid;background:white;box-shadow:none;margin-bottom:18px}.learning-route details>ol{display:block}.route-progress,.route-next,.routes-status{display:none}}
