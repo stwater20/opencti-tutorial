@@ -1,0 +1,43 @@
+OpenCTI handbook v1.9.0 bilingual website verification
+Date: 2026-12-02 (Asia/Taipei)
+Environment: local static build at http://127.0.0.1:4174, in-app browser.
+Actual UI actions used CUA. No injected application state or synthetic DOM events.
+
+PASS English chapter 00 loads translated navigation, prose, graph and completion controls.
+PASS initial learning state 0/22; English completion earns First step.
+PASS language switch reaches the corresponding Chinese chapter; completion remains true.
+PASS revoke in Chinese, switch back to English: chapter is unread again.
+PASS English graph Domain button displays the English explanation.
+PASS English search for CISA returns two chapters, with chapter 21 first and an English-edition link.
+PASS screenshot viewer displays English close, original-size and open-original controls.
+PASS English chapter filter shows the translated read-only empty state at 320px.
+PASS check Docker self-assessment; download a real progress backup through the browser.
+PASS uncheck Docker; select that downloaded file through the native file chooser.
+PASS import preview identifies 0 read chapters and 1 practice item; confirmation merges successfully.
+PASS confirmed reset clears only the QA learning state; badge total returns to 0/6.
+PASS English Privacy policy link loads /en/privacy.html; language switch reaches /privacy.html.
+PASS Chinese planning credit reads: 網站策劃 陳勝舢 博士 (Dr. Sheng-Shan Chen).
+PASS English planning credit links to https://sectools.tw/about/sean.
+PASS official documentation map filter GraphQL shows 2/159 entries.
+PASS English documentation-map download points to the English coverage.json.
+PASS Terms and licensing navigation loads the English policy page.
+PASS desktop 1280x720: English homepage, navigation and discreet footer credit visually inspected.
+PASS mobile 390x844: English article and homepage visually inspected.
+PASS mobile 320x844: header, learning filters, import dialog and policy page inspected.
+PASS checked document widths stay within 320/390/1280 viewport widths.
+PASS browser error log empty in the tested workflow.
+PASS viewport override reset and owned browser tab closed after testing.
+
+Programmatic checks additionally cover 50 pages, 25 reciprocal language pairs,
+all translated chapter section IDs and structural element counts, search indexes,
+local links/anchors, 50 sitemap URLs, screenshot hashes, secret checks,
+localized JavaScript syntax and bidirectional progress-backup compatibility.
+
+Review: translation agents checked source/translation structure and fixed lab values.
+Independent cross-review covered translated samples, shared rendering, licensing scope,
+privacy statements and the distinction between site planning and official endorsement.
+A separate visual review accepted the desktop footer and 320px progress/header screenshots.
+
+Limits: one browser engine, representative workflows and three viewport widths.
+This is website/translation verification, not a new Docker/OpenCTI test run.
+Existing commands, evidence files and platform screenshots retain their original test dates.

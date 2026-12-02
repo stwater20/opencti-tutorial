@@ -1,0 +1,2231 @@
+{
+  "checked_on": "2026-11-29",
+  "source": "https://docs.opencti.io/latest/",
+  "scope": "Official navigation entries, not exhaustive parameter coverage or proof of execution",
+  "total": 159,
+  "pages": [
+    {
+      "path": "deployment/overview/",
+      "title": "Overview",
+      "chapters": [
+        {
+          "slug": "01-architecture",
+          "label": "Architecture and prerequisites",
+          "anchor": "service-map"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Deployment architecture"
+    },
+    {
+      "path": "deployment/installation/",
+      "title": "Installation",
+      "chapters": [
+        {
+          "slug": "02-docker",
+          "label": "Install and start with Docker",
+          "anchor": "stop-safely"
+        },
+        {
+          "slug": "09-security",
+          "label": "Security and access control",
+          "anchor": "security-proxy"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Installation"
+    },
+    {
+      "path": "deployment/configuration/",
+      "title": "Configuration",
+      "chapters": [
+        {
+          "slug": "11-troubleshooting",
+          "label": "Troubleshooting checklist",
+          "anchor": "troubleshooting-access"
+        },
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-health"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Platform configuration"
+    },
+    {
+      "path": "deployment/authentication/",
+      "title": "Authentication via environment variables",
+      "chapters": [
+        {
+          "slug": "09-security",
+          "label": "Security and access control",
+          "anchor": "security-auth-migration"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Authentication through environment variables"
+    },
+    {
+      "path": "deployment/telemetry/",
+      "title": "Observability metrics",
+      "chapters": [
+        {
+          "slug": "10-operations",
+          "label": "Backup, upgrades and monitoring",
+          "anchor": "operations-monitor"
+        },
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-health"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Observability metrics"
+    },
+    {
+      "path": "deployment/upgrade/",
+      "title": "Upgrade",
+      "chapters": [
+        {
+          "slug": "10-operations",
+          "label": "Backup, upgrades and monitoring",
+          "anchor": "operations-upgrade"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Upgrading"
+    },
+    {
+      "path": "deployment/connectors/",
+      "title": "Connectors",
+      "chapters": [
+        {
+          "slug": "00-introduction",
+          "label": "Start here",
+          "anchor": "concepts"
+        },
+        {
+          "slug": "06-connectors",
+          "label": "Connectors and data imports",
+          "anchor": "connector-config"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Deploying connectors"
+    },
+    {
+      "path": "deployment/integrations/",
+      "title": "Integrations",
+      "chapters": [
+        {
+          "slug": "06-connectors",
+          "label": "Connectors and data imports",
+          "anchor": "connector-other-systems"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Integrations"
+    },
+    {
+      "path": "deployment/mcp-server/",
+      "title": "MCP server (via XTM One)",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-mcp"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "MCP and XTM One"
+    },
+    {
+      "path": "deployment/integration-manager/",
+      "title": "Overview",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-composer"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Integration Manager overview"
+    },
+    {
+      "path": "deployment/integration-manager/quick-start/",
+      "title": "Quick start",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-composer"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Integration Manager quick start"
+    },
+    {
+      "path": "deployment/integration-manager/architecture/",
+      "title": "Architecture",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-composer"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Integration Manager architecture"
+    },
+    {
+      "path": "deployment/integration-manager/registry-authentication/",
+      "title": "Private registry authentication",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-composer-network"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Private registry authentication"
+    },
+    {
+      "path": "deployment/integration-manager/proxy-configuration/",
+      "title": "Proxy support",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-composer-network"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Proxy support"
+    },
+    {
+      "path": "deployment/integration-manager/installation/",
+      "title": "Installation guide",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-composer"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Installing Integration Manager"
+    },
+    {
+      "path": "deployment/integration-manager/configuration/",
+      "title": "Configuration",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-composer"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Configuring Integration Manager"
+    },
+    {
+      "path": "deployment/integration-manager/migration/",
+      "title": "Migration guide",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-composer-network"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Integration Manager migration"
+    },
+    {
+      "path": "deployment/integration-manager/troubleshooting/",
+      "title": "Troubleshooting guide",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-composer-network"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Integration Manager troubleshooting"
+    },
+    {
+      "path": "deployment/resources/",
+      "title": "Other resources",
+      "chapters": [
+        {
+          "slug": "00-introduction",
+          "label": "Start here",
+          "anchor": "intro-learning-resources"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Other deployment resources"
+    },
+    {
+      "path": "deployment/advanced/managers/",
+      "title": "Platform managers",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-managers"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Platform background managers"
+    },
+    {
+      "path": "deployment/advanced/security-configuration/",
+      "title": "Security configuration",
+      "chapters": [
+        {
+          "slug": "09-security",
+          "label": "Security and access control",
+          "anchor": "security-proxy"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Advanced security settings"
+    },
+    {
+      "path": "deployment/advanced/liveness-probe/",
+      "title": "Liveness probe",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-health"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Liveness probes"
+    },
+    {
+      "path": "deployment/advanced/clustering/",
+      "title": "Clustering",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-cluster"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Cluster deployment"
+    },
+    {
+      "path": "deployment/advanced/rollover/",
+      "title": "Indices and rollover",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-storage-rate"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Indices and rollover"
+    },
+    {
+      "path": "deployment/advanced/map/",
+      "title": "Map customization",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-map-ai"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Map customization"
+    },
+    {
+      "path": "deployment/advanced/ai-import-document/",
+      "title": "On-premise AI extraction",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-map-ai"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "On-premises AI extraction"
+    },
+    {
+      "path": "deployment/advanced/rate-limiting/",
+      "title": "Rate limiting",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-storage-rate"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Rate limiting"
+    },
+    {
+      "path": "deployment/advanced/troubleshooting/",
+      "title": "Troubleshooting",
+      "chapters": [
+        {
+          "slug": "11-troubleshooting",
+          "label": "Troubleshooting checklist",
+          "anchor": "troubleshooting-ingestion"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Advanced troubleshooting"
+    },
+    {
+      "path": "deployment/breaking-changes/",
+      "title": "Index",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-migration"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Breaking changes index"
+    },
+    {
+      "path": "deployment/breaking-changes/elasticsearch-9-support/",
+      "title": "Elasticsearch 9 support",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-migration"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Elasticsearch 9 migration"
+    },
+    {
+      "path": "deployment/breaking-changes/7.260224.0-SSO-authentication-migration/",
+      "title": "SSO Migration from environment variable to UI",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-migration"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Migrating SSO from environment variables to the interface"
+    },
+    {
+      "path": "deployment/breaking-changes/6.8-client-python-metrics/",
+      "title": "Metrics renamed in Client Python",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-migration"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Python client metric renaming"
+    },
+    {
+      "path": "deployment/breaking-changes/6.5-generation-scenario-opencti-openbas-placeholders/",
+      "title": "OpenBAS scenario generation",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-migration"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "OpenBAS scenario-generation migration"
+    },
+    {
+      "path": "deployment/breaking-changes/6.3-removing-some-connectors/",
+      "title": "Stream connectors data import",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-migration"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Stream import migration"
+    },
+    {
+      "path": "deployment/breaking-changes/6.2-promote-to-indicator/",
+      "title": "Promote to Indicator",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-migration"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Changes to observable promotion to indicators"
+    },
+    {
+      "path": "deployment/breaking-changes/6.2-saml-authentication/",
+      "title": "SAML authentication",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-migration"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "SAML authentication migration"
+    },
+    {
+      "path": "deployment/breaking-changes/5.12-filters/",
+      "title": "New filter API",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-migration"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "New filtering API"
+    },
+    {
+      "path": "usage/getting-started/",
+      "title": "Getting started",
+      "chapters": [
+        {
+          "slug": "00-introduction",
+          "label": "Start here",
+          "anchor": "opencti"
+        },
+        {
+          "slug": "03-first-login",
+          "label": "First login and verification",
+          "anchor": "first-checklist"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Getting started"
+    },
+    {
+      "path": "usage/data-model/",
+      "title": "Data model",
+      "chapters": [
+        {
+          "slug": "00-introduction",
+          "label": "Start here",
+          "anchor": "concepts"
+        },
+        {
+          "slug": "04-data-model",
+          "label": "Data model and STIX",
+          "anchor": "model-objects"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Data model concepts"
+    },
+    {
+      "path": "usage/nested/",
+      "title": "Nested objects",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "Search, PIR and exploration",
+          "anchor": "exploration-nested"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Nested objects"
+    },
+    {
+      "path": "usage/containers/",
+      "title": "Containers",
+      "chapters": [
+        {
+          "slug": "05-first-investigation",
+          "label": "Your first report and graph",
+          "anchor": "first-report"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Knowledge containers"
+    },
+    {
+      "path": "usage/deduplication/",
+      "title": "Deduplication",
+      "chapters": [
+        {
+          "slug": "04-data-model",
+          "label": "Data model and STIX",
+          "anchor": "model-quality"
+        },
+        {
+          "slug": "05-first-investigation",
+          "label": "Your first report and graph",
+          "anchor": "first-review"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Data deduplication"
+    },
+    {
+      "path": "usage/reliability-confidence/",
+      "title": "Reliability and confidence",
+      "chapters": [
+        {
+          "slug": "04-data-model",
+          "label": "Data model and STIX",
+          "anchor": "model-confidence"
+        },
+        {
+          "slug": "12-capstone",
+          "label": "End-to-end capstone",
+          "anchor": "capstone-model"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Reliability and confidence"
+    },
+    {
+      "path": "usage/dates/",
+      "title": "Meaning of dates",
+      "chapters": [
+        {
+          "slug": "04-data-model",
+          "label": "Data model and STIX",
+          "anchor": "model-time"
+        },
+        {
+          "slug": "14-exploration",
+          "label": "Search, PIR and exploration",
+          "anchor": "exploration-dates"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Date semantics"
+    },
+    {
+      "path": "usage/copilot/",
+      "title": "CTI Copilot ✨",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-ai"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "CTI Copilot"
+    },
+    {
+      "path": "usage/overview/",
+      "title": "Overview",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "Search, PIR and exploration",
+          "anchor": "exploration-page"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Knowledge exploration overview"
+    },
+    {
+      "path": "usage/search/",
+      "title": "Search for knowledge",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "Search, PIR and exploration",
+          "anchor": "exploration-search"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Searching knowledge"
+    },
+    {
+      "path": "usage/insights/",
+      "title": "Insights and summaries ✨",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-ai"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Insights and summaries"
+    },
+    {
+      "path": "usage/pir/",
+      "title": "Priority Intelligence Requirements",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "Search, PIR and exploration",
+          "anchor": "exploration-pir"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Priority intelligence requirements (PIR)"
+    },
+    {
+      "path": "usage/exploring-analysis/",
+      "title": "Analysis",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "Search, PIR and exploration",
+          "anchor": "exploration-navigation"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Analysis object types"
+    },
+    {
+      "path": "usage/exploring-cases/",
+      "title": "Cases",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "Search, PIR and exploration",
+          "anchor": "exploration-navigation"
+        },
+        {
+          "slug": "15-dashboards-cases",
+          "label": "Dashboards, cases and notifications",
+          "anchor": "workspace-cases"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Case types"
+    },
+    {
+      "path": "usage/exploring-events/",
+      "title": "Events",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "Search, PIR and exploration",
+          "anchor": "exploration-navigation"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Event types"
+    },
+    {
+      "path": "usage/exploring-observations/",
+      "title": "Observations",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "Search, PIR and exploration",
+          "anchor": "exploration-navigation"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Observables and indicators"
+    },
+    {
+      "path": "usage/exploring-threats/",
+      "title": "Threats",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "Search, PIR and exploration",
+          "anchor": "exploration-navigation"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Threat types"
+    },
+    {
+      "path": "usage/exploring-arsenal/",
+      "title": "Arsenal",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "Search, PIR and exploration",
+          "anchor": "exploration-navigation"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Arsenal types"
+    },
+    {
+      "path": "usage/exploring-techniques/",
+      "title": "Techniques",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "Search, PIR and exploration",
+          "anchor": "exploration-navigation"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Techniques and mitigations"
+    },
+    {
+      "path": "usage/exploring-entities/",
+      "title": "Entities",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "Search, PIR and exploration",
+          "anchor": "exploration-nested"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Identity types"
+    },
+    {
+      "path": "usage/exploring-locations/",
+      "title": "Locations",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "Search, PIR and exploration",
+          "anchor": "exploration-navigation"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Locations"
+    },
+    {
+      "path": "usage/graphs/",
+      "title": "Work with graphs",
+      "chapters": [
+        {
+          "slug": "05-first-investigation",
+          "label": "Your first report and graph",
+          "anchor": "first-review"
+        },
+        {
+          "slug": "07-analysis-workflow",
+          "label": "Investigation and delivery",
+          "anchor": "analysis-pivot"
+        },
+        {
+          "slug": "14-exploration",
+          "label": "Search, PIR and exploration",
+          "anchor": "exploration-graphs"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Graph operations"
+    },
+    {
+      "path": "usage/pivoting/",
+      "title": "Pivot and investigate",
+      "chapters": [
+        {
+          "slug": "07-analysis-workflow",
+          "label": "Investigation and delivery",
+          "anchor": "analysis-pivot"
+        },
+        {
+          "slug": "14-exploration",
+          "label": "Search, PIR and exploration",
+          "anchor": "exploration-graphs"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Pivoting and investigation"
+    },
+    {
+      "path": "usage/import/getting-started/",
+      "title": "Getting started",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-catalog"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Automatic import basics"
+    },
+    {
+      "path": "usage/import/external-connectors/",
+      "title": "Connectors",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-catalog"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "External connectors"
+    },
+    {
+      "path": "usage/import/internal-streams/",
+      "title": "Streams",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-streams"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Live stream import"
+    },
+    {
+      "path": "usage/import/taxii-feed/",
+      "title": "TAXII Feed",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-taxii"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "TAXII pull"
+    },
+    {
+      "path": "usage/import/taxii-push/",
+      "title": "TAXII push",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-taxii"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "TAXII push"
+    },
+    {
+      "path": "usage/import/rss-feed/",
+      "title": "RSS Feed",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-rss"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "RSS Feed"
+    },
+    {
+      "path": "usage/import/csv-feed/",
+      "title": "CSV Feed",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-csv"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "CSV Feed"
+    },
+    {
+      "path": "usage/import/json-feed/",
+      "title": "JSON Feed",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-json"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "JSON Feed"
+    },
+    {
+      "path": "usage/import/advanced-feed-configuration/",
+      "title": "Advanced feed configuration",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-advanced"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Advanced feed settings"
+    },
+    {
+      "path": "usage/import-files/",
+      "title": "Import from files",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-files"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "File import"
+    },
+    {
+      "path": "usage/manual-creation/",
+      "title": "Manual creations",
+      "chapters": [
+        {
+          "slug": "05-first-investigation",
+          "label": "Your first report and graph",
+          "anchor": "first-report"
+        },
+        {
+          "slug": "12-capstone",
+          "label": "End-to-end capstone",
+          "anchor": "capstone-input"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Creating knowledge manually"
+    },
+    {
+      "path": "usage/form-intake/",
+      "title": "Create via form",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-forms"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Creating knowledge through forms"
+    },
+    {
+      "path": "usage/draftWorkspaces/",
+      "title": "Draft workspaces",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-review"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Draft workspaces"
+    },
+    {
+      "path": "usage/workbench/",
+      "title": "Analyst workbench",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-review"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Analyst workbench"
+    },
+    {
+      "path": "usage/inferences/",
+      "title": "Inferences and reasoning",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-reasoning"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Inference and reasoning"
+    },
+    {
+      "path": "usage/enrichment/",
+      "title": "Enrichment connectors",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-enrich-merge"
+        },
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-exclusion-verification"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Enrichment connectors"
+    },
+    {
+      "path": "usage/merging/",
+      "title": "Merge objects",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-enrich-merge"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Merging objects"
+    },
+    {
+      "path": "usage/refine-content/",
+      "title": "Refine content ✨",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-ai"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "AI text improvement"
+    },
+    {
+      "path": "usage/case-management/",
+      "title": "Case management",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "Dashboards, cases and notifications",
+          "anchor": "workspace-cases"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Case management"
+    },
+    {
+      "path": "usage/notifications/",
+      "title": "Notifications and alerting",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "Dashboards, cases and notifications",
+          "anchor": "workspace-notifications"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Notifications and alerts"
+    },
+    {
+      "path": "usage/background-tasks/",
+      "title": "Background tasks",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "Dashboards, cases and notifications",
+          "anchor": "workspace-background"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Background tasks"
+    },
+    {
+      "path": "usage/dashboards/",
+      "title": "Custom dashboards",
+      "chapters": [
+        {
+          "slug": "07-analysis-workflow",
+          "label": "Investigation and delivery",
+          "anchor": "analysis-dashboards"
+        },
+        {
+          "slug": "15-dashboards-cases",
+          "label": "Dashboards, cases and notifications",
+          "anchor": "workspace-dashboard"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Custom dashboards"
+    },
+    {
+      "path": "usage/dashboards-variables/",
+      "title": "Dashboard variables and presets",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "Dashboards, cases and notifications",
+          "anchor": "workspace-variables"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Dashboard variables and defaults"
+    },
+    {
+      "path": "usage/dashboards-share/",
+      "title": "Share custom dashboards",
+      "chapters": [
+        {
+          "slug": "07-analysis-workflow",
+          "label": "Investigation and delivery",
+          "anchor": "analysis-sharing"
+        },
+        {
+          "slug": "15-dashboards-cases",
+          "label": "Dashboards, cases and notifications",
+          "anchor": "workspace-sharing"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Sharing dashboards"
+    },
+    {
+      "path": "usage/widgets/",
+      "title": "Widget creation",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "Dashboards, cases and notifications",
+          "anchor": "workspace-widgets"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Creating widgets"
+    },
+    {
+      "path": "usage/time-series-breakdown/",
+      "title": "Time series breakdown",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "Dashboards, cases and notifications",
+          "anchor": "workspace-widgets"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Time-series categories"
+    },
+    {
+      "path": "usage/tips-widget-creation/",
+      "title": "Tips for widget creation",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "Dashboards, cases and notifications",
+          "anchor": "workspace-widgets"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Widget design tips"
+    },
+    {
+      "path": "usage/custom-views/",
+      "title": "Custom views",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "Dashboards, cases and notifications",
+          "anchor": "workspace-custom-views"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Custom views"
+    },
+    {
+      "path": "usage/draft-workflow/",
+      "title": "Draft workflow",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-workflows"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Draft workflows"
+    },
+    {
+      "path": "usage/workflows/",
+      "title": "Entities workflow",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "Dashboards, cases and notifications",
+          "anchor": "workspace-cases"
+        },
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-workflows"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Entity workflows"
+    },
+    {
+      "path": "usage/indicators-lifecycle/",
+      "title": "Indicators lifecycle",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-indicators"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Indicator lifecycle"
+    },
+    {
+      "path": "usage/playbook-automation/",
+      "title": "Introduction",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-playbook"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Playbook automation concepts"
+    },
+    {
+      "path": "usage/playbook-creation/",
+      "title": "Playbook creation",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-playbook"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Creating playbooks"
+    },
+    {
+      "path": "usage/playbook-components/",
+      "title": "Playbook components",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-components"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Playbook components"
+    },
+    {
+      "path": "usage/security-coverage/",
+      "title": "Security Coverage",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "Dashboards, cases and notifications",
+          "anchor": "workspace-coverage"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Security coverage analysis"
+    },
+    {
+      "path": "usage/dataSanityManager/",
+      "title": "Data consistency",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "Dashboards, cases and notifications",
+          "anchor": "workspace-consistency"
+        },
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-sanity-verified"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Data consistency"
+    },
+    {
+      "path": "usage/delete-restore/",
+      "title": "Delete and restore knowledge",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-lifecycle"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Deleting and restoring knowledge"
+    },
+    {
+      "path": "usage/feeds/",
+      "title": "Native feeds",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-native-feeds"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Native sharing feeds"
+    },
+    {
+      "path": "usage/export/",
+      "title": "Manual export",
+      "chapters": [
+        {
+          "slug": "07-analysis-workflow",
+          "label": "Investigation and delivery",
+          "anchor": "analysis-sharing"
+        },
+        {
+          "slug": "12-capstone",
+          "label": "End-to-end capstone",
+          "anchor": "capstone-delivery"
+        },
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-export-fintel"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Manual export"
+    },
+    {
+      "path": "usage/xtm-hub-news-feed/",
+      "title": "XTM Hub news feed",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "admin-navigation"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "XTM Hub news"
+    },
+    {
+      "path": "administration/introduction/",
+      "title": "Introduction",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "admin-navigation"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Administration basics"
+    },
+    {
+      "path": "administration/enterprise/",
+      "title": "Enterprise edition",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-ai"
+        },
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-edition-lifecycle"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Enterprise Edition"
+    },
+    {
+      "path": "administration/product-life-cycle/",
+      "title": "Product life cycle",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-edition-lifecycle"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Product lifecycle"
+    },
+    {
+      "path": "administration/merging/",
+      "title": "Merging and de-duplication",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-enrich-merge"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Merge and deduplication management"
+    },
+    {
+      "path": "administration/csv-mappers/",
+      "title": "CSV Mappers",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-csv"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "CSV Mapper"
+    },
+    {
+      "path": "administration/json-mappers/",
+      "title": "JSON Mappers",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-json"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "JSON Mapper"
+    },
+    {
+      "path": "administration/ingestion-health/",
+      "title": "Ingestion health",
+      "chapters": [
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-health"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Data ingestion health"
+    },
+    {
+      "path": "administration/parameters/",
+      "title": "Parameters",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-parameters"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Platform parameters"
+    },
+    {
+      "path": "administration/authentication-via-ui/",
+      "title": "Authentication",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-auth"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Authentication configured in the interface"
+    },
+    {
+      "path": "administration/smtp-configuration/",
+      "title": "SMTP configuration",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-auth"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "SMTP settings"
+    },
+    {
+      "path": "administration/cookies/",
+      "title": "Cookies",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-auth"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Cookie settings"
+    },
+    {
+      "path": "administration/policies/",
+      "title": "Policies",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-parameters"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Security policies"
+    },
+    {
+      "path": "administration/users/",
+      "title": "Users and RBAC",
+      "chapters": [
+        {
+          "slug": "09-security",
+          "label": "Security and access control",
+          "anchor": "security-rbac"
+        },
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-identities"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Users and RBAC"
+    },
+    {
+      "path": "administration/users-merge/",
+      "title": "Merging users",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-identities"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Merging users"
+    },
+    {
+      "path": "administration/protect-sensitive-configuration/",
+      "title": "Protect sensitive configuration",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-identities"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Protecting sensitive configuration"
+    },
+    {
+      "path": "administration/segregation/",
+      "title": "Marking restriction",
+      "chapters": [
+        {
+          "slug": "09-security",
+          "label": "Security and access control",
+          "anchor": "security-markings"
+        },
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-segregation"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Marking-based access restrictions"
+    },
+    {
+      "path": "administration/organization-segregation/",
+      "title": "Overview",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-segregation"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Organization segregation overview"
+    },
+    {
+      "path": "administration/Part%201%20-%20Organization-Based%20Segregation%20Concept%2C%20Installation%20%26%20RBAC%20Setup/",
+      "title": "Organization-Based Segregation Concept Installation & RBAC Setup",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-segregation"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Organization segregation setup and RBAC"
+    },
+    {
+      "path": "administration/Part%202%20-%20Customizing%20the%20Platform%20as%20the%20Main%20Organization/",
+      "title": "Customizing the Platform as the Main Organization",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-segregation"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Main-organization platform customization"
+    },
+    {
+      "path": "administration/Part%203%20-%20How%20to%20Share%20Data%20With%20Organizations/",
+      "title": "How to Share Data With Organizations",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-segregation"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Sharing data between organizations"
+    },
+    {
+      "path": "administration/authorized-members/",
+      "title": "Authorized members",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-segregation"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Authorized members"
+    },
+    {
+      "path": "administration/request-access/",
+      "title": "Request access",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-segregation"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Requesting access"
+    },
+    {
+      "path": "administration/dissemination-list/",
+      "title": "Dissemination list",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-mail"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Distribution lists"
+    },
+    {
+      "path": "administration/email-templates/",
+      "title": "Email templates",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-mail"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Email templates"
+    },
+    {
+      "path": "administration/entities/",
+      "title": "Entity types",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-customize"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Entity-type customization"
+    },
+    {
+      "path": "administration/custom-fields/",
+      "title": "Custom fields",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-customize"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Custom fields"
+    },
+    {
+      "path": "administration/reasoning/",
+      "title": "Rules engine",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-reasoning"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Rules engine"
+    },
+    {
+      "path": "administration/notifiers/",
+      "title": "Custom notifiers",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "Dashboards, cases and notifications",
+          "anchor": "workspace-notifier-templates"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Custom notifiers"
+    },
+    {
+      "path": "administration/notifier-samples/",
+      "title": "Notifier samples",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "Dashboards, cases and notifications",
+          "anchor": "workspace-notifier-templates"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Notifier examples"
+    },
+    {
+      "path": "administration/tips-to-create-a-custom-notifier/",
+      "title": "Tips to create notifiers",
+      "chapters": [
+        {
+          "slug": "15-dashboards-cases",
+          "label": "Dashboards, cases and notifications",
+          "anchor": "workspace-notifier-templates"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Notifier design tips"
+    },
+    {
+      "path": "administration/retentions/",
+      "title": "Retention policies",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-lifecycle"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Data retention policies"
+    },
+    {
+      "path": "administration/decay-rules/",
+      "title": "Decay rules",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-indicators"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Indicator decay rules"
+    },
+    {
+      "path": "administration/decay-exclusion-rules/",
+      "title": "Decay exclusion rules",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-exclusions"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Decay exclusion rules"
+    },
+    {
+      "path": "administration/fintel-designs/",
+      "title": "Fintel designs",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-export-fintel"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Fintel visual design"
+    },
+    {
+      "path": "administration/exclusion-lists/",
+      "title": "Exclusion lists",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-exclusions"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Exclusion lists"
+    },
+    {
+      "path": "administration/ontologies/",
+      "title": "Taxonomies",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-customize"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Taxonomy management"
+    },
+    {
+      "path": "administration/audit/overview/",
+      "title": "Overview",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-observe"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Activity audit overview"
+    },
+    {
+      "path": "administration/audit/events/",
+      "title": "Events",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-observe"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Audit events"
+    },
+    {
+      "path": "administration/audit/configuration/",
+      "title": "Configuration",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-observe"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Audit settings"
+    },
+    {
+      "path": "administration/audit/triggers/",
+      "title": "Activity triggers",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-observe"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Activity triggers"
+    },
+    {
+      "path": "administration/file-indexing/",
+      "title": "File indexing",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-observe"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Attachment indexing"
+    },
+    {
+      "path": "administration/support-package/",
+      "title": "Support package",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-observe"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Support packages"
+    },
+    {
+      "path": "administration/hub/",
+      "title": "XTM Hub",
+      "chapters": [
+        {
+          "slug": "18-administration",
+          "label": "Administration and isolation",
+          "anchor": "administration-hub"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "XTM Hub integration"
+    },
+    {
+      "path": "reference/data-model/",
+      "title": "Data model",
+      "chapters": [
+        {
+          "slug": "04-data-model",
+          "label": "Data model and STIX",
+          "anchor": "model-reference-practice"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Data model reference"
+    },
+    {
+      "path": "reference/data-processing/",
+      "title": "Data processing",
+      "chapters": [
+        {
+          "slug": "14-exploration",
+          "label": "Search, PIR and exploration",
+          "anchor": "exploration-events-verified"
+        },
+        {
+          "slug": "16-ingestion-workbench",
+          "label": "Feeds, mappers and drafts",
+          "anchor": "ingestion-processing"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Data processing pipeline"
+    },
+    {
+      "path": "reference/taxonomy/",
+      "title": "Taxonomy",
+      "chapters": [
+        {
+          "slug": "04-data-model",
+          "label": "Data model and STIX",
+          "anchor": "model-reference-practice"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Vocabulary reference"
+    },
+    {
+      "path": "reference/artificial-intelligence/",
+      "title": "Artificial intelligence",
+      "chapters": [
+        {
+          "slug": "17-automation-sharing",
+          "label": "Automation and sharing",
+          "anchor": "automation-ai"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Artificial intelligence reference"
+    },
+    {
+      "path": "reference/api/",
+      "title": "GraphQL API",
+      "chapters": [
+        {
+          "slug": "03-first-login",
+          "label": "First login and verification",
+          "anchor": "first-checklist"
+        },
+        {
+          "slug": "08-api-automation",
+          "label": "API and Python automation",
+          "anchor": "api-purpose"
+        },
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-reference"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "GraphQL API"
+    },
+    {
+      "path": "reference/filters/",
+      "title": "Filters knowledge",
+      "chapters": [
+        {
+          "slug": "08-api-automation",
+          "label": "API and Python automation",
+          "anchor": "api-schema"
+        },
+        {
+          "slug": "14-exploration",
+          "label": "Search, PIR and exploration",
+          "anchor": "exploration-filters"
+        },
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-reference"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Filtering syntax reference"
+    },
+    {
+      "path": "reference/streaming/",
+      "title": "Data Streaming",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-reference"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Data streaming reference"
+    },
+    {
+      "path": "reference/usage-telemetry/",
+      "title": "Usage telemetry",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-health"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Usage telemetry"
+    },
+    {
+      "path": "reference/fips/",
+      "title": "FIPS 140-3 installation",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-fips"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "FIPS 140-3 deployment"
+    },
+    {
+      "path": "development/environment_ubuntu/",
+      "title": "Ubuntu",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-development"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Ubuntu development environment"
+    },
+    {
+      "path": "development/environment_windows/",
+      "title": "Windows",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-development"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Windows development environment"
+    },
+    {
+      "path": "development/platform/",
+      "title": "Platform",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-reference"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Platform development"
+    },
+    {
+      "path": "development/python/",
+      "title": "Python library",
+      "chapters": [
+        {
+          "slug": "08-api-automation",
+          "label": "API and Python automation",
+          "anchor": "api-python"
+        },
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-reference"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Python library"
+    },
+    {
+      "path": "development/connectors/",
+      "title": "Connectors",
+      "chapters": [
+        {
+          "slug": "06-connectors",
+          "label": "Connectors and data imports",
+          "anchor": "connector-purpose"
+        },
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-reference"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Connector development"
+    },
+    {
+      "path": "development/integration-manager/",
+      "title": "Integration Manager",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-development"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "Integration Manager development"
+    },
+    {
+      "path": "development/api-usage/",
+      "title": "Playground",
+      "chapters": [
+        {
+          "slug": "19-advanced-platform",
+          "label": "Advanced deployment and development",
+          "anchor": "advanced-development"
+        }
+      ],
+      "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
+      "label": "GraphQL Playground"
+    }
+  ],
+  "language": "en"
+}

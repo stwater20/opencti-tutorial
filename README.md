@@ -1,8 +1,10 @@
-# OpenCTI 繁體中文實戰手冊
+# OpenCTI 實戰手冊 · Hands-on Handbook
 
-由 [SecTools.tw](https://sectools.tw/?utm_source=opencti-tutorial&utm_medium=referral&utm_campaign=opencti-handbook&utm_content=readme) 維護的繁體中文原創教學網站。
+由 [SecTools.tw](https://sectools.tw/?utm_source=opencti-tutorial&utm_medium=referral&utm_campaign=opencti-handbook&utm_content=readme) 維護的繁體中文原創教學網站，提供完整英文版。
 
 **正式網站：[octi-zh.sectools.tw](https://octi-zh.sectools.tw/)**
+
+**English edition: [OpenCTI Hands-on Handbook](https://octi-zh.sectools.tw/en/)** · Original code: [MIT](LICENSE) · Original prose: [CC BY 4.0](CONTENT-LICENSE.md) · [Scope and third-party exclusions](LICENSING.md)
 
 以完整可閱讀的章節，串起情資觀念、Docker 部署、資料模型、分析、Connector、GraphQL、安全、維運及驗證。網站採淺藍玻璃視覺，正文保留清楚對比，實驗紀錄使用可搜尋的 terminal 文字。
 
@@ -56,6 +58,14 @@ v1.8.0 在全站右上角加入「GitHub 給星」連結，另開本手冊儲存
 
 網站是純靜態 HTML/CSS/JavaScript，建置只需 Python 標準庫，無 npm 套件或外部字型依賴。
 
+v1.9.0 起提供完整英文版於 [`/en/`](https://octi-zh.sectools.tw/en/)。中文來源位於 `content/`，英文全文位於 `content/en/`；兩者保留相同章節 slug、區段 ID 與實測證據。更新教學時需同步兩種語言，英文頁面不是摘要或即時第三方翻譯。英文保留可執行指令、原始終端機輸出及固定實驗資料名稱；非執行圖解與工作單另作英文翻譯。
+
+`scripts/build_en.py` 產生英文頁面與搜尋索引；`scripts/english_ui.py` 翻譯共用介面，`scripts/i18n-js.json` 在建置時產生英文互動程式。請修改來源後重建，不直接修改 `en/` 的產出。兩種語言使用相同瀏覽器進度 key 與備份格式，切換語言不重設成就；沒有語言追蹤 Cookie 或自動轉址。
+
+雙語檢查：`python3 scripts/check-bilingual.py`，涵蓋完整章節結構、25 組語言對照、canonical／hreflang、50 個 sitemap 頁面與英文控制文字。`python3 scripts/check.py` 會檢查兩種語言的連結、錨點、版本及截圖雜湊。策劃署名僅放在頁尾，不作為 OpenCTI 官方作者或背書。
+
+`node scripts/check-language-progress.cjs` 驗證兩種語言共用進度及備份互通。英文官方對照下載位於 `en/assets/coverage.json`，由相同 159 項來源與 `scripts/english-coverage.json` 產生。2026-12-02 的實際桌面／手機、語言切換、搜尋、截圖、備份與政策頁驗收見 [verification/bilingual-ui.txt](verification/bilingual-ui.txt)；翻譯不算新的 Docker 實測。
+
 ```sh
 python3 scripts/build.py
 python3 scripts/check.py
@@ -95,3 +105,9 @@ UTM 只提供歸因標記；由 sectools.tw 的分析系統接收。本站沒有
 每頁提供維護宣言與官方入口：[OpenCTI 官方網站](https://filigran.io/products/opencti)、[官方文件](https://docs.opencti.io/)、[官方 GitHub](https://github.com/OpenCTI-Platform/opencti)。
 
 本網站是獨立教學資源，非 OpenCTI 或 Filigran 官方網站。相關商標屬各自權利人。
+
+## 授權與網站政策
+
+原創網站程式與可執行範例採 [MIT License](LICENSE)；原創文章、英文翻譯、圖說與原創解說圖採 [CC BY 4.0](CONTENT-LICENSE.md)，允許依條款商用，須適當署名、連結來源與授權，並標示改作。兩者適用範圍見 [LICENSING.md](LICENSING.md)。OpenCTI 軟體、第三方介面元素與商標、來源情資、引用內容及重現證據不由本站重新授權。
+
+[隱私權政策](https://octi-zh.sectools.tw/privacy.html)與[使用／授權聲明](https://octi-zh.sectools.tw/terms.html)亦有英文版本。網站程式不會上傳學習進度或備份、不內建廣告追蹤；GitHub Pages／Cloudflare 仍可能處理連線日誌或使用安全防護 Cookies，不能把本機儲存誤解為所有供應商完全不蒐集資料。

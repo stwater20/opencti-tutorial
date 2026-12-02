@@ -1,0 +1,65 @@
+<section id="analysis-start" class="article-section">
+<div class="section-kicker">Take information all the way to a decision</div>
+<h2>An OpenCTI analysis workflow: ATT&amp;CK mapping, investigation, and sharing results.</h2>
+<p>The data has arrived and the relationships are connected. What comes next? This chapter turns a report into something useful for a SOC, incident response team, or manager: define an analytical question, follow evidence through the graph, compare behavior with ATT&amp;CK, and deliver a summary with limitations and next steps. The goal is to make clear which decision the analysis can support.</p>
+<p>Feature descriptions have been checked against official documentation. The SecTools Lab scenario, investigation notes, and delivery templates below are original teaching material, not real threat incidents or observed platform output. Advanced charting, sharing, and reporting capabilities may depend on version, license, and permissions; check your environment first.</p>
+</section>
+<section id="analysis-question" class="article-section">
+<h2>Write the question first so you know when to stop.</h2>
+<p>‘Research Demo Intrusion Set’ can quickly become unbounded. Narrow it to: ‘Which relationships does this teaching report support, and what else would we need before handing its domain to the SOC for investigation?’ Then each graph expansion can be judged by whether it helps answer that question.</p>
+<div class="terminal"><div class="terminal-title">Analysis worksheet · Copy into your notes; not command output</div><pre><code>Question: does login.example have enough context to warrant SOC investigation?
+Data scope: the SecTools Lab teaching report and its included objects
+Known: the report records the domain; no real connection evidence exists
+Missing: observation time, source credibility, and a specific relationship to activity
+Stop condition: propose an evidence-based next step and list remaining unknowns
+Audience: the on-call analyst in the teaching scenario</code></pre></div>
+<p>The worksheet also helps avoid confusing more information with progress toward an answer. Ten articles repeating one another may still represent only one original source. Record whether each new item is an independent observation, a quotation or retelling, or an analytical inference.</p>
+</section>
+<section id="analysis-pivot" class="article-section">
+<h2>Follow relationships one justified expansion at a time.</h2>
+<p>An OpenCTI Investigation can begin with a few objects and gradually expand adjacent relationships. Entry points and toolbars vary by version. Begin with objects directly relevant to the question, then inspect their connections instead of placing the entire knowledge base on the canvas. <a href="https://docs.opencti.io/latest/usage/pivoting/">Official investigation and pivot guidance</a></p>
+<ol class="steps"><li><h3>Start from the report</h3><p>Confirm the report and publication date for this analysis, read its description, and identify the objects it actually includes. Co-occurrence establishes shared report context, not an automatic factual relationship between every pair of objects.</p></li><li><h3>Open the object under investigation</h3><p>Inspect login.example&#x27;s sources, description, and related analysis. If another domain entry has the same value, determine whether it is the same object and what each source claims.</p></li><li><h3>Inspect one layer of relationships</h3><p>Check source, target, type, time, and description for each relationship. Preserve an inference&#x27;s status as an inference; its appearance on screen does not make it a direct observation.</p></li><li><h3>Record supporting and contradictory evidence</h3><p>If the only source is the teaching report itself, conclude that no additional evidence is available. Similar names, a common service provider, or a shared ATT&amp;CK technique are not sufficient on their own to attribute activity to the same attacker.</p></li></ol>
+<p>Use the graph for connections and the list for fields. If the view becomes crowded, return to the question and reduce the scope. A more attractive layout does not add evidence. <a href="https://docs.opencti.io/latest/usage/graphs/">Official graph documentation</a></p>
+</section>
+<section id="analysis-attack" class="article-section">
+<h2>ATT&amp;CK mapping: describe behavior before choosing a technique ID.</h2>
+<p>Do not select every phishing-related technique merely because a report says ‘phishing.’ First describe the behavior actually stated by the source, then compare it with MITRE&#x27;s definitions. If a source explicitly describes malicious email attachments used to attempt initial access, examine T1566.001 Spearphishing Attachment. If it describes enticing someone to click a link, examine T1566.002 separately rather than treating attachments and links as equivalent.<a href="https://attack.mitre.org/techniques/T1566/001/">MITRE T1566.001</a>, <a href="https://attack.mitre.org/techniques/T1566/002/">MITRE T1566.002</a></p>
+<p>The current SecTools Lab scenario does not describe email attachments, links, or execution behavior, so it cannot support those specific mappings. Although the title says ‘phishing,’ that alone is insufficient for a sub-technique assignment. This deliberate gap is an exercise in respecting evidence boundaries. To extend the exercise, add a passage clearly labeled ‘additional teaching assumption’ and explain why it supports your chosen technique.</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>What to record</th></tr></thead><tbody><tr><td>Original behavior</td><td>Describe what the source actually says in one sentence, without inserting a technique name first.</td></tr><tr><td>Candidate mapping</td><td>Technique ID, name, and the ATT&amp;CK version or access date used.</td></tr><tr><td>Supporting rationale</td><td>Which passage matches the definition and whether a more precise sub-technique applies.</td></tr><tr><td>Limitations</td><td>Missing evidence and behavior that has not been observed.</td></tr><tr><td>Defensive question</td><td>Whether your environment has the data sources needed to check that behavior.</td></tr></tbody></table></div>
+<p>ATT&amp;CK offers a shared language, but tagging a technique does not establish detection coverage. Data collection, rule quality, testing, and response processes lie between ‘this report mentions a technique’ and ‘we can detect it.’</p>
+</section>
+<section id="analysis-delivery" class="article-section">
+<h2>An analysis people will read starts with the conclusion.</h2>
+<p>An on-call colleague rarely has time to study a whole graph first. Put the main finding in the opening paragraph, then explain evidence, limitations, and next steps. Adapt the template below for your own notes, replacing its fictional content with real, verifiable information.</p>
+<div class="terminal"><div class="terminal-title">SecTools Lab analysis handover example</div><pre><code>Conclusion: login.example appears only in the teaching report; this does not establish maliciousness.
+
+Evidence:
+- The report records the domain but provides no real connection or sample evidence.
+- Demo Intrusion Set uses Demo Malware is an assumption defined by the teaching material.
+
+Limitations:
+- Domain purpose, activity time, and real-world impact are unconfirmed.
+- There is insufficient behavioral detail to map a specific ATT&amp;CK sub-technique.
+
+Next steps:
+- In a real case, ask the source for observation times and supporting material.
+- Plan internal log queries only with authorization and sufficient context.
+
+Sharing scope: public fictional teaching material; not a real threat advisory.</code></pre></div>
+<p>A useful handover also identifies an owner, update date, and review trigger. ‘Reassess when new observation records arrive’ is more actionable than ‘continue monitoring.’ Clearly identifying an evidence gap is a legitimate result; analysis does not always need to end in blocking or a major incident declaration.</p>
+</section>
+<section id="analysis-dashboards" class="article-section">
+<h2>Make dashboards answer questions instead of merely displaying counts.</h2>
+<p>OpenCTI custom dashboards combine widgets and time ranges. State the question a chart should answer before selecting its data and presentation. <a href="https://docs.opencti.io/latest/usage/dashboards/">Official custom dashboard documentation</a></p>
+<p>Start with three simple views: recent reports needing human review, teaching records missing source descriptions, and analysis items awaiting evidence. If widget filters cannot express the necessary fields, use a manual list rather than changing the question to fit a chart. Label each chart&#x27;s population, time field, filters, and update time.</p>
+<p>Distinguish reports imported this week from activity occurring this week. Different sources may cite the same report, and connector schedules affect data volume. Treating an import spike as an increase in threats can mislead decision-makers.</p>
+</section>
+<section id="analysis-sharing" class="article-section">
+<h2>Before sharing, check what the recipient will actually receive.</h2>
+<p>Before export, verify the format, object scope, and marking restrictions. OpenCTI distinguishes the maximum marking of included content from the marking applied to the exported file itself. Formats and capabilities depend on the environment, and Fintel templates require an advanced license. <a href="https://docs.opencti.io/latest/usage/export/">Official manual export guidance</a></p>
+<p>For this exercise, export only fictional SecTools Lab data. Open the file and check that the intended objects and relationships are present, authorship and descriptions are sufficient, and no unrelated case data is included. An export success notification does not complete the content review.</p>
+<p>Public dashboards are a different sharing mechanism. The official documentation describes a point-in-time snapshot that people outside the platform can view. Do not assume a public link is restricted to internal accounts. <a href="https://docs.opencti.io/latest/usage/dashboards-share/">Official public dashboard guidance</a>. For internal collaboration, meet the requirement with appropriate access controls before considering public publication.</p>
+<p>The chapter&#x27;s deliverables are an analytical summary with a question, evidence, caveats, and next steps, plus an inspected sharing artifact. At this point, organizing data has become work that supports a judgment.</p>
+<aside class="inline-promo"><div><h3>Turn security reading into analysis practice.</h3><p>Explore incident and tool articles at SecTools.tw. As you read, ask: ‘What evidence supports this conclusion, and what does it mean for my environment?’</p><a href="https://sectools.tw/tools?utm_source=opencti-tutorial&amp;utm_medium=referral&amp;utm_campaign=opencti-handbook&amp;utm_content=chapter-analysis-workflow">Continue exploring SecTools.tw</a></div></aside>
+</section>
+<section id="analysis-source-to-platform" class="article-section"><h2>Use external knowledge as verifiable context, not a source of new assumptions.</h2><p>Further reading can clarify behavioral definitions, but it cannot add missing evidence to the original incident. MITRE can help explain phishing techniques in this exercise; it cannot establish the purpose of login.example. Record those two questions separately.</p><p><a href="https://attack.mitre.org/resources/attack-data-and-tools/">MITRE&#x27;s ATT&amp;CK Data &amp; Tools</a> page covers STIX datasets, TAXII interfaces, Navigator, and related tools. Before importing a common technique dataset into OpenCTI, record its version and source, then sample one technique&#x27;s ID, description, and references. If you also use Navigator to show coverage, explain whether colors mean ‘data available,’ ‘detection implemented,’ or ‘effectiveness validated.’ Do not leave readers to guess.</p><ol><li>Extract a passage describing specific behavior from an article or report you are allowed to use, retaining its original link and date.</li><li>Compare the behavior with the official technique definition and record both matches and mismatches.</li><li>Back in OpenCTI, link external references to the sources supporting the judgment. Preserve any restrictions on sharing the original article.</li><li>Deliver supported conclusions together with missing evidence so the next analyst can decide whether to investigate further.</li></ol><p>To practice this workflow, choose a question from <a href="https://sectools.tw/tools?utm_source=opencti-tutorial&amp;utm_medium=referral&amp;utm_campaign=opencti-handbook&amp;utm_content=source-practice">a security article at SecTools.tw</a> and cross-check it against primary sources. The outcome is not merely a longer list of links, but a clearer explanation of where each conclusion comes from.</p></section>

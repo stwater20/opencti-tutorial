@@ -30,6 +30,20 @@ a { text-decoration-thickness: 1px; }
   backdrop-filter: blur(24px) saturate(165%);
 }
 .brand { letter-spacing: -.5px; }
+.header-identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.language-switch { font-size: .8125rem; font-weight: 600; text-decoration: none; padding: 8px 6px; color: #49657a; white-space: nowrap; border-bottom: 1px solid #c6dbe8; }
+.language-switch:hover { color: #00648f; border-color: #00648f; }
+.site-footer .planning-credit { font-size: .8125rem; font-weight: 400; color: #536b7c; margin: 12px 0; }
+.planning-credit a { text-decoration: underline; text-decoration-color: #b2c5d2; text-underline-offset: 3px; }
+.policy-layout { display: block; max-width: 940px; padding-bottom: 56px; }
+.policy-layout section { margin-bottom: 36px; }
+html[lang="en"] .section-kicker { letter-spacing: .07em; }
+html[lang="en"] h1 { letter-spacing: -.035em; }
+html[lang="en"] .hero h1 { font-size: clamp(2.25rem,3.6vw,3.75rem); }
+html[lang="en"] .hero-meta { flex-wrap: wrap; }
+html[lang="en"] .chapter-card h3 { line-height: 1.4; }
+html[lang="en"] .sidebar nav a { gap: 7px; }
+@media (max-width:1250px) { .header-identity .brand-sub { display: none; } }
 .brand-icon { background: linear-gradient(140deg,#0086ae,#005c8a); color: #fff; box-shadow: 0 4px 11px #00618b20, 0 1px 0 #ffffff66 inset; border: 1px solid #ffffffaa; border-radius: 10px; }
 .brand-sub { color: #5f7385; font-size: .875rem; }
 .header-nav { font-size: .875rem; gap: 22px; }
@@ -276,6 +290,7 @@ dialog input { border-color: #bdd8e8; border-radius: 8px; font-size: 1rem; paddi
   :root { --header: 116px; scroll-padding-top: 132px; }
   .header { flex-wrap: wrap; align-content: center; row-gap: 5px; }
   .header .brand { margin-right: auto; }
+  .header .header-identity { margin-right: auto; gap: 10px; }
   .header .menu-toggle { min-height: 36px; }
   .header .header-nav { order: 3; width: 100%; margin-left: 0; justify-content: flex-end; gap: 12px; }
   .header-nav .github-star { min-height: 40px; padding: 8px 10px; font-size: .8125rem; }

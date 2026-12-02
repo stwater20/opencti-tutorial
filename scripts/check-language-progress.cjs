@@ -1,0 +1,18 @@
+'use strict';
+const assert = require('node:assert/strict');
+const zh = require('../assets/achievements.js');
+const en = require('../en/assets/achievements.js');
+const ids = require('../content/chapters.json').map(c => c.slug);
+assert.equal(en.KEY, zh.KEY, 'Language editions must share browser progress');
+const first = zh.setMembership(zh.empty(), 'read', ids[0], true, ids);
+const practice = en.setMembership(first, 'practice', 'sources', true, ids);
+assert.deepEqual(zh.derive(practice, ids).badges, ['first', 'sources']);
+const englishBackup = en.backupJSON(practice, ids, new Date('2026-12-02T00:00:00Z'));
+assert.deepEqual(zh.parseBackup(englishBackup, ids).state, practice);
+assert.deepEqual(en.parseBackup(zh.backupJSON(practice, ids), ids).state, practice);
+const revoked = en.setMembership(practice, 'read', ids[0], false, ids);
+assert.equal(zh.derive(revoked, ids).read, 0);
+assert.deepEqual(zh.derive(revoked, ids).badges, ['sources']);
+assert.throws(() => en.parseBackup('{invalid', ids), /Could not read JSON/);
+assert.throws(() => zh.parseBackup('{invalid', ids), /JSON/);
+console.log('PASS language progress: shared key, bilingual completion/revoke and bidirectional backup compatibility');

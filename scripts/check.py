@@ -15,7 +15,7 @@ class Page(HTMLParser):
         if tag=='link' and a.get('rel')=='canonical':self.canonical.append(a.get('href'))
         for key in ('href','src'):
             if a.get(key):self.links.append(a[key])
-files=[ROOT/'index.html',*(ROOT/'chapters').glob('*.html')]
+files=[ROOT/'index.html',ROOT/'privacy.html',ROOT/'terms.html',*(ROOT/'chapters').glob('*.html'),*(ROOT/'en').glob('*.html'),*(ROOT/'en/chapters').glob('*.html')]
 parsed={}
 for p in files:
     x=Page();x.feed(p.read_text());parsed[p.resolve()]=x
@@ -23,7 +23,7 @@ for p in files:
     assert x.title and x.description,(p,'metadata')
     assert len(x.ids)==len(set(x.ids)),(p,'duplicate IDs')
     assert len(x.canonical)==1 and x.canonical[0].startswith('https://octi-zh.sectools.tw/'),(p,'canonical')
-    s=p.read_text();assert '由 <a' in s and '維護' in s and 'https://filigran.io/products/opencti' in s,(p,'footer')
+    s=p.read_text();assert ('由 <a' in s or 'Maintained by <a' in s) and 'https://filigran.io/products/opencti' in s,(p,'footer')
     assert (ROOT/'VERSION').read_text().strip() in s,(p,'version')
 for p,x in parsed.items():
     for link in x.links:
@@ -51,6 +51,6 @@ for item in coverage['pages']:
 env=ROOT/'lab/.env'
 if env.exists():
     secrets=[line.split('=',1)[1] for line in env.read_text().splitlines() if '=' in line and any(k in line.split('=',1)[0] for k in ('PASSWORD','TOKEN','KEY'))]
-    for p in [*files,*(ROOT/'content').glob('*.html'),*(ROOT/'verification').glob('*'),*(ROOT/'lab').rglob('*.py'),ROOT/'assets/search-index.json']:
+    for p in [*files,*(ROOT/'content').rglob('*.html'),*(ROOT/'verification').glob('*'),*(ROOT/'lab').rglob('*.py'),ROOT/'assets/search-index.json',ROOT/'en/assets/search-index.json']:
         for secret in secrets:assert secret not in p.read_text(),(p,'secret detected')
 print(f'PASS: {len(files)} pages; local links, anchors, unique IDs, metadata, versions, footer and secret checks')
