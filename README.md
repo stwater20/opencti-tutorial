@@ -44,9 +44,15 @@
 
 學習紀錄只使用目前來源的 `localStorage`（`sectools.opencti.learning.v1`），不需帳號、不會上傳或跨裝置同步。清除網站資料會清除進度；「重設學習進度」只刪除此 key。儲存受限時以頁面暫存並顯示提醒。純狀態檢查：`node scripts/check-achievements.cjs`。
 
-`node scripts/check-achievements-browser.cjs` 以 Node VM 和模擬 DOM／儲存環境驗證跨分頁操作意圖、重載、故障及重設隔離。v1.7.0 的程式測試與靜態設計審查已通過；本次瀏覽器工具不可用，尚未完成真實桌機／手機畫面、鍵盤與原生對話框驗收，不能將 VM 檢查視為實際瀏覽器測試。
+`node scripts/check-achievements-browser.cjs` 以 Node VM 和模擬 DOM／儲存環境驗證跨分頁操作意圖、重載、故障及重設隔離。v1.7.0 發布時程式測試與靜態設計審查已通過，但當時瀏覽器工具不可用，未完成真實桌機／手機畫面、鍵盤與原生對話框驗收；後續驗收紀錄見下方，不能將 VM 檢查視為實際瀏覽器測試。
+
+v1.8.0 加入首頁章節進度清單（全部／未讀／已讀）、側欄及目錄已讀標記、JSON 備份下載與確認後合併。匯入上限 64 KiB，格式與版本不符時不寫入；未知項目列出略過數量。確認時重新讀取現有紀錄，合併只新增完成項目，不用備份的未讀狀態撤銷目前進度。檔案只在瀏覽器處理，不會上傳。備份格式檢查：`node scripts/check-learning-backup.cjs`。
+
+2026-12-02 已補做真實瀏覽器驗收：桌機 1280×720、手機 390×844；完成已讀重載、跨分頁同步、下載後重新選檔、取消／合併／重複匯入、篩選及重設。過程與範圍見 [verification/learning-ui.txt](verification/learning-ui.txt)。儲存故障、錯誤格式等反例另由 Node VM 測試覆蓋，不宣稱已測所有瀏覽器或裝置。
 
 ## 編輯與建置
+
+v1.8.0 在全站右上角加入「GitHub 給星」連結，另開本手冊儲存庫，由讀者自行加星。手機使用雙列導覽，保留搜尋、SecTools.tw 與目錄；新增驗收 320px 窄螢幕。CSS 與 JavaScript 加上手冊版本參數，避免改版後沿用舊資源快取。
 
 網站是純靜態 HTML/CSS/JavaScript，建置只需 Python 標準庫，無 npm 套件或外部字型依賴。
 

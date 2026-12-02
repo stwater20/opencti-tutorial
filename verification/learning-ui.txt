@@ -1,0 +1,37 @@
+OpenCTI handbook v1.8.0 learning progress verification
+Date: 2026-12-02 (Asia/Taipei)
+Environment: local static build at http://127.0.0.1:4174, in-app browser
+UI actions performed through CUA; no injected localStorage or synthetic UI events.
+
+PASS initial state: 0/22 read, 0/6 badges; no automatic read completion.
+PASS read-only filter initially shows a descriptive empty state.
+PASS chapter-list link reaches chapter 00 completion section.
+PASS manual chapter 00 completion: first badge, read=1, persisted after reload.
+PASS chapter sidebar read markers reflect the same state; catalogue markers additionally covered by static/VM checks.
+PASS Docker self-assessment: badges=2, no OpenCTI API or certification claim.
+PASS export downloads opencti-learning-progress.json through the browser.
+PASS remove Docker self-assessment, add source self-assessment, then select exported file.
+PASS preview: adds 0 read chapters and 1 practice item; no data applied yet.
+PASS cancel receives initial focus; Tab reaches confirm; Escape closes and returns to file input.
+PASS cancel keeps original learning state.
+PASS select the same backup again, confirm merge: Docker restored, source self-assessment retained.
+PASS badges=3 after merge and after reload.
+PASS repeated import: no new progress; no duplicate badges or counts.
+PASS second tab marks chapter 01; original home updates to read=2 through storage event.
+PASS read filter shows exactly 2/22 chapters and matching sidebar marks.
+PASS desktop 1280x720: overview and backup controls visually inspected.
+PASS mobile 390x844: chapter rows, filters, backup input and reset dialog visually inspected.
+PASS mobile document scrollWidth=375 <= viewport innerWidth=390; no page-wide horizontal overflow.
+PASS reset dialog focuses cancel; Escape retains read=2.
+PASS confirmed reset returns read=0 and badges=0; only newly created QA learning state cleared.
+PASS browser error log empty during tested workflow.
+PASS temporary viewport override reset after testing.
+PASS added GitHub link: correct repository URL, separate tab, descriptive accessible name.
+PASS final header at 320x844, 390x844 and 1280x720: all labels visible; no horizontal overflow.
+PASS mobile menu opens below the 116px two-row header, then closes normally.
+PASS versioned CSS/JS URLs load updated styles after reload instead of cached prior assets.
+
+Separate programmatic coverage: pure-state tests, backup parser/merge tests,
+and browser-branch Node VM tests cover invalid files, storage failures, stale-tab
+intent and isolated reset. VM checks are not real-browser layout tests.
+Limits: one browser engine and two viewport sizes; no claim of universal browser compatibility.

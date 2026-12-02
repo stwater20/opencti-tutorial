@@ -44,6 +44,46 @@
 .learning-hub :focus-visible,.chapter-completion :focus-visible,.sidebar-learning:focus-visible{outline:3px solid #0086b3;outline-offset:4px}
 .learning-hub button:disabled,.chapter-completion button:disabled{opacity:.6;cursor:not-allowed}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.learning-chapters{margin:24px 0;padding:0;border:1px solid #c8dde8;border-radius:14px;background:#ffffffb8;overflow:visible}
+.learning-chapters>summary{min-height:56px;padding:16px 20px;color:#23495f;font-size:1rem;line-height:1.6;gap:12px}
+.learning-chapters>summary::after{color:#006b90;flex:0 0 auto}
+.progress-summary-hint{margin-left:auto;font-size:.8125rem;font-weight:400;color:#4d6c7e}
+.learning-chapters[open] .progress-summary-hint{display:none}
+.learning-chapters .progress-intro{margin:0;padding:4px 20px 14px;font-size:.9375rem;line-height:1.9;color:#496a7b}
+.progress-filters{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px}
+.progress-filters button{font:inherit;font-size:.875rem;line-height:1.5;min-height:44px;padding:9px 13px;border:1px solid #adcbdc;border-radius:9px;background:#fff;color:#365d74;cursor:pointer}
+.progress-filters button[aria-pressed="true"]{background:#e0f1f9;border-color:#3386a7;color:#005a7d;font-weight:700;box-shadow:inset 0 0 0 1px #3386a7}
+.progress-filters [data-filter-count]{margin-left:4px;font-variant-numeric:tabular-nums}
+#progress-filter-status{margin:12px 20px;font-size:.875rem!important}
+.progress-chapter-list{list-style:none;margin:0;padding:0 20px 8px}
+.progress-chapter-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;border-top:1px solid #dae7ee;padding:10px 0;margin:0}
+.progress-chapter-title{display:flex;gap:10px;align-items:baseline;min-width:0;color:#205b7a;font-size:.9375rem;line-height:1.8;text-decoration:none;padding:7px 0;overflow-wrap:anywhere}
+.progress-chapter-title:hover{text-decoration:underline}
+.progress-chapter-number{color:#638093;font-size:.8125rem;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.progress-chapter-state{font-size:.8125rem;line-height:1.6;color:#526c7a;background:#edf3f7;border-radius:6px;padding:4px 8px;white-space:nowrap}
+.chapter-is-read .progress-chapter-state{color:#005d7c;background:#dceff6}
+.progress-chapter-end{display:inline-flex;align-items:center;min-height:44px;color:#00668b;font-size:.875rem;line-height:1.7;text-underline-offset:4px}
+.learning-chapters .progress-empty{padding:4px 20px 20px;margin:0;font-size:.9375rem;color:#496a7b;line-height:1.9}
+.learning-hub [hidden],.chapter-read-marker[hidden]{display:none!important}
+.chapter-read-marker{display:inline-block;flex:0 0 auto;margin-left:6px;padding:2px 5px;border-radius:5px;background:#e1f1f7;color:#00617f;font-size:.75rem;line-height:1.6;font-weight:600;white-space:nowrap}
+.learning-backup{margin-top:24px;padding:24px;border:1px solid #c9dde8;border-radius:18px;background:#ffffffaf}
+.learning-backup h3{font-size:1.15rem;line-height:1.6;color:#23495f;margin:0 0 10px}
+.learning-backup>p{font-size:.9375rem;line-height:1.9;color:#496a7b;margin:10px 0 20px}
+.backup-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}
+.backup-controls>div{min-width:0}
+.backup-controls p{font-size:.8125rem;line-height:1.9;color:#4d6c7e;margin:10px 0 0}
+.backup-export .button{white-space:normal;min-height:44px}
+.backup-import label{display:block;font-size:.875rem;line-height:1.7;font-weight:650;color:#2e566d;margin-bottom:10px}
+#import-learning-file{display:block;max-width:100%;width:100%;min-width:0;font-size:.875rem;color:#365d74;line-height:1.6;padding:8px;border:1px solid #adcbdc;border-radius:9px;background:#fff}
+#import-learning-file::file-selector-button{font:inherit;min-height:44px;margin-right:8px;padding:9px 10px;border:1px solid #adcbdc;border-radius:6px;background:#edf6fb;color:#245976;cursor:pointer}
+#import-learning-file:disabled{opacity:.6;cursor:not-allowed}
+#backup-feedback{margin-bottom:0;overflow-wrap:anywhere}
+#import-learning-dialog{max-width:520px;width:calc(100% - 32px);padding:28px;border:1px solid #bdd8e6;border-radius:20px;background:#f8fcff;color:#24475c;box-shadow:0 20px 70px #153a5c38}
+#import-learning-dialog::backdrop{background:#12354a70;backdrop-filter:blur(4px)}
+#import-learning-dialog h2{font-size:1.4rem;margin:0 0 16px;line-height:1.6}
+#import-learning-dialog p{font-size:1rem;line-height:1.9;overflow-wrap:anywhere}
+#import-learning-summary{padding:14px 16px;border:1px solid #c8e0ec;border-radius:10px;background:#eaf5fb;white-space:pre-line}
+@media(max-width:720px){.learning-chapters>summary{padding:15px 14px;flex-wrap:wrap}.progress-summary-hint{font-size:.75rem}.learning-chapters .progress-intro{padding:4px 14px 14px}.progress-filters{padding:0 14px;gap:6px}.progress-filters button{padding:9px 10px}#progress-filter-status{margin:12px 14px}.progress-chapter-list{padding:0 14px 8px}.progress-chapter-row{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 0}.progress-chapter-title{grid-column:1/-1;font-size:1rem}.progress-chapter-state{justify-self:start}.progress-chapter-end{justify-self:end}.learning-chapters .progress-empty{padding:4px 14px 20px}.learning-backup{padding:20px 14px}.backup-controls{grid-template-columns:minmax(0,1fr);gap:20px}.backup-import{padding-top:20px;border-top:1px solid #d6e5ee}#import-learning-dialog{padding:22px 18px}#import-learning-dialog .learning-actions{align-items:stretch}#import-learning-dialog .learning-actions button{flex:1 1 160px}}
 @media(max-width:1100px){.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-hub{padding:28px}}
 @media(max-width:720px){.learning-hub{width:calc(100% - 32px);margin:32px auto;padding:22px 16px;border-radius:18px}.learning-summary{grid-template-columns:1fr;gap:22px;padding:20px}.learning-next{border-left:0;border-top:1px solid #d8e5ed;padding:18px 0 0}.achievement-grid{gap:10px}.achievement-card{padding:16px 12px}.achievement-card h3{font-size:1rem}.achievement-kind{font-size:.8125rem}.achievement-card p{font-size:.875rem}.practice-panel{padding:18px 14px}.practice-row{display:block}.practice-row>a{display:inline-block;padding:4px 0 8px 32px}.learning-privacy{display:block}.chapter-completion{padding:22px 18px}.learning-actions{gap:14px}.learning-actions button{font-size:.9rem}.learning-feedback{min-height:0}}
 @media print{.learning-hub,.chapter-completion,.sidebar-learning{display:none!important}}
