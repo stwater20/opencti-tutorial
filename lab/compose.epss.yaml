@@ -1,0 +1,18 @@
+# Manual public-data enrichment in the existing local lab only.
+# Read EPSS.md first. No external API key is required.
+services:
+  connector-first-epss:
+    image: opencti/connector-first-epss:${OPENCTI_VERSION:?Run init-env.py}
+    environment:
+      OPENCTI_URL: http://opencti:8080
+      OPENCTI_TOKEN: ${OPENCTI_ADMIN_TOKEN:?Run init-env.py}
+      CONNECTOR_ID: 2eaa6492-cf22-4244-a7fc-c08045c26eb5
+      CONNECTOR_TYPE: INTERNAL_ENRICHMENT
+      CONNECTOR_NAME: SecTools Lab - FIRST EPSS manual
+      CONNECTOR_SCOPE: vulnerability
+      CONNECTOR_LOG_LEVEL: info
+      CONNECTOR_AUTO: 'false'
+      CONNECTOR_AUTO_CREATE_SERVICE_ACCOUNT: 'false'
+      CONNECTOR_MAX_TLP: TLP:CLEAR
+      FIRST_EPSS_API_BASE_URL: https://api.first.org/data/v1/epss
+    restart: 'no'

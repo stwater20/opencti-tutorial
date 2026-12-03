@@ -12,7 +12,7 @@
 
 ## 內容與版本
 
-目前 22 篇教學、功能導讀與實測紀錄，包含可下載的 Compose、STIX fixture 與 Python 驗證程式。手冊版本以根目錄 `VERSION` 為準；每頁顯示手冊版本、OpenCTI 版本及日期，更新紀錄位於[版本與實測頁](https://octi-zh.sectools.tw/chapters/13-verification.html#release-history)。Git tags 保留各階段版本。
+目前 23 篇教學、功能導讀與實測紀錄，包含可下載的 Compose、STIX fixture 與 Python 驗證程式。手冊版本以根目錄 `VERSION` 為準；每頁顯示手冊版本、OpenCTI 版本及日期，更新紀錄位於[版本與實測頁](https://octi-zh.sectools.tw/chapters/13-verification.html#release-history)。Git tags 保留各階段版本。
 
 本機實測 OpenCTI：`7.261124.0`。已驗證：
 
@@ -34,7 +34,7 @@
 - 私人雙來源 Number／List 工作台；Dashboard 配置匯出入、匿名公開條件與停用。
 - 表單能力隔離、強制草稿，以及 Observed Data／Sighting 的同識別碼與時間窗計數。
 
-目前三十五張實際 UI 截圖存於 `assets/screenshots/`，manifest 記錄版本、擷取日期與 SHA-256；手機可切換原始尺寸。官方功能對照表將 2026-11-29 官方目錄的 159 個文件入口連到本站段落，這是閱讀對照，並非所有功能、參數或企業版功能皆已實測。
+目前三十六張實際 UI 截圖存於 `assets/screenshots/`，manifest 記錄版本、擷取日期與 SHA-256；手機可切換原始尺寸。官方功能對照表將 2026-11-29 官方目錄的 159 個文件入口連到本站段落，這是閱讀對照，並非所有功能、參數或企業版功能皆已實測。
 
 原始紀錄在 `verification/`，執行方式見 [lab/README.md](lab/README.md)。本實驗採 `localhost:18080`；不要把它和教學網站網址混淆。正式反向代理、SSO、高可用、跨版本升級、完整權限矩陣及整套災難復原並未宣稱實測。
 
@@ -43,6 +43,8 @@
 新增 [公開情資串接章](https://octi-zh.sectools.tw/chapters/21-open-source-intelligence.html)，用官方 Connector 匯入 CISA KEV 與固定版 Enterprise ATT&CK。Compose 分別在 `lab/compose.cisa.yaml`、`lab/compose.mitre.yaml`；檢查來源版本、工作完成與實體關係讀回，另提供私人工作台。這部分使用真實公開資料，與虛構功能測試分開。沒有宣稱所有 IOC 服務、需 API Key 來源或跨平台 MISP 都已串接。
 
 v1.10.0 再加入官方 ICS ATT&CK 19.1 與 CAPEC 3.9，Compose 在 `lab/compose.mitre-expanded.yaml`。完整核對 109／559 個未撤回攻擊模式及同批次重播識別碼，演練 CAPEC 404 後復原，並建立使用既有 Stuxnet → T0836 關係的來源分析報告。驗收程式 `lab/mitre-expanded-check.py` 與原始紀錄 `verification/mitre-expanded.txt` 保留失敗反例與範圍限制；固定快照不代表已測長期排程或未來來源更新。
+
+v1.11.0 新增 [Google DNS／FIRST EPSS 情資擴充](https://octi-zh.sectools.tw/chapters/22-enrichment.html)：兩個不需外部 API Key 的官方 Connector，完成手動工作、來源查核、重播及空結果反例。DNS 另驗證四項能力的專用帳號、TLP 可見範圍、信心上限與撤銷；EPSS 沿用既有 CISA 漏洞，保留評分日期與原欄位。新增一張原始 UI 截圖，清楚標示來源日期沒有被 Connector 寫回等限制。執行與清理見 [DNS](lab/ENRICHMENT.md)、[EPSS](lab/EPSS.md) 及 [服務帳號](lab/ENRICHMENT-ACCESS.md)。
 
 ## 學習成就
 
@@ -68,7 +70,7 @@ v1.9.0 起提供完整英文版於 [`/en/`](https://octi-zh.sectools.tw/en/)。�
 
 `scripts/build_en.py` 產生英文頁面與搜尋索引；`scripts/english_ui.py` 翻譯共用介面，`scripts/i18n-js.json` 在建置時產生英文互動程式。請修改來源後重建，不直接修改 `en/` 的產出。兩種語言使用相同瀏覽器進度 key 與備份格式，切換語言不重設成就；沒有語言追蹤 Cookie 或自動轉址。
 
-雙語檢查：`python3 scripts/check-bilingual.py`，涵蓋完整章節結構、25 組語言對照、canonical／hreflang、50 個 sitemap 頁面與英文控制文字。`python3 scripts/check.py` 會檢查兩種語言的連結、錨點、版本及截圖雜湊。策劃署名僅放在頁尾，不作為 OpenCTI 官方作者或背書。
+雙語檢查：`python3 scripts/check-bilingual.py`，涵蓋完整章節結構、26 組語言對照、canonical／hreflang、52 個 sitemap 頁面與英文控制文字。`python3 scripts/check.py` 會檢查兩種語言的連結、錨點、版本及截圖雜湊。策劃署名僅放在頁尾，不作為 OpenCTI 官方作者或背書。
 
 `node scripts/check-language-progress.cjs` 驗證兩種語言共用進度及備份互通。英文官方對照下載位於 `en/assets/coverage.json`，由相同 159 項來源與 `scripts/english-coverage.json` 產生。2026-12-02 的實際桌面／手機、語言切換、搜尋、截圖、備份與政策頁驗收見 [verification/bilingual-ui.txt](verification/bilingual-ui.txt)；翻譯不算新的 Docker 實測。
 

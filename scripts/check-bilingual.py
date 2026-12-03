@@ -49,7 +49,7 @@ for route in routes:
         # The English translation must keep every section, figure, code block and table row.
         for tag in ['section','figure','pre','code','table','tr','li','details']:
             assert a.tags.count(tag)==b.tags.count(tag),(route,'missing translated structure',tag)
-assert len(json.loads((ROOT/'en/assets/search-index.json').read_text()))==22
+assert len(json.loads((ROOT/'en/assets/search-index.json').read_text()))==len(zh)
 coverage=json.loads((ROOT/'en/assets/coverage.json').read_text())
 assert coverage['language']=='en' and len(coverage['pages'])==coverage['total']==159
 assert not re.search(r'[\u4e00-\u9fff]',json.dumps(coverage,ensure_ascii=False)), 'Untranslated coverage download'
@@ -61,7 +61,7 @@ for entry in coverage['pages']:
         assert f'id="{chapter["anchor"]}"' in page,(entry['path'],'coverage destination')
 sitemap=ET.parse(ROOT/'sitemap.xml')
 locs={x.text for x in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
-assert len(locs)==50,(len(locs),'sitemap page count')
+assert len(locs)==2*len(routes),(len(locs),'sitemap page count')
 for route in routes:
     url=BASE+('/' if route=='index.html' else '/'+route)
     assert url in locs and url.replace(BASE+'/',BASE+'/en/',1) in locs
@@ -69,4 +69,4 @@ for name in ['app.js','achievements.js']:
     text=(ROOT/'en/assets'/name).read_text()
     assert not re.search(r'[\u4e00-\u9fff]',text),(name,'untranslated control strings')
 assert "sectools.opencti.learning.v1" in (ROOT/'en/assets/achievements.js').read_text()
-print('PASS bilingual: 25 language pairs, complete section structure, SEO, 50 sitemap URLs, shared progress IDs, localized controls and policies')
+print(f'PASS bilingual: {len(routes)} language pairs, complete section structure, SEO, {len(locs)} sitemap URLs, shared progress IDs, localized controls and policies')

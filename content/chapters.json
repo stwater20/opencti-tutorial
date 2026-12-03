@@ -160,5 +160,13 @@
     "group": "實際串接",
     "description": "用 Docker 接入官方 CISA KEV、Enterprise／ICS ATT&CK 與 CAPEC，核對來源、重播去重與失敗復原；附指令、實測截圖和排錯。",
     "published": "2026-11-29"
+  },
+  {
+    "slug": "22-enrichment",
+    "title": "OpenCTI Enrichment 教學：Google DNS、FIRST EPSS 與權限實測",
+    "short": "DNS 與 EPSS 情資擴充",
+    "group": "實際串接",
+    "description": "用 Docker 實測 Google DNS 與 FIRST EPSS 手動情資擴充，核對新工作、解析關係、漏洞評分與來源日期；附服務帳號權限、空結果排錯及真實截圖。",
+    "published": "2026-12-03"
   }
 ]

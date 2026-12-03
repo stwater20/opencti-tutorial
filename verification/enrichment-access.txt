@@ -1,0 +1,23 @@
+RUN ca66ef063edd UTC 2026-12-03T15:30:13.034187+00:00
+ARTIFACT role {"id": "0911fc80-b555-461c-a6af-1bcc19bf8a11", "name": "SecTools Enrichment Access ca66ef063edd Role", "description": "Only this exercise's four capabilities."}
+ARTIFACT group {"id": "e61bf1c6-b05c-4560-8cdb-74f5e2d0a767", "name": "SecTools Enrichment Access ca66ef063edd Group"}
+ARTIFACT user {"id": "dcaabd3c-abd3-4bba-b419-8616181c870e", "name": "SecTools Enrichment Access ca66ef063edd Service", "user_service_account": true, "account_status": "Active"}
+PASS true service account; Bearer authenticated; exact four capabilities; single non-default group; confidence ceiling 50
+ARTIFACT clear_report {"id": "b856f1fd-9844-4c35-ac3d-dc67eae0a2c2", "name": "SecTools Enrichment Access ca66ef063edd clear_report", "description": "Fictional access-control fixture.", "confidence": 50}
+ARTIFACT red_report {"id": "08ffd167-ab6b-4a19-8895-7714d2cde9be", "name": "SecTools Enrichment Access ca66ef063edd red_report", "description": "Fictional access-control fixture.", "confidence": 50}
+PASS TLP:CLEAR read allowed; TLP:RED direct read hidden; administrator positive control succeeds
+PASS service account can update its accessible confidence-50 teaching report
+PASS role configuration write: FORBIDDEN_ACCESS
+PASS forbidden role write left configuration unchanged; no BYPASS/admin/delete/enrichment-request capability
+PASS Bearer authentication without APIACCESS_USETOKEN: AUTH_REQUIRED
+PASS restoring only the new role's API-token capability restores Bearer access
+READY token written to worker /tmp/sectools-enrichment-access.env mode 0600; value is not printed
+SCOPE bounded capability examples, not a proof of globally minimal Connector permissions
+RUN ca66ef063edd PHASE verify
+ARTIFACT registered_connector {"id": "54e6a981-f44e-4284-b052-2305b3e2bb48", "name": "SecTools Lab Google DNS", "active": true, "auto": false, "connector_scope": ["Domain-Name"], "connector_type": "INTERNAL_ENRICHMENT", "connector_user": {"id": "dcaabd3c-abd3-4bba-b419-8616181c870e", "name": "SecTools Enrichment Access ca66ef063edd Service", "user_service_account": true}}
+PASS live Google DNS connector registration uses the dedicated service account; manual mode and Domain-Name scope retained
+NEXT run enrichment-check.py with example.net and ENRICHMENT_CONNECTOR_USER set to the printed user ID; registration alone is not ingestion proof
+RUN ca66ef063edd PHASE cleanup
+PASS revoked token / inactive account authentication: AUTH_REQUIRED
+PASS only this exercise's token revoked and service account inactive; teaching reports/role/group retained
+CLEANUP worker secret files removed; remove any copied host env file after stopping the optional connector

@@ -110,6 +110,11 @@
           "slug": "06-connectors",
           "label": "Connectors and data imports",
           "anchor": "connector-config"
+        },
+        {
+          "slug": "22-enrichment",
+          "label": "DNS and EPSS enrichment",
+          "anchor": "enrichment-purpose"
         }
       ],
       "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
@@ -1062,6 +1067,11 @@
           "slug": "17-automation-sharing",
           "label": "Automation and sharing",
           "anchor": "automation-exclusion-verification"
+        },
+        {
+          "slug": "22-enrichment",
+          "label": "DNS and EPSS enrichment",
+          "anchor": "enrichment-purpose"
         }
       ],
       "verification": "Not individually tested; verified workflows are listed separately in chapter 13",

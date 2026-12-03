@@ -1,0 +1,41 @@
+{
+  "platform_version": "7.261124.0",
+  "connector_image": "opencti/connector-first-epss:7.261124.0",
+  "architecture": "arm64",
+  "image_id": "sha256:274ef6a70c197c8e9060fc42cb37c905933f275c9fa1ef26f3b8c156148e7d9c",
+  "digests": [
+    "opencti/connector-first-epss@sha256:274ef6a70c197c8e9060fc42cb37c905933f275c9fa1ef26f3b8c156148e7d9c"
+  ],
+  "revision": "1216584e7d1d7fe4b627601515add271798be2eb",
+  "official_tagged_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/OpenCTI-Platform/connectors/7.261124.0/internal-enrichment/first-epss/README.md",
+      "sha256": "9449d1e9aeba379b41f2d3f14c17e1a03bce0383f0d3da6ed3cf11dcc0ef79a5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/OpenCTI-Platform/connectors/7.261124.0/internal-enrichment/first-epss/src/internal_enrichment_connector/connector.py",
+      "sha256": "c87076d1ac6da4200eea4759687ba81b4e810063acc5297a8c41be87fae01b36"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/OpenCTI-Platform/connectors/7.261124.0/internal-enrichment/first-epss/src/internal_enrichment_connector/client_api.py",
+      "sha256": "0c44825bad72a48c0144dec67169872e7ae19b2101bc397eb9517234cffa3029"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/OpenCTI-Platform/connectors/7.261124.0/internal-enrichment/first-epss/src/internal_enrichment_connector/converter_to_stix.py",
+      "sha256": "88be8bc7a7d9cb587b2e5d0dd5d82a06d3cb316294db8fbc8d44b9d63e1f88bd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/OpenCTI-Platform/connectors/7.261124.0/internal-enrichment/first-epss/src/internal_enrichment_connector/settings.py",
+      "sha256": "f280b3c0736c585429d3d4b1b798c3ee53036cd2840f1acd7da1d6a129ab7add"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/OpenCTI-Platform/connectors/7.261124.0/internal-enrichment/first-epss/src/internal_enrichment_connector/utils.py",
+      "sha256": "e2fc6de15fe76632d36a1a0d0f4122c210cc7b4db84fe74d9f5a312258208fea"
+    }
+  ],
+  "api_reference": "https://api.first.org/epss/",
+  "interpretation": "https://www.first.org/epss/",
+  "source_date_is_not_model_version": true,
+  "initial_run_evidence": "epss-initial.txt",
+  "final_run_evidence": "epss.txt"
+}

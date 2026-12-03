@@ -251,6 +251,14 @@
       "height": 720,
       "captured_on": "2026-12-02",
       "sha256": "147793f718697da83d58bf79f52c9b7bacc0d8eaeeeb2f7874654cd64a288085"
+    },
+    {
+      "file": "opencti-epss-enrichment.png",
+      "title": "FIRST EPSS 擴充既有 CISA KEV 漏洞",
+      "width": 1365,
+      "height": 958,
+      "captured_on": "2026-12-03",
+      "sha256": "c5d304fc3179744bd8364453fa33742f042c760b211db453678876730b5101c6"
     }
   ]
 }

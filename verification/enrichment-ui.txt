@@ -1,0 +1,34 @@
+OpenCTI enrichment interface check — 2026-12-03, Asia/Taipei
+Platform: CE 7.261124.0, localhost:18080.
+
+The dedicated browser automation surface was unavailable in this session.
+The existing native Chrome application was used to inspect the actual lab.
+Authentication used the existing local lab administrator credentials.
+No credentials are included in the captured page or this record.
+
+EPSS
+- Opened the existing CISA vulnerability CVE-2021-44228.
+- Confirmed visible EPSS Score 0.99999, EPSS Percentile 1 and CISA KEV Yes.
+- Confirmed TLP:CLEAR and the original CISA author remain visible.
+- The displayed modification time was not treated as the FIRST source date.
+- Captured the actual page using Chrome DevTools Capture screenshot.
+- Original PNG: assets/screenshots/opencti-epss-enrichment.png, 1365 x 958.
+- The screenshot contains page content only, without personal browser chrome.
+- Enrichment requests themselves were issued by the documented Docker/API
+  check, not by an unverified vulnerability-page button.
+
+DNS
+- Opened example.net, internal ID e727d0d5-1cad-4fd3-ae69-b4651f144e9a.
+- Opened Knowledge and inspected six actual relationship rows:
+  two IPv4 addresses, two name-server domains and two Text observables.
+- The Creator column showed the dedicated test service account.
+- Every row displayed confidence label "3 - Possibly True"; numeric 50 is
+  separately verified in enrichment-service.txt.
+- No new DNS screenshot is claimed.
+
+Scope
+- These observations verify the stated OpenCTI interface results only.
+- The website uses the existing responsive components. No new desktop/mobile
+  handbook browser regression run was completed in this session; static link,
+  bilingual structure, sitemap and JavaScript state checks are separate.
+- API evidence and limitations remain in the related original records.

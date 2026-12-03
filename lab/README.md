@@ -174,3 +174,13 @@ colima stop --profile opencti-tutorial
 ## ICS ATT&CK、CAPEC 與來源復原
 
 v1.10.0 的兩個獨立官方 Connector、完整模式讀回、同批次重播、HTTP 404 假成功與復原步驟，以及 Stuxnet 報告，見 [EXPANDED-SOURCES.md](EXPANDED-SOURCES.md)。它們與原有 Enterprise／CISA 入口分開，預設單次執行並保留來源授權標記；固定快照不會自動取得每日最新情資。
+
+## DNS 與 EPSS 手動情資擴充（v1.11.0）
+
+第 22 章提供不需外部 API Key 的兩種 enrichment，所有請求限定公開範例資料：
+
+- [Google DNS](ENRICHMENT.md)：官方 Connector、六組解析紀錄與關係、同答案重播及 NXDOMAIN 反例；此版不查 AAAA。
+- [FIRST EPSS](EPSS.md)：替既有 CISA KEV 漏洞補入 score／percentile，核對日期、原物件與空來源。
+- [DNS 專用服務帳號](ENRICHMENT-ACCESS.md)：建立、切換、能力正反例、實際資料處理及撤銷清理。
+
+驗收腳本會新增工作與明確標示的教學資料；不是唯讀腳本。來源日期、Token、請求者、Connector 與 Worker 的身分各自有意義，不要把本次有限範圍推論為全平台最低權限或長期營運保證。

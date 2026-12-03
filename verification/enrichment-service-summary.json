@@ -1,0 +1,495 @@
+{
+  "connector": {
+    "active": true,
+    "auto": false,
+    "connector_scope": [
+      "Domain-Name"
+    ],
+    "connector_trigger_filters": null,
+    "connector_type": "INTERNAL_ENRICHMENT",
+    "connector_user": {
+      "id": "dcaabd3c-abd3-4bba-b419-8616181c870e",
+      "name": "SecTools Enrichment Access ca66ef063edd Service"
+    },
+    "id": "54e6a981-f44e-4284-b052-2305b3e2bb48",
+    "name": "SecTools Lab Google DNS"
+  },
+  "connector_id": "54e6a981-f44e-4284-b052-2305b3e2bb48",
+  "domain": "example.net",
+  "finished_at": "2026-12-03T15:34:43.074948+00:00",
+  "first_work": {
+    "completed_time": "2026-12-03T15:34:33.842Z",
+    "connector": {
+      "id": "54e6a981-f44e-4284-b052-2305b3e2bb48"
+    },
+    "errors": [],
+    "eventSource": {
+      "id": "e727d0d5-1cad-4fd3-ae69-b4651f144e9a",
+      "observable_value": "example.net"
+    },
+    "event_source_id": "domain-name--8d445db5-71d7-5c41-be24-5649e641fb61",
+    "id": "work_54e6a981-f44e-4284-b052-2305b3e2bb48_2026-12-03T15:34:33.529Z",
+    "status": "complete",
+    "timestamp": "2026-12-03T15:34:33.529Z",
+    "tracking": {
+      "import_expected_number": 12,
+      "import_processed_number": 12
+    }
+  },
+  "negative_domain": "sectools-dns-1ef42e9b4a5a.invalid",
+  "negative_observable_id": "dce1c328-c8d2-4b29-9e5b-4db4c4aab0c3",
+  "negative_source": {
+    "A": {
+      "answers": [],
+      "dns_status": 3,
+      "mapped_values": [],
+      "observed_at": "2026-12-03T15:34:39.946241+00:00",
+      "sha256": "80337baffd4f04e5f406df88a36c26d677a9b22b79d3cb42deab79096f705ce2",
+      "url": "https://dns.google.com/resolve?name=sectools-dns-1ef42e9b4a5a.invalid&type=A"
+    },
+    "CNAME": {
+      "answers": [],
+      "dns_status": 3,
+      "mapped_values": [],
+      "observed_at": "2026-12-03T15:34:39.967768+00:00",
+      "sha256": "0d6d8653aed435a309ab4acd2014e1ce32779298eb9e6c177d00f96555926b5f",
+      "url": "https://dns.google.com/resolve?name=sectools-dns-1ef42e9b4a5a.invalid&type=CNAME"
+    },
+    "MX": {
+      "answers": [],
+      "dns_status": 3,
+      "mapped_values": [],
+      "observed_at": "2026-12-03T15:34:39.987606+00:00",
+      "sha256": "7cbcffe025eb242e2797f9b37e114b2eda9e950722fb30f5e3d0126e8053d8af",
+      "url": "https://dns.google.com/resolve?name=sectools-dns-1ef42e9b4a5a.invalid&type=MX"
+    },
+    "NS": {
+      "answers": [],
+      "dns_status": 3,
+      "mapped_values": [],
+      "observed_at": "2026-12-03T15:34:39.924903+00:00",
+      "sha256": "aa534faeb3a08b5602383e6f83072405397aec37f68a0c4628fe1d968e38d431",
+      "url": "https://dns.google.com/resolve?name=sectools-dns-1ef42e9b4a5a.invalid&type=NS"
+    },
+    "TXT": {
+      "answers": [],
+      "dns_status": 3,
+      "mapped_values": [],
+      "observed_at": "2026-12-03T15:34:40.018261+00:00",
+      "sha256": "9b0ad3695adc336a12a779599d1c3d2b074ae3007c0b40d4c8e5f4a37c62cd6b",
+      "url": "https://dns.google.com/resolve?name=sectools-dns-1ef42e9b4a5a.invalid&type=TXT"
+    }
+  },
+  "negative_work": {
+    "completed_time": "2026-12-03T15:34:40.273Z",
+    "connector": {
+      "id": "54e6a981-f44e-4284-b052-2305b3e2bb48"
+    },
+    "errors": [],
+    "eventSource": {
+      "id": "dce1c328-c8d2-4b29-9e5b-4db4c4aab0c3",
+      "observable_value": "sectools-dns-1ef42e9b4a5a.invalid"
+    },
+    "event_source_id": "domain-name--76aaa7ef-2627-5225-b9ad-717d6a120239",
+    "id": "work_54e6a981-f44e-4284-b052-2305b3e2bb48_2026-12-03T15:34:40.040Z",
+    "status": "complete",
+    "timestamp": "2026-12-03T15:34:40.040Z",
+    "tracking": {
+      "import_expected_number": 1,
+      "import_processed_number": 1
+    }
+  },
+  "observable_id": "e727d0d5-1cad-4fd3-ae69-b4651f144e9a",
+  "records": {
+    "related-to|Text|_amxnurhoscjcufk1gioomxkqicy03vx|TXT": {
+      "confidence": 50,
+      "createdBy": null,
+      "externalReferences": [],
+      "markings": [
+        {
+          "definition": "TLP:CLEAR",
+          "standard_id": "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+        }
+      ],
+      "relationship_id": "e4fd3663-9702-424d-b68e-595fd24ee57b",
+      "target_id": "84f87ae0-67d3-46f1-bd77-24669d143c57"
+    },
+    "related-to|Text|v=spf1 -all|TXT": {
+      "confidence": 50,
+      "createdBy": null,
+      "externalReferences": [],
+      "markings": [
+        {
+          "definition": "TLP:CLEAR",
+          "standard_id": "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+        }
+      ],
+      "relationship_id": "56258b71-53ce-40ad-b90a-34c2b6c0b330",
+      "target_id": "4879093a-a1c9-4d60-beae-9eb099746396"
+    },
+    "resolves-to|Domain-Name|betty.ns.cloudflare.com|name-server": {
+      "confidence": 50,
+      "createdBy": null,
+      "externalReferences": [],
+      "markings": [
+        {
+          "definition": "TLP:CLEAR",
+          "standard_id": "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+        }
+      ],
+      "relationship_id": "cc331848-649e-4cc1-a849-62bc9db271f1",
+      "target_id": "a7234566-10c3-4ebf-b390-def73ef0d663"
+    },
+    "resolves-to|Domain-Name|hugh.ns.cloudflare.com|name-server": {
+      "confidence": 50,
+      "createdBy": null,
+      "externalReferences": [],
+      "markings": [
+        {
+          "definition": "TLP:CLEAR",
+          "standard_id": "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+        }
+      ],
+      "relationship_id": "2262adfa-7891-4bf5-af28-8885bd0b1512",
+      "target_id": "a6bca6f3-d071-4447-bb71-e1fdeb084ec6"
+    },
+    "resolves-to|IPv4-Addr|104.20.21.8|": {
+      "confidence": 50,
+      "createdBy": null,
+      "externalReferences": [],
+      "markings": [
+        {
+          "definition": "TLP:CLEAR",
+          "standard_id": "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+        }
+      ],
+      "relationship_id": "c0092162-4bb2-45f4-80d4-7748c5991d73",
+      "target_id": "a73b556a-dc93-488e-9a8a-f3d1e67a2468"
+    },
+    "resolves-to|IPv4-Addr|172.66.175.59|": {
+      "confidence": 50,
+      "createdBy": null,
+      "externalReferences": [],
+      "markings": [
+        {
+          "definition": "TLP:CLEAR",
+          "standard_id": "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+        }
+      ],
+      "relationship_id": "5ed7be7b-92b4-4b65-93a0-87a7231aea48",
+      "target_id": "ac140ac8-3000-4766-8aee-d1b5b299f116"
+    }
+  },
+  "replay_work": {
+    "completed_time": "2026-12-03T15:34:37.002Z",
+    "connector": {
+      "id": "54e6a981-f44e-4284-b052-2305b3e2bb48"
+    },
+    "errors": [],
+    "eventSource": {
+      "id": "e727d0d5-1cad-4fd3-ae69-b4651f144e9a",
+      "observable_value": "example.net"
+    },
+    "event_source_id": "domain-name--8d445db5-71d7-5c41-be24-5649e641fb61",
+    "id": "work_54e6a981-f44e-4284-b052-2305b3e2bb48_2026-12-03T15:34:36.700Z",
+    "status": "complete",
+    "timestamp": "2026-12-03T15:34:36.700Z",
+    "tracking": {
+      "import_expected_number": 12,
+      "import_processed_number": 12
+    }
+  },
+  "source_after_replay": {
+    "A": {
+      "answers": [
+        {
+          "TTL": 300,
+          "data": "104.20.21.8",
+          "name": "example.net.",
+          "type": 1
+        },
+        {
+          "TTL": 300,
+          "data": "172.66.175.59",
+          "name": "example.net.",
+          "type": 1
+        }
+      ],
+      "dns_status": 0,
+      "mapped_values": [
+        "104.20.21.8",
+        "172.66.175.59"
+      ],
+      "observed_at": "2026-12-03T15:34:39.809966+00:00",
+      "sha256": "6dc5740b6120c58d4a084b95d8a70fd92dbad3688d87955e39d2e2d45503cdb1",
+      "url": "https://dns.google.com/resolve?name=example.net&type=A"
+    },
+    "CNAME": {
+      "answers": [],
+      "dns_status": 0,
+      "mapped_values": [],
+      "observed_at": "2026-12-03T15:34:39.830722+00:00",
+      "sha256": "afb5c7f353556594681be30f61af688837acd41903ef9f4cb801008b3884d986",
+      "url": "https://dns.google.com/resolve?name=example.net&type=CNAME"
+    },
+    "MX": {
+      "answers": [
+        {
+          "TTL": 300,
+          "data": "0 .",
+          "name": "example.net.",
+          "type": 15
+        }
+      ],
+      "dns_status": 0,
+      "mapped_values": [],
+      "observed_at": "2026-12-03T15:34:39.854977+00:00",
+      "sha256": "4418380bf1e6b7265206afed4b8a49fd0f8821668fecffa0688c6797f28788db",
+      "url": "https://dns.google.com/resolve?name=example.net&type=MX"
+    },
+    "NS": {
+      "answers": [
+        {
+          "TTL": 21381,
+          "data": "hugh.ns.cloudflare.com.",
+          "name": "example.net.",
+          "type": 2
+        },
+        {
+          "TTL": 21381,
+          "data": "betty.ns.cloudflare.com.",
+          "name": "example.net.",
+          "type": 2
+        }
+      ],
+      "dns_status": 0,
+      "mapped_values": [
+        "betty.ns.cloudflare.com",
+        "hugh.ns.cloudflare.com"
+      ],
+      "observed_at": "2026-12-03T15:34:39.782880+00:00",
+      "sha256": "a7e635ee464b78deee7047a03a80c4d7da7fbebdeb2067282b94ade8b11f0559",
+      "url": "https://dns.google.com/resolve?name=example.net&type=NS"
+    },
+    "TXT": {
+      "answers": [
+        {
+          "TTL": 77,
+          "data": "_amxnurhoscjcufk1gioomxkqicy03vx",
+          "name": "example.net.",
+          "type": 16
+        },
+        {
+          "TTL": 77,
+          "data": "v=spf1 -all",
+          "name": "example.net.",
+          "type": 16
+        }
+      ],
+      "dns_status": 0,
+      "mapped_values": [
+        "_amxnurhoscjcufk1gioomxkqicy03vx",
+        "v=spf1 -all"
+      ],
+      "observed_at": "2026-12-03T15:34:39.875679+00:00",
+      "sha256": "50e966b9e7c177dc17b7922a62fa32e1b90d3764b3b21cbd75370cb0b8dd80c9",
+      "url": "https://dns.google.com/resolve?name=example.net&type=TXT"
+    }
+  },
+  "source_before": {
+    "A": {
+      "answers": [
+        {
+          "TTL": 87,
+          "data": "104.20.21.8",
+          "name": "example.net.",
+          "type": 1
+        },
+        {
+          "TTL": 87,
+          "data": "172.66.175.59",
+          "name": "example.net.",
+          "type": 1
+        }
+      ],
+      "dns_status": 0,
+      "mapped_values": [
+        "104.20.21.8",
+        "172.66.175.59"
+      ],
+      "observed_at": "2026-12-03T15:34:33.440933+00:00",
+      "sha256": "0fb81c525b7a326d71364c6072143b679cd0954d79e506de2c25c8bd9c35cff6",
+      "url": "https://dns.google.com/resolve?name=example.net&type=A"
+    },
+    "CNAME": {
+      "answers": [],
+      "dns_status": 0,
+      "mapped_values": [],
+      "observed_at": "2026-12-03T15:34:33.462711+00:00",
+      "sha256": "a01f052a1bfde7b20c5987df70d9077c346bf15f2b7ee73ef7aeda41beee38b5",
+      "url": "https://dns.google.com/resolve?name=example.net&type=CNAME"
+    },
+    "MX": {
+      "answers": [
+        {
+          "TTL": 84,
+          "data": "0 .",
+          "name": "example.net.",
+          "type": 15
+        }
+      ],
+      "dns_status": 0,
+      "mapped_values": [],
+      "observed_at": "2026-12-03T15:34:33.481152+00:00",
+      "sha256": "c8679461f35bd3c176274f50abfe8f585029f499b6e469ebc35cd0ca7ba7d007",
+      "url": "https://dns.google.com/resolve?name=example.net&type=MX"
+    },
+    "NS": {
+      "answers": [
+        {
+          "TTL": 21600,
+          "data": "hugh.ns.cloudflare.com.",
+          "name": "example.net.",
+          "type": 2
+        },
+        {
+          "TTL": 21600,
+          "data": "betty.ns.cloudflare.com.",
+          "name": "example.net.",
+          "type": 2
+        }
+      ],
+      "dns_status": 0,
+      "mapped_values": [
+        "betty.ns.cloudflare.com",
+        "hugh.ns.cloudflare.com"
+      ],
+      "observed_at": "2026-12-03T15:34:33.416465+00:00",
+      "sha256": "481951025110fdb29e49ae4e682a0611d206c0583845c5442b6ad04a3ceb35e4",
+      "url": "https://dns.google.com/resolve?name=example.net&type=NS"
+    },
+    "TXT": {
+      "answers": [
+        {
+          "TTL": 87,
+          "data": "_amxnurhoscjcufk1gioomxkqicy03vx",
+          "name": "example.net.",
+          "type": 16
+        },
+        {
+          "TTL": 87,
+          "data": "v=spf1 -all",
+          "name": "example.net.",
+          "type": 16
+        }
+      ],
+      "dns_status": 0,
+      "mapped_values": [
+        "_amxnurhoscjcufk1gioomxkqicy03vx",
+        "v=spf1 -all"
+      ],
+      "observed_at": "2026-12-03T15:34:33.504372+00:00",
+      "sha256": "959b0495869f5cb59d1a209c3f9bc5173a1a355228291a4fe3e00e0e938cd374",
+      "url": "https://dns.google.com/resolve?name=example.net&type=TXT"
+    }
+  },
+  "source_before_replay": {
+    "A": {
+      "answers": [
+        {
+          "TTL": 297,
+          "data": "172.66.175.59",
+          "name": "example.net.",
+          "type": 1
+        },
+        {
+          "TTL": 297,
+          "data": "104.20.21.8",
+          "name": "example.net.",
+          "type": 1
+        }
+      ],
+      "dns_status": 0,
+      "mapped_values": [
+        "104.20.21.8",
+        "172.66.175.59"
+      ],
+      "observed_at": "2026-12-03T15:34:36.620928+00:00",
+      "sha256": "5dbf43d63bbee00c988208625838c0d5cd14259eb963aec30ff2cf39a1b04b2a",
+      "url": "https://dns.google.com/resolve?name=example.net&type=A"
+    },
+    "CNAME": {
+      "answers": [],
+      "dns_status": 0,
+      "mapped_values": [],
+      "observed_at": "2026-12-03T15:34:36.640392+00:00",
+      "sha256": "5b913ee6cc11ba07731e5c2866c41c4e37f8e29c4ad75882a52ee14dd1c30cc0",
+      "url": "https://dns.google.com/resolve?name=example.net&type=CNAME"
+    },
+    "MX": {
+      "answers": [
+        {
+          "TTL": 297,
+          "data": "0 .",
+          "name": "example.net.",
+          "type": 15
+        }
+      ],
+      "dns_status": 0,
+      "mapped_values": [],
+      "observed_at": "2026-12-03T15:34:36.660336+00:00",
+      "sha256": "bb036306f8b96efa64e9b979313c979d5890dfe13733dddd907ff09907a99c06",
+      "url": "https://dns.google.com/resolve?name=example.net&type=MX"
+    },
+    "NS": {
+      "answers": [
+        {
+          "TTL": 21380,
+          "data": "hugh.ns.cloudflare.com.",
+          "name": "example.net.",
+          "type": 2
+        },
+        {
+          "TTL": 21380,
+          "data": "betty.ns.cloudflare.com.",
+          "name": "example.net.",
+          "type": 2
+        }
+      ],
+      "dns_status": 0,
+      "mapped_values": [
+        "betty.ns.cloudflare.com",
+        "hugh.ns.cloudflare.com"
+      ],
+      "observed_at": "2026-12-03T15:34:36.603888+00:00",
+      "sha256": "1db24ae12109a3a733e6fff7d0c8bdb471ed316cee7392b3ec2c22fc62707364",
+      "url": "https://dns.google.com/resolve?name=example.net&type=NS"
+    },
+    "TXT": {
+      "answers": [
+        {
+          "TTL": 81,
+          "data": "v=spf1 -all",
+          "name": "example.net.",
+          "type": 16
+        },
+        {
+          "TTL": 81,
+          "data": "_amxnurhoscjcufk1gioomxkqicy03vx",
+          "name": "example.net.",
+          "type": 16
+        }
+      ],
+      "dns_status": 0,
+      "mapped_values": [
+        "_amxnurhoscjcufk1gioomxkqicy03vx",
+        "v=spf1 -all"
+      ],
+      "observed_at": "2026-12-03T15:34:36.679877+00:00",
+      "sha256": "b7a8e77db5b988b7a5640a01b46949b1abffb6a9219983f7a9ea749523189709",
+      "url": "https://dns.google.com/resolve?name=example.net&type=TXT"
+    }
+  },
+  "source_comparison": "Independent contemporaneous Google DNS requests; not captured connector responses",
+  "started_at": "2026-12-03T15:34:33.359694+00:00"
+}

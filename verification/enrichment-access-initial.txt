@@ -1,0 +1,8 @@
+RUN 14a9e909883a UTC 2026-12-03T15:29:43.014310+00:00
+ARTIFACT role {"id": "7cea55ea-feba-4fd9-87b1-6b20ddb9c66d", "name": "SecTools Enrichment Access 14a9e909883a Role", "description": "Only this exercise's four capabilities."}
+ARTIFACT group {"id": "ac5345ac-504f-406a-9b87-9cbfcc20c88c", "name": "SecTools Enrichment Access 14a9e909883a Group"}
+ARTIFACT user {"id": "5ebd8ef5-c54b-4f3c-85af-7dbb5ddc2813", "name": "SecTools Enrichment Access 14a9e909883a Service", "user_service_account": true, "account_status": "Active"}
+FAIL prepare: RuntimeError: GraphQL GRAPHQL_VALIDATION_FAILED
+PASS revoked token / inactive account authentication: AUTH_REQUIRED
+PASS only this exercise's token revoked and service account inactive; teaching reports/role/group retained
+CLEANUP worker secret files removed; remove any copied host env file after stopping the optional connector

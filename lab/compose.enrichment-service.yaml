@@ -1,0 +1,7 @@
+# Optional account override: base + compose.enrichment.yaml + this file.
+# The token must come from the protected local env file, never from Git.
+# Missing service-account credentials fail instead of falling back to admin.
+services:
+  connector-google-dns:
+    environment:
+      OPENCTI_TOKEN: ${ENRICHMENT_OPENCTI_TOKEN:?Run enrichment-access-check.py prepare and supply its private env file}

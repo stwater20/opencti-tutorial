@@ -1,0 +1,19 @@
+# Optional manual DNS enrichment. Queries public Google DNS over HTTPS.
+# Only use approved public domains: their names are sent to Google.
+# Run with -f lab/compose.yaml -f lab/compose.enrichment.yaml.
+services:
+  connector-google-dns:
+    image: opencti/connector-google-dns:${OPENCTI_VERSION:?Run init-env.py}
+    environment:
+      OPENCTI_URL: http://opencti:8080
+      OPENCTI_TOKEN: ${OPENCTI_ADMIN_TOKEN}
+      OPENCTI_TLS_REJECT_UNAUTHORIZED: 'true'
+      CONNECTOR_ID: 54e6a981-f44e-4284-b052-2305b3e2bb48
+      CONNECTOR_NAME: SecTools Lab Google DNS
+      CONNECTOR_TYPE: INTERNAL_ENRICHMENT
+      CONNECTOR_SCOPE: Domain-Name
+      CONNECTOR_AUTO: 'false'
+      CONNECTOR_AUTO_CREATE_SERVICE_ACCOUNT: 'false'
+      CONNECTOR_LOG_LEVEL: info
+    mem_limit: 512m
+    restart: 'no'

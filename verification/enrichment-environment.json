@@ -1,0 +1,24 @@
+{
+  "platform_version": "7.261124.0",
+  "connector_version": "7.261124.0",
+  "image_digest": "opencti/connector-google-dns@sha256:c7a66c602477c77ac79ad6fa793196e00273f2659713936359e67ce30ff37c46",
+  "architecture": "arm64",
+  "image_source_revision": "1216584e7d1d7fe4b627601515add271798be2eb",
+  "checked_on": "2026-12-03",
+  "source_repository": "https://github.com/OpenCTI-Platform/connectors",
+  "source_tag": "7.261124.0",
+  "source_files": [
+    {
+      "path": "internal-enrichment/google-dns/src/connector/connector.py",
+      "sha256": "f58a8aaa2f762b7e7f2cbbfff731da0e1c3c736cef4fb1978e2b66c52b2cbcbe"
+    },
+    {
+      "path": "internal-enrichment/google-dns/src/google_client/client.py",
+      "sha256": "2e7604c1c55ba6f6f72f31aefdbbb81c2b393ba26108b475496a4d026aaa84c7"
+    },
+    {
+      "path": "internal-enrichment/google-dns/src/models/configs/config_loader.py",
+      "sha256": "bd2f4fe7f0df0b88e18a556c8e4b5867f38f778c9543d2caf0417a23949fbf27"
+    }
+  ]
+}
