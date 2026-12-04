@@ -1,0 +1,48 @@
+Intel Grove v1.12.0 — verification scope
+Date: 2026-12-04 (Asia/Taipei)
+
+PASS — deterministic game model (scripts/check-intel-grove.cjs)
+14 checks: ground/platform physics, movement bounds, camera, frame-time cap,
+one-time collection, ordered/evidence-gated questions, wrong/repeated answers,
+beacon proximity, attack facing/range/cooldown, boss shield, damage immunity,
+Explorer mode, checkpoint respawn, corrupt saves, win gate and a full play route.
+
+PASS — controller with mocked DOM (scripts/check-intel-grove-ui.cjs)
+9 checks: start/canvas focus, held key release, toolbar pause/close focus,
+shortcut exclusions, wrong/correct answers and persistence, reset confirmation,
+isolation from handbook progress, corrupt/blocked storage, blur/hidden-tab pause,
+pointer cancellation and pressed-state cleanup, English saved-progress/TLP copy.
+These are Node VM tests. They are NOT browser automation or real device tests.
+
+PASS — original art rendering and independent design review
+The production Canvas drawing code was executed using @napi-rs/canvas in an
+ignored local verification directory. The rendered forest, player, platforms,
+beacons and knowledge graph were visually inspected. The cover is a rendering
+of original game artwork with a composed title, NOT a browser screenshot.
+No runtime npm package is required by the site; the published page uses native
+Canvas, DOM, requestAnimationFrame and localStorage only.
+
+PASS — independent content/code review
+Observable values do not establish maliciousness. Indicator carries detection
+pattern/context. Domain-Name resolves-to IPv4-Addr is supported by the fictional
+DNS observation, not mere co-occurrence. TLP:AMBER+STRICT means need-to-know
+sharing only within the recipient's own organization. XP is not confidence.
+All domain/IP/source data are fictional/documentation values. The game does not
+connect to an OpenCTI instance, query DNS, scan a network or ingest real feeds.
+Sources reviewed:
+https://docs.opencti.io/latest/usage/data-model/
+https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html
+https://www.first.org/tlp/
+
+PASS — static build, bilingual routes and release checks
+23 handbook chapters; game is a separate activity, not another chapter.
+27 language pairs / 54 sitemap URLs. Canonical /play/ and /en/play/.
+Both game pages retain SecTools.tw referral, official OpenCTI, policy and planner
+links. Game storage is disclosed separately in both privacy-policy editions.
+
+NOT RUN — actual browser / mobile / audio validation
+Computer-use inventory reported the Mac locked and no browser access available.
+Therefore native dialog focus, actual pointer capture, device/viewport layouts,
+Safari/Firefox compatibility and Web Audio were not observed in a real browser.
+The design reviewer checked CSS/code (including narrow-screen overlap fixes),
+not rendered browser layouts. No new Docker verification is claimed by this release.

@@ -24,9 +24,9 @@ class Inspect(HTMLParser):
 zh=json.loads((ROOT/'content/chapters.json').read_text())
 en=json.loads((ROOT/'content/en/chapters.json').read_text())
 assert [c['slug'] for c in zh]==[c['slug'] for c in en]
-routes=['index.html','privacy.html','terms.html']+['chapters/'+c['slug']+'.html' for c in zh]
+routes=['index.html','privacy.html','terms.html','play/index.html']+['chapters/'+c['slug']+'.html' for c in zh]
 for route in routes:
-    canonical_path='/' if route=='index.html' else '/'+route
+    canonical_path='/' if route=='index.html' else '/play/' if route=='play/index.html' else '/'+route
     expected={'zh-Hant':BASE+canonical_path,'en':BASE+'/en'+canonical_path,'x-default':BASE+canonical_path}
     for prefix,lang in [('', 'zh-Hant'),('en/', 'en')]:
         path=ROOT/(prefix+route); s=path.read_text(); p=Inspect(); p.feed(s)
@@ -63,7 +63,7 @@ sitemap=ET.parse(ROOT/'sitemap.xml')
 locs={x.text for x in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
 assert len(locs)==2*len(routes),(len(locs),'sitemap page count')
 for route in routes:
-    url=BASE+('/' if route=='index.html' else '/'+route)
+    url=BASE+('/' if route=='index.html' else '/play/' if route=='play/index.html' else '/'+route)
     assert url in locs and url.replace(BASE+'/',BASE+'/en/',1) in locs
 for name in ['app.js','achievements.js']:
     text=(ROOT/'en/assets'/name).read_text()

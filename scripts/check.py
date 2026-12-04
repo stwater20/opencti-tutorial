@@ -15,7 +15,7 @@ class Page(HTMLParser):
         if tag=='link' and a.get('rel')=='canonical':self.canonical.append(a.get('href'))
         for key in ('href','src'):
             if a.get(key):self.links.append(a[key])
-files=[ROOT/'index.html',ROOT/'privacy.html',ROOT/'terms.html',*(ROOT/'chapters').glob('*.html'),*(ROOT/'en').glob('*.html'),*(ROOT/'en/chapters').glob('*.html')]
+files=[ROOT/'play/index.html',ROOT/'en/play/index.html',ROOT/'index.html',ROOT/'privacy.html',ROOT/'terms.html',*(ROOT/'chapters').glob('*.html'),*(ROOT/'en').glob('*.html'),*(ROOT/'en/chapters').glob('*.html')]
 parsed={}
 for p in files:
     x=Page();x.feed(p.read_text());parsed[p.resolve()]=x

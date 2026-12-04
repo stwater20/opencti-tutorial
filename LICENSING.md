@@ -5,8 +5,8 @@ No repository-wide license overrides the exclusions below.
 
 | Material | Terms |
 | --- | --- |
-| Original Python/JavaScript, CSS, HTML template structure, original executable examples and lab scripts | [MIT](LICENSE) |
-| Original handbook prose, English translations, captions and original explanatory diagrams | [CC BY 4.0](CONTENT-LICENSE.md) |
+| Original Python/JavaScript (including the game engine and procedural Canvas artwork and its rendered cover image), CSS, HTML template structure, original executable examples and lab scripts | [MIT](LICENSE) |
+| Original handbook prose, game narrative and learning questions, English translations, captions and original explanatory diagrams | [CC BY 4.0](CONTENT-LICENSE.md) |
 | OpenCTI software, third-party interface elements visible in screenshots, logos, trademarks, external datasets, quotations and reproduced evidence | Their respective rights and terms; not relicensed by this project |
 
 Generated HTML combines MIT template code and CC BY 4.0 prose. Generated search

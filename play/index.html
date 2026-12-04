@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>情資森林 Intel Grove｜OpenCTI 橫向冒險小遊戲｜SecTools.tw</title>
+  <meta name="description" content="穿上藍色斗篷，走進情資森林。收集線索、辨識 Observable、建立有來源的關係，並選擇正確的 TLP 分享範圍；在原創橫向冒險中認識 OpenCTI。">
+  <meta name="theme-color" content="#d9f0fc">
+  <link rel="canonical" href="https://octi-zh.sectools.tw/play/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://octi-zh.sectools.tw/play/">
+  <link rel="alternate" hreflang="en" href="https://octi-zh.sectools.tw/en/play/">
+  <link rel="alternate" hreflang="x-default" href="https://octi-zh.sectools.tw/play/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="情資森林 Intel Grove｜OpenCTI 橫向冒險小遊戲">
+  <meta property="og:description" content="穿上藍色斗篷，走進情資森林。收集線索、辨識 Observable、建立有來源的關係，並選擇正確的 TLP 分享範圍；在原創橫向冒險中認識 OpenCTI。">
+  <meta property="og:url" content="https://octi-zh.sectools.tw/play/">
+  <meta property="og:site_name" content="SecTools.tw">
+  <meta property="og:image" content="https://octi-zh.sectools.tw/assets/intel-grove-cover.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="情資森林原創遊戲插畫：森林調查員、觀測站與 DNS 關係圖">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://octi-zh.sectools.tw/assets/intel-grove-cover.png">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/intel-grove.css?v=v1.12.0">
+  <script src="../assets/game-model.js?v=v1.12.0" defer></script>
+  <script src="../assets/intel-grove.js?v=v1.12.0" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "情資森林", "description": "穿上藍色斗篷，走進情資森林。收集線索、辨識 Observable、建立有來源的關係，並選擇正確的 TLP 分享範圍；在原創橫向冒險中認識 OpenCTI。", "url": "https://octi-zh.sectools.tw/play/", "inLanguage": "zh-Hant", "genre": ["Platform game", "Educational game"], "gamePlatform": "Web browser", "playMode": "SinglePlayer", "isAccessibleForFree": true, "image": "https://octi-zh.sectools.tw/assets/intel-grove-cover.png", "dateModified": "2026-12-04", "version": "v1.12.0", "publisher": {"@type": "Organization", "name": "SecTools.tw", "url": "https://sectools.tw/"}}</script>
+</head>
+<body>
+<div class="game-page">
+  <a class="skip-link" href="#game-root">跳至遊戲</a>
+  <header class="game-header">
+    <a class="game-brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 24 16 8l8 16M8 24h16"/><circle cx="16" cy="8" r="4"/><circle cx="8" cy="24" r="4"/><circle cx="24" cy="24" r="4"/></svg><span>情資森林<small>OPENCTI ADVENTURE</small></span></a>
+    <nav class="top-links" aria-label="遊戲導覽">
+      <a class="handbook-link" href="../index.html">回手冊</a>
+      <a class="language-link" href="../en/play/" lang="en" hreflang="en" aria-label="Play in English">EN</a>
+      <a class="sectools-link" href="https://sectools.tw/?utm_source=opencti-tutorial&amp;utm_medium=referral&amp;utm_campaign=intel-grove">SecTools.tw</a>
+      <a class="github-link" href="https://github.com/stwater20/opencti-tutorial" target="_blank" rel="noopener noreferrer" aria-label="GitHub 給星"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg><span>GitHub</span></a>
+    </nav>
+  </header>
+  <main class="game-root" id="game-root" tabindex="-1">
+    <canvas id="game-canvas" tabindex="0" role="img" aria-label="情資森林遊戲場景。使用方向鍵或 A、D 移動，空白鍵跳躍，J 發出脈衝，E 與觀測站互動。">你的瀏覽器無法顯示遊戲畫布。仍可閱讀 OpenCTI 資料模型教學。 <a href="../chapters/04-data-model.html">閱讀 OpenCTI 資料模型</a></canvas>
+    <div class="scene-vignette" aria-hidden="true"></div>
+    <div class="game-hud" id="game-hud" aria-label="冒險狀態">
+      <section class="player-card glass-card">
+        <div class="level-medallion"><span>LV</span><strong id="level-value">1</strong><span class="sr-only">等級</span></div>
+        <div class="player-bars">
+          <div class="bar-label"><span>生命</span><span id="health-value">100 / 100</span></div>
+          <div class="meter health-meter" aria-hidden="true"><span id="health-bar" style="width:100%"></span></div>
+          <div class="bar-label xp-label"><span>冒險經驗</span><span id="xp-value">0</span></div>
+          <div class="meter xp-meter" aria-hidden="true"><span id="xp-bar" style="width:0%"></span></div>
+        </div>
+        <div class="clue-counter"><span aria-hidden="true">◇</span><strong id="clue-value">0 / 3</strong><small>線索</small></div>
+      </section>
+      <section class="quest-card glass-card" aria-label="目前任務">
+        <span class="quest-kicker">目前任務</span>
+        <strong id="quest-title">找回散落的線索</strong>
+        <p id="quest-detail">向右探索，帶著觀察紀錄前往第一座觀測站。</p>
+      </section>
+    </div>
+    <div class="game-tools">
+      <button type="button" id="journal-game">筆記</button>
+      <button type="button" id="sound-game" aria-pressed="false">音效：關</button>
+      <button type="button" id="pause-game">暫停</button>
+    </div>
+    <span class="zone-label" id="zone-label">晨光林徑</span>
+    <div class="interact-hint" id="interact-hint" hidden></div>
+    <div class="game-toast" id="toast" hidden></div>
+    <section class="start-screen" id="start-screen" aria-labelledby="game-title">
+      <div class="intro-panel">
+        <p class="intro-kicker">AN OPENCTI LEARNING ADVENTURE</p>
+        <h1 id="game-title">情資森林<span>INTEL GROVE</span></h1>
+        <h2>把散落的線索，<br>連成有根據的情資。</h2>
+        <p class="intro-copy">穿上斗篷，帶上證據燈。越過林間平台、驅散雜訊，在三座觀測站前完成你的第一份情資調查。</p>
+        <div class="start-actions"><button class="primary-button" type="button" id="start-game">開始冒險<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z"/></svg></button><button class="reset-button" id="reset-game" type="button">重設冒險</button></div>
+        <p class="save-hint" id="save-hint">進度只保存在這個瀏覽器。</p>
+        <label class="explorer-option"><input type="checkbox" id="explorer-mode">輕鬆探索（不會受傷）</label>
+        <dl class="keyboard-guide"><div><dt><kbd>A</kbd><kbd>D</kbd></dt><dd>移動</dd></div><div><dt><kbd>Space</kbd></dt><dd>跳躍</dd></div><div><dt><kbd>J</kbd></dt><dd>脈衝</dd></div><div><dt><kbd>E</kbd></dt><dd>互動</dd></div><div><dt><kbd>Esc</kbd></dt><dd>暫停</dd></div></dl>
+        <p class="touch-note">觸控裝置可使用畫面下方按鈕。</p>
+        <p class="fiction-note">虛構案例・原創角色與場景。冒險 XP 不等於情資信心分數；遊戲不會連線到 OpenCTI 平台。</p>
+      </div>
+    </section>
+    <div class="touch-controls" aria-label="觸控操作">
+      <div class="move-controls"><button class="touch-button move-button" data-action="left" type="button" aria-label="向左移動"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button><button class="touch-button move-button" data-action="right" type="button" aria-label="向右移動"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button></div>
+      <div class="action-controls"><button class="touch-button interact-button" data-action="interact" type="button">互動</button><button class="touch-button attack-button" data-action="attack" type="button">脈衝</button><button class="touch-button jump-button" data-action="jump" type="button">跳躍</button></div>
+    </div>
+    <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" id="live-status"></p>
+    <noscript><div class="no-script">遊戲需要 JavaScript 才能執行。你仍可直接閱讀完整手冊。 <a href="../index.html">回手冊</a></div></noscript>
+  </main>
+  <footer class="game-footer">
+    <div class="footer-meta"><span>由 <a href="https://sectools.tw/?utm_source=opencti-tutorial&amp;utm_medium=referral&amp;utm_campaign=intel-grove">SecTools.tw</a> 維護</span><span>v1.12.0</span><span class="planning-credit">網站策劃 <a href="https://sectools.tw/about/sean">陳勝舢 博士 (Dr. Sheng-Shan Chen)</a></span></div>
+    <nav aria-label="維護、政策與官方資源"><a href="https://filigran.io/products/opencti">OpenCTI 官方</a><a href="../privacy.html">隱私權</a><a href="../terms.html">使用與授權</a><span class="independent-note">獨立學習遊戲，非 OpenCTI 或 Filigran 官方產品。</span></nav>
+  </footer>
+</div>
+<dialog id="game-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-copy">
+  <div class="dialog-emblem" aria-hidden="true">✦</div>
+  <h2 id="dialog-title"></h2>
+  <div id="dialog-copy"></div>
+  <div id="dialog-choices"></div>
+  <button type="button" class="dialog-close" id="dialog-close">繼續冒險</button>
+</dialog>
+</body>
+</html>

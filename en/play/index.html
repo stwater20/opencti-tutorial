@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Intel Grove | An OpenCTI Side-scrolling Adventure｜SecTools.tw</title>
+  <meta name="description" content="Explore an original forest adventure while learning OpenCTI. Collect observations, build evidence-backed relationships, and choose the right TLP sharing boundary at three forest beacons.">
+  <meta name="theme-color" content="#d9f0fc">
+  <link rel="canonical" href="https://octi-zh.sectools.tw/en/play/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://octi-zh.sectools.tw/play/">
+  <link rel="alternate" hreflang="en" href="https://octi-zh.sectools.tw/en/play/">
+  <link rel="alternate" hreflang="x-default" href="https://octi-zh.sectools.tw/play/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Intel Grove | An OpenCTI Side-scrolling Adventure">
+  <meta property="og:description" content="Explore an original forest adventure while learning OpenCTI. Collect observations, build evidence-backed relationships, and choose the right TLP sharing boundary at three forest beacons.">
+  <meta property="og:url" content="https://octi-zh.sectools.tw/en/play/">
+  <meta property="og:site_name" content="SecTools.tw">
+  <meta property="og:image" content="https://octi-zh.sectools.tw/assets/intel-grove-cover.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Original Intel Grove game artwork: forest, analyst, evidence beacons and a DNS relationship">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://octi-zh.sectools.tw/assets/intel-grove-cover.png">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/intel-grove.css?v=v1.12.0">
+  <script src="../../assets/game-model.js?v=v1.12.0" defer></script>
+  <script src="../../assets/intel-grove.js?v=v1.12.0" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Intel Grove", "description": "Explore an original forest adventure while learning OpenCTI. Collect observations, build evidence-backed relationships, and choose the right TLP sharing boundary at three forest beacons.", "url": "https://octi-zh.sectools.tw/en/play/", "inLanguage": "en", "genre": ["Platform game", "Educational game"], "gamePlatform": "Web browser", "playMode": "SinglePlayer", "isAccessibleForFree": true, "image": "https://octi-zh.sectools.tw/assets/intel-grove-cover.png", "dateModified": "2026-12-04", "version": "v1.12.0", "publisher": {"@type": "Organization", "name": "SecTools.tw", "url": "https://sectools.tw/"}}</script>
+</head>
+<body>
+<div class="game-page">
+  <a class="skip-link" href="#game-root">Skip to the game</a>
+  <header class="game-header">
+    <a class="game-brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 24 16 8l8 16M8 24h16"/><circle cx="16" cy="8" r="4"/><circle cx="8" cy="24" r="4"/><circle cx="24" cy="24" r="4"/></svg><span>Intel Grove<small>OPENCTI ADVENTURE</small></span></a>
+    <nav class="top-links" aria-label="Game navigation">
+      <a class="handbook-link" href="../index.html">Handbook</a>
+      <a class="language-link" href="../../play/" lang="zh-Hant" hreflang="zh-Hant" aria-label="以繁體中文遊玩">繁中</a>
+      <a class="sectools-link" href="https://sectools.tw/?utm_source=opencti-tutorial&amp;utm_medium=referral&amp;utm_campaign=intel-grove">SecTools.tw</a>
+      <a class="github-link" href="https://github.com/stwater20/opencti-tutorial" target="_blank" rel="noopener noreferrer" aria-label="Star on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg><span>GitHub</span></a>
+    </nav>
+  </header>
+  <main class="game-root" id="game-root" tabindex="-1">
+    <canvas id="game-canvas" tabindex="0" role="img" aria-label="Intel Grove game scene. Move with the arrow keys or A and D, jump with Space, pulse with J, and interact with beacons using E.">Your browser cannot display the game canvas. You can still read the OpenCTI data model tutorial. <a href="../chapters/04-data-model.html">Read about the OpenCTI data model</a></canvas>
+    <div class="scene-vignette" aria-hidden="true"></div>
+    <div class="game-hud" id="game-hud" aria-label="Adventure status">
+      <section class="player-card glass-card">
+        <div class="level-medallion"><span>LV</span><strong id="level-value">1</strong><span class="sr-only">Level</span></div>
+        <div class="player-bars">
+          <div class="bar-label"><span>Health</span><span id="health-value">100 / 100</span></div>
+          <div class="meter health-meter" aria-hidden="true"><span id="health-bar" style="width:100%"></span></div>
+          <div class="bar-label xp-label"><span>Adventure XP</span><span id="xp-value">0</span></div>
+          <div class="meter xp-meter" aria-hidden="true"><span id="xp-bar" style="width:0%"></span></div>
+        </div>
+        <div class="clue-counter"><span aria-hidden="true">◇</span><strong id="clue-value">0 / 3</strong><small>Clues</small></div>
+      </section>
+      <section class="quest-card glass-card" aria-label="CURRENT QUEST">
+        <span class="quest-kicker">CURRENT QUEST</span>
+        <strong id="quest-title">Recover the scattered clues</strong>
+        <p id="quest-detail">Explore to the right and bring your observations to the first beacon.</p>
+      </section>
+    </div>
+    <div class="game-tools">
+      <button type="button" id="journal-game">Journal</button>
+      <button type="button" id="sound-game" aria-pressed="false">Sound: off</button>
+      <button type="button" id="pause-game">Pause</button>
+    </div>
+    <span class="zone-label" id="zone-label">Daybreak Trail</span>
+    <div class="interact-hint" id="interact-hint" hidden></div>
+    <div class="game-toast" id="toast" hidden></div>
+    <section class="start-screen" id="start-screen" aria-labelledby="game-title">
+      <div class="intro-panel">
+        <p class="intro-kicker">AN OPENCTI LEARNING ADVENTURE</p>
+        <h1 id="game-title">Intel Grove<span>INTEL GROVE</span></h1>
+        <h2>Turn scattered clues<br>into supported intelligence.</h2>
+        <p class="intro-copy">Take your cape and evidence lantern into the forest. Cross leafy platforms, clear the noise, and complete your first investigation at three beacons.</p>
+        <div class="start-actions"><button class="primary-button" type="button" id="start-game">Begin adventure<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z"/></svg></button><button class="reset-button" id="reset-game" type="button">Reset adventure</button></div>
+        <p class="save-hint" id="save-hint">Progress stays in this browser.</p>
+        <label class="explorer-option"><input type="checkbox" id="explorer-mode">Explorer mode (no damage)</label>
+        <dl class="keyboard-guide"><div><dt><kbd>A</kbd><kbd>D</kbd></dt><dd>Move</dd></div><div><dt><kbd>Space</kbd></dt><dd>Jump</dd></div><div><dt><kbd>J</kbd></dt><dd>Pulse</dd></div><div><dt><kbd>E</kbd></dt><dd>Interact</dd></div><div><dt><kbd>Esc</kbd></dt><dd>Pause</dd></div></dl>
+        <p class="touch-note">On touchscreens, use the controls at the bottom of the scene.</p>
+        <p class="fiction-note">Fictional case, original characters and scenery. Adventure XP is not intelligence confidence. The game does not connect to an OpenCTI platform.</p>
+      </div>
+    </section>
+    <div class="touch-controls" aria-label="Touch controls">
+      <div class="move-controls"><button class="touch-button move-button" data-action="left" type="button" aria-label="Move left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button><button class="touch-button move-button" data-action="right" type="button" aria-label="Move right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button></div>
+      <div class="action-controls"><button class="touch-button interact-button" data-action="interact" type="button">Interact</button><button class="touch-button attack-button" data-action="attack" type="button">Pulse</button><button class="touch-button jump-button" data-action="jump" type="button">Jump</button></div>
+    </div>
+    <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" id="live-status"></p>
+    <noscript><div class="no-script">The game requires JavaScript. You can still read the complete handbook. <a href="../index.html">Handbook</a></div></noscript>
+  </main>
+  <footer class="game-footer">
+    <div class="footer-meta"><span>Maintained by <a href="https://sectools.tw/?utm_source=opencti-tutorial&amp;utm_medium=referral&amp;utm_campaign=intel-grove">SecTools.tw</a> </span><span>v1.12.0</span><span class="planning-credit">Website planning <a href="https://sectools.tw/about/sean">陳勝舢 博士 (Dr. Sheng-Shan Chen)</a></span></div>
+    <nav aria-label="Maintenance, policies and official resources"><a href="https://filigran.io/products/opencti">Official OpenCTI</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms & licenses</a><span class="independent-note">An independent learning game, not an official OpenCTI or Filigran product.</span></nav>
+  </footer>
+</div>
+<dialog id="game-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-copy">
+  <div class="dialog-emblem" aria-hidden="true">✦</div>
+  <h2 id="dialog-title"></h2>
+  <div id="dialog-copy"></div>
+  <div id="dialog-choices"></div>
+  <button type="button" class="dialog-close" id="dialog-close">Continue adventure</button>
+</dialog>
+</body>
+</html>

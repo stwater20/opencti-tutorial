@@ -44,6 +44,10 @@
 
 v1.10.0 再加入官方 ICS ATT&CK 19.1 與 CAPEC 3.9，Compose 在 `lab/compose.mitre-expanded.yaml`。完整核對 109／559 個未撤回攻擊模式及同批次重播識別碼，演練 CAPEC 404 後復原，並建立使用既有 Stuxnet → T0836 關係的來源分析報告。驗收程式 `lab/mitre-expanded-check.py` 與原始紀錄 `verification/mitre-expanded.txt` 保留失敗反例與範圍限制；固定快照不代表已測長期排程或未來來源更新。
 
+v1.12.0 新增獨立的 [情資森林 Intel Grove](https://octi-zh.sectools.tw/play/) 與[英文版](https://octi-zh.sectools.tw/en/play/)。原創 Canvas 橫向冒險包含跳躍、脈衝攻擊、升級、三座 OpenCTI 觀測站及雜訊核心；學習 Observable、依 DNS 證據建立關係及 TLP 分享範圍。提供鍵盤、觸控、免受傷模式、可閱讀的調查手記與本機存檔。遊戲不連線至 OpenCTI，不把遊戲 XP 當成情資 Confidence，也不改動手冊成就。
+
+遊戲進度使用獨立 key `sectools.opencti.intel-grove.v1`；中英文讀取相同存檔，多分頁不即時同步。`node scripts/check-intel-grove.cjs` 驗證物理、任務條件、存檔及完整通關；`node scripts/check-intel-grove-ui.cjs` 使用模擬 DOM 驗證輸入、焦點、對話框與儲存故障。原創畫布已渲染檢視，封面 `assets/intel-grove-cover.png` 是遊戲插畫，**不是瀏覽器截圖**。本次電腦鎖定、瀏覽器工具不可用，未完成真實桌機／手機及音效驗收。完整範圍見 [verification/intel-grove.txt](verification/intel-grove.txt)。遊戲只需既有靜態網站託管，不需要 Docker 或新增 npm 依賴。
+
 v1.11.0 新增 [Google DNS／FIRST EPSS 情資擴充](https://octi-zh.sectools.tw/chapters/22-enrichment.html)：兩個不需外部 API Key 的官方 Connector，完成手動工作、來源查核、重播及空結果反例。DNS 另驗證四項能力的專用帳號、TLP 可見範圍、信心上限與撤銷；EPSS 沿用既有 CISA 漏洞，保留評分日期與原欄位。新增一張原始 UI 截圖，清楚標示來源日期沒有被 Connector 寫回等限制。執行與清理見 [DNS](lab/ENRICHMENT.md)、[EPSS](lab/EPSS.md) 及 [服務帳號](lab/ENRICHMENT-ACCESS.md)。
 
 ## 學習成就
@@ -70,7 +74,7 @@ v1.9.0 起提供完整英文版於 [`/en/`](https://octi-zh.sectools.tw/en/)。�
 
 `scripts/build_en.py` 產生英文頁面與搜尋索引；`scripts/english_ui.py` 翻譯共用介面，`scripts/i18n-js.json` 在建置時產生英文互動程式。請修改來源後重建，不直接修改 `en/` 的產出。兩種語言使用相同瀏覽器進度 key 與備份格式，切換語言不重設成就；沒有語言追蹤 Cookie 或自動轉址。
 
-雙語檢查：`python3 scripts/check-bilingual.py`，涵蓋完整章節結構、26 組語言對照、canonical／hreflang、52 個 sitemap 頁面與英文控制文字。`python3 scripts/check.py` 會檢查兩種語言的連結、錨點、版本及截圖雜湊。策劃署名僅放在頁尾，不作為 OpenCTI 官方作者或背書。
+雙語檢查：`python3 scripts/check-bilingual.py`，涵蓋完整章節結構、27 組語言對照、canonical／hreflang、54 個 sitemap 頁面與英文控制文字。`python3 scripts/check.py` 會檢查兩種語言的連結、錨點、版本及截圖雜湊。策劃署名僅放在頁尾，不作為 OpenCTI 官方作者或背書。
 
 `node scripts/check-language-progress.cjs` 驗證兩種語言共用進度及備份互通。英文官方對照下載位於 `en/assets/coverage.json`，由相同 159 項來源與 `scripts/english-coverage.json` 產生。2026-12-02 的實際桌面／手機、語言切換、搜尋、截圖、備份與政策頁驗收見 [verification/bilingual-ui.txt](verification/bilingual-ui.txt)；翻譯不算新的 Docker 實測。
 

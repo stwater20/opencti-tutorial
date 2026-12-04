@@ -11,7 +11,7 @@ from fragments import expand_fragments
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://octi-zh.sectools.tw'
 VERSION=(ROOT/'VERSION').read_text().strip()
-DATE='2026-12-03'
+DATE='2026-12-04'
 PUBLISHED='2026-11-27'
 CHAPTERS=json.loads((ROOT/'content/chapters.json').read_text())
 SITE='OpenCTI 繁體中文實戰手冊'
@@ -72,7 +72,7 @@ for i,c in enumerate(CHAPTERS):
     search.append({'url':'chapters/'+c['slug']+'.html','title':c['title'],'text':plain(body)})
 hero=(ROOT/'content/home-hero.html').read_text().replace('href="#intro"','href="chapters/00-introduction.html"')
 catalogue=''.join(f'<a class="chapter-card" data-read-slug="{c["slug"]}" href="chapters/{c["slug"]}.html"><span class="section-kicker">{c["group"]}</span><h3>{c["short"]}</h3><p>{c["description"]}</p><span class="card-read">閱讀本章</span><small class="chapter-read-marker" data-read-marker hidden>✓ 已讀</small></a>' for c in CHAPTERS)
-home=f'''<section class="home-intro" id="intro"><div class="section-kicker">從第一個問題開始</div><h2>不只是把平台跑起來。<br>是讓每一條線索，都有可以追溯的來處。</h2><p>面對一份報告、一長串網域或一次突如其來的告警，我們常常缺的不是更多資料，而是能把它們說清楚的脈絡。這份手冊把觀念、操作、驗證與排錯連成一條路，陪你從第一次接觸 OpenCTI，走到能夠交付一份有依據的情資。</p><div class="learning-paths"><a href="chapters/20-official-map.html"><strong>我想查某個官方功能</strong><span>159 個文件入口，直達中文說明與官方原文。</span></a><a href="chapters/00-introduction.html"><strong>我剛開始接觸情資</strong><span>從資料、證據與關係，建立基本觀念。</span></a><a href="chapters/11-troubleshooting.html"><strong>我的環境遇到了問題</strong><span>從症狀出發，逐層找到可以驗證的原因。</span></a></div></section><section class="home-catalogue" id="roadmap"><div class="section-kicker">一份可以循序讀，也可以隨時查的手冊</div><h2>從理解，到能獨立完成一次分析。</h2><p>{len(CHAPTERS)} 篇教學與驗證紀錄，依問題選擇入口。操作練習使用虛構案例；公開情資章另以 CISA 與 MITRE 官方資料實際串接，分別標示來源與實測範圍。</p><div class="chapter-grid">{catalogue}</div></section>'''
+home=f'''<section class="home-intro" id="intro"><div class="section-kicker">從第一個問題開始</div><h2>不只是把平台跑起來。<br>是讓每一條線索，都有可以追溯的來處。</h2><p>面對一份報告、一長串網域或一次突如其來的告警，我們常常缺的不是更多資料，而是能把它們說清楚的脈絡。這份手冊把觀念、操作、驗證與排錯連成一條路，陪你從第一次接觸 OpenCTI，走到能夠交付一份有依據的情資。</p><div class="learning-paths"><a href="play/"><strong>休息一下，走進情資森林</strong><span>在橫向冒險中收集線索、連結證據，練習 OpenCTI 的分析思考。</span></a><a href="chapters/20-official-map.html"><strong>我想查某個官方功能</strong><span>159 個文件入口，直達中文說明與官方原文。</span></a><a href="chapters/00-introduction.html"><strong>我剛開始接觸情資</strong><span>從資料、證據與關係，建立基本觀念。</span></a><a href="chapters/11-troubleshooting.html"><strong>我的環境遇到了問題</strong><span>從症狀出發，逐層找到可以驗證的原因。</span></a></div></section><section class="home-catalogue" id="roadmap"><div class="section-kicker">一份可以循序讀，也可以隨時查的手冊</div><h2>從理解，到能獨立完成一次分析。</h2><p>{len(CHAPTERS)} 篇教學與驗證紀錄，依問題選擇入口。操作練習使用虛構案例；公開情資章另以 CISA 與 MITRE 官方資料實際串接，分別標示來源與實測範圍。</p><div class="chapter-grid">{catalogue}</div></section>'''
 home=home.replace('<section class="home-catalogue"', learning_paths(CHAPTERS)+achievements_home(CHAPTERS)+(ROOT/'content/home-showcase.html').read_text().replace('{{screenshot-count}}',str(len(json.loads((ROOT/'assets/screenshots/manifest.json').read_text())['images'])))+'<section class="home-catalogue"')
 (ROOT/'index.html').write_text(head('OpenCTI 教學｜從 Docker 安裝到威脅情資分析・繁體中文實戰手冊',f'從 Docker 安裝到 CISA KEV、MITRE ATT&CK、DNS 與 EPSS 情資擴充。{len(CHAPTERS)} 篇繁體中文教學，附真實資料、社群版實測截圖、指令、排錯與企業版限制，由 SecTools.tw 維護。','/')+f'<body data-prefix="" data-page="home">{header("")}<div class="layout">{sidebar("")}<main id="main">{hero}<div class="intro-strip"><span class="strip-mark">{len(CHAPTERS)} 篇教學 · 從觀念到實戰</span><span>手冊 {VERSION} ／ OpenCTI 7.261124.0</span><a href="chapters/13-verification.html">查看版本與驗證</a></div>{home}{footer("")}</main></div>{search_dialog()}</body></html>')
 (ROOT/'assets/search-index.json').write_text(json.dumps(search,ensure_ascii=False,separators=(',',':')))
@@ -83,7 +83,9 @@ for slug,title,description in [('privacy','隱私權政策','本站的瀏覽器�
     (ROOT/f'{slug}.html').write_text(html)
 from build_en import build_english
 build_english(globals())
-urls=[BASE+'/']+[BASE+'/chapters/'+c['slug']+'.html' for c in CHAPTERS]+[BASE+'/privacy.html',BASE+'/terms.html']
+from build_game import build_game
+build_game(ROOT,BASE,VERSION,DATE)
+urls=[BASE+'/']+[BASE+'/chapters/'+c['slug']+'.html' for c in CHAPTERS]+[BASE+'/privacy.html',BASE+'/terms.html',BASE+'/play/']
 urls += [u.replace(BASE+'/',BASE+'/en/',1) for u in list(urls)]
 (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{u}</loc><lastmod>{DATE}</lastmod></url>' for u in urls)+'</urlset>\n')
 (ROOT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /content/\nDisallow: /scripts/\nDisallow: /verification/\nSitemap: {BASE}/sitemap.xml\n')
