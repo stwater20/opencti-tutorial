@@ -48,11 +48,11 @@ button:disabled { opacity: .55; cursor: default; }
   gap: 18px;
   z-index: 5;
 }
-.game-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.05rem; letter-spacing: .02em; }
-.game-brand > svg { width: 34px; height: 34px; fill: #e2f8f6; stroke: #0788a9; stroke-width: 1.8; }
+.game-brand { display: flex; flex-shrink: 0; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.05rem; letter-spacing: .02em; white-space: nowrap; }
+.game-brand > svg { flex-shrink: 0; width: 34px; height: 34px; fill: #e2f8f6; stroke: #0788a9; stroke-width: 1.8; }
 .game-brand small { display: block; margin-top: 3px; color: #537b8c; font-size: .75rem; letter-spacing: .14em; font-weight: 650; }
 .top-links { display: flex; align-items: center; gap: 22px; font-size: .875rem; font-weight: 650; }
-.top-links a { text-decoration: none; }
+.top-links a { flex-shrink: 0; text-decoration: none; white-space: nowrap; }
 .top-links a:hover { color: var(--teal); }
 .sectools-link { color: var(--teal); }
 .language-link { border: 1px solid var(--line); padding: 6px 8px; border-radius: 7px; }
@@ -161,12 +161,14 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
   .interact-hint { bottom: 100px; }
 }
 @media (max-width: 760px) {
-  .game-header { min-height: 54px; padding: 8px 14px; gap: 10px; }
+  .game-header { min-height: 54px; padding: 8px max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left)); gap: 6px 12px; flex-wrap: wrap; }
   .game-brand { font-size: .95rem; gap: 7px; }
   .game-brand > svg { width: 28px; height: 28px; }
   .game-brand small { font-size: .75rem; letter-spacing: .1em; }
-  .top-links { gap: 12px; font-size: .8rem; }
-  .github-link span, .handbook-link { display: none; }
+  .top-links { min-width: 0; flex-wrap: wrap; gap: 6px 12px; font-size: .875rem; }
+  .top-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+  .language-link, .github-link { min-width: 44px; }
+  .github-link span, .top-links .handbook-link { display: none; }
   .github-link svg { width: 20px; height: 20px; }
   .game-hud { top: 12px; left: 12px; width: 245px; gap: 8px; }
   .player-card { gap: 8px; padding: 9px; border-radius: 12px; }
@@ -196,6 +198,9 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
   .independent-note { display: none; }
 }
 @media (max-width: 430px) {
+  .game-header { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .top-links { width: 100%; justify-content: space-between; gap: 6px 8px; }
+  .top-links .handbook-link { display: inline-flex; }
   .game-brand small { display: none; }
   .game-hud { width: 224px; }
   .clue-counter { margin-left: 0; }

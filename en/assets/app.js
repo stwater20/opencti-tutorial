@@ -2,6 +2,14 @@
 'use strict';
 const menuButton = document.querySelector('.menu-toggle');
 const sidebar = document.querySelector('.sidebar');
+// Keep the drawer below the actual header when labels wrap or text is enlarged.
+const header = document.querySelector('.header');
+function syncHeaderOffset() {
+  document.documentElement.style.setProperty('--header-offset', `${Math.ceil(header.getBoundingClientRect().height)}px`);
+}
+syncHeaderOffset();
+if ('ResizeObserver' in window) new ResizeObserver(syncHeaderOffset).observe(header);
+else window.addEventListener('resize', syncHeaderOffset);
 function closeMenu() { sidebar.classList.remove('open'); menuButton.setAttribute('aria-expanded', 'false'); }
 menuButton.addEventListener('click', () => { const open = sidebar.classList.toggle('open'); menuButton.setAttribute('aria-expanded', String(open)); });
 sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));

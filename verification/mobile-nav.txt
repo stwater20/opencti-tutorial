@@ -1,0 +1,38 @@
+Mobile navigation fix — v1.12.1
+Date: 2026-12-11 (Asia/Taipei)
+
+Reproduced in native Google Chrome, responsive device preview:
+- Production English Intel Grove at 320 CSS px squeezed "Intel Grove" into
+  two lines and the Traditional Chinese language control into vertical text.
+- Existing handbook normal-size navigation was readable at 320/390/721/768 px;
+  code review identified its fixed 116px header as fragile when text grows.
+
+Fix:
+- Preserve whole game-brand and nav labels; prevent icon/link shrinkage.
+- At <=430px, give the brand and links separate rows. Restore the visible
+  Handbook link there. Other mobile widths allow whole controls to wrap.
+- Handbook mobile header uses explicit grid areas and automatic height.
+- ResizeObserver measures the header into an independent --header-offset;
+  drawer top/height, reading-side TOC and anchor scroll offset follow it.
+- Keep 44px minimum mobile controls; use an accessible GitHub star icon on
+  <=380px screens. Existing full aria-label remains available.
+
+Observed after fix on local preview with the production assets:
+- English game 320px: title and language label remain horizontal, all 4 links fit.
+- English handbook 320px: branding, language, menu and action row fit.
+- Chinese handbook 390px: search, SecTools and GitHub controls fit and align.
+- Chinese handbook 844px: desktop-style navigation remains intact.
+- English handbook 320px with 32px root text (200% relative to 16px baseline):
+  header expands, controls remain within the viewport, and the opened chapter
+  menu starts below the actual header. Escape closes it and returns Menu focus.
+- Chinese mobile search opens, focuses its input, displays results and closes
+  with its close button.
+
+Method and limits:
+- Native Chrome UI + DevTools responsive width controls through CUA.
+- The 200%-text case used an ignored local preview copy with only a 32px root
+  CSS override; production CSS/JS were unchanged.
+- This validates real Chromium rendering at emulated widths, not physical
+  iPhone/Android devices, Safari, all text scaling modes or full game play.
+- Independent reviewer checked CSS cascade, menu accessibility and offset
+  dependency. No new Docker or OpenCTI-platform validation is claimed.

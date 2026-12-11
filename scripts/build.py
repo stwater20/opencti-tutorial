@@ -11,7 +11,7 @@ from fragments import expand_fragments
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://octi-zh.sectools.tw'
 VERSION=(ROOT/'VERSION').read_text().strip()
-DATE='2026-12-04'
+DATE='2026-12-11'
 PUBLISHED='2026-11-27'
 CHAPTERS=json.loads((ROOT/'content/chapters.json').read_text())
 SITE='OpenCTI 繁體中文實戰手冊'
