@@ -168,5 +168,21 @@
     "group": "實際串接",
     "description": "用 Docker 實測 Google DNS 與 FIRST EPSS 手動情資擴充，核對新工作、解析關係、漏洞評分與來源日期；附服務帳號權限、空結果排錯及真實截圖。",
     "published": "2026-12-03"
+  },
+  {
+    "slug": "23-stix",
+    "title": "STIX 2.1 教學｜用 OpenCTI 讀懂物件、關係與匯入匯出",
+    "short": "STIX 2.1 物件與關係",
+    "group": "情資標準與框架",
+    "description": "打開一份只有三個物件的 STIX Bundle，逐欄追查報告提到的網域，分辨觀測與指標，再用 OpenCTI 驗證匯入、匯出與關係方向。",
+    "published": "2026-12-19"
+  },
+  {
+    "slug": "24-mitre-attack",
+    "title": "MITRE ATT&CK® 教學｜讀懂矩陣、技術編號與 OpenCTI 關係圖",
+    "short": "MITRE ATT&CK® 矩陣實作",
+    "group": "情資標準與框架",
+    "description": "從一張轉速異常的工單出發，練習選擇矩陣、區分戰術與技術，沿 Stuxnet 與 T0836 的關係查回公開研究，寫出有依據的判斷。",
+    "published": "2026-12-19"
   }
 ]

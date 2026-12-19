@@ -1,0 +1,59 @@
+.hero-copy p a { color: #006289; font-weight: 650; text-underline-offset: .22em; text-decoration-color: #81b5cc; white-space: nowrap; }
+.hero-copy p a:hover { text-decoration-color: currentColor; }
+.topics { max-width: 1250px; margin: 0 auto; padding: 48px 5.4% 0; color: #365a70; }
+.topics h2 { margin: 12px 0; text-wrap: balance; }
+.topics p { font-size: 1rem; line-height: 1.85; margin: 0 0 1.2rem; }
+.topics fieldset {
+  margin: 0; min-inline-size: 0; padding: 20px 24px 14px;
+  border-radius: 22px; border: 1px solid #c9e0ef;
+  background: radial-gradient(ellipse at 92% 0%, #c2edf752,transparent 55%), linear-gradient(118deg,#f0f7ff,#fbfdff);
+  box-shadow: inset 0 1px white, 0 10px 28px #17567708;
+}
+.topics legend, .topics input { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; }
+.topics label {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px;
+  border-radius: 12px; font-size: .9375rem; font-weight: 650; color: #345a73; cursor: pointer;
+}
+.topics input:checked + label { color: white; background: #056c91; box-shadow: 0 3px 8px #00688924; }
+.topics input:focus-visible + label { outline: 3px solid #066494; outline-offset: 3px; }
+.topics input:not(:checked) + label:hover { background: #e1f2fd; }
+#pick-stix:checked ~ #view-attack, #pick-attack:checked ~ #view-stix { display: none; }
+.topic-graph { display: grid; grid-template-columns: 1fr 30% 1fr; align-items: center; margin: 24px 0 18px; }
+.topic-node { display: grid; place-content: center; gap: 7px; text-align: center; padding: 18px 8px; height: 100%; border-radius: 16px; border: 1px solid #bedbe9; background: #ffffffdf; box-shadow: 0 4px 14px #1756770d; }
+.topic-node span, .topic-node small, .topic-edge span { color: #406477; font: 500 .875rem/1.5 ui-monospace, monospace; }
+.topic-node strong { color: #153f57; font-size: 1.125rem; line-height: 1.45; }
+.topic-node span { color: #006b93; font-weight: 650; }
+.topic-node:last-child span { color: #00685f; }
+.topic-edge { position: relative; text-align: center; color: #075d7b; }
+.topic-edge span { position: absolute; bottom: calc(100% + 6px); left: 0; right: 0; }
+.topic-edge strong { display: inline-block; position: relative; padding: 5px 13px; border-radius: 20px; background: #d8edf8; font: 650 1rem/1.5 ui-monospace, monospace; }
+.topic-edge::before, .topic-edge::after { content: ""; position: absolute; top: 50%; right: 0; }
+.topic-edge::before { width: 100%; border-top: 2px solid #579ab8; }
+.topic-edge::after { border: 6px solid transparent; border-left: 9px solid #4289aa; border-right: 0; margin-top: -5px; }
+.topic-view p { margin-bottom: 4px; max-width: 54rem; }
+.topic-view code { font-size: .9375rem; overflow-wrap: anywhere; }
+.topic-next, .topic-source a { display: inline-flex; align-items: center; min-height: 44px; color: #00668d; font-weight: 650; text-underline-offset: 4px; }
+.topic-next { gap: 12px; line-height: 1.65; }
+.topic-next span { font-size: 1.25rem; }
+.topic-source { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 10px; color: #526c7d; font-size: .875rem; line-height: 1.6; }
+.topic-source a { font-weight: 500; }
+@media (max-width: 960px) {
+  .topic-graph { grid-template-columns: minmax(0,1fr); }
+  .topic-edge { font: 650 1rem/1.5 ui-monospace, monospace; text-align: left; padding: 15px 0; display: flex; align-items: center; gap: 14px; }
+  .topic-edge::before { left: calc(2ch + 12px); top: 0; width: 0; height: 100%; border: 0; border-left: 2px solid #579ab8; }
+  .topic-edge::after { left: calc(2ch + 7px); right: auto; top: auto; bottom: 0; border: 6px solid transparent; border-top: 9px solid #4289aa; border-bottom: 0; }
+  .topic-edge span { position: static; order: 1; overflow-wrap: anywhere; }
+  .topic-node { text-align: left; place-content: start; padding: 13px 18px; gap: 4px; }
+}
+@media (max-width: 720px) {
+  .topics { padding: 36px 20px 0; }
+  .topics fieldset { padding: 15px; }
+  .topics h2 { font-size: 1.6rem; }
+  .topics label { padding-inline: 9px; font-size: .875rem; }
+  .topic-source { margin-top: 18px; gap: 0 14px; }
+  .topic-source span { width: 100%; }
+}
+@media print {
+  .topics label { display: none; }
+  .topics .topic-view { display: block !important; break-inside: avoid; }
+}

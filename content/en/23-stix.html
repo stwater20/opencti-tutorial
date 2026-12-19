@@ -1,0 +1,125 @@
+<section id="stix-bundle">
+<h2>Open a STIX 2.1 file and find the subject of a report</h2>
+<p>A colleague sends you a JSON file that mentions a domain. Who created this Report object? Where does it mention the domain? Has anyone seen a connection to it? Open <a href="../lab/sample-bundle.json">sample-bundle.json</a>. Three objects will give you the first two answers and tell you what evidence you still need for the third.</p>
+<p>STIX (Structured Threat Information Expression) gives tools a common vocabulary for exchanging threat intelligence. The outer <code>type</code> is <code>bundle</code>, and its <code>id</code> identifies this particular package. Expand the <code>objects</code> array. Each item has its own <code>spec_version</code>, <code>type</code> and <code>id</code>. All three specify version 2.1.</p>
+<div class="table-wrap"><table><thead><tr><th>Object type</th><th>Fields to read first</th><th>What the file tells us</th></tr></thead><tbody>
+<tr><td><code>identity</code></td><td><code>name</code> and <code>identity_class</code></td><td>SecTools Lab is a fictional organization. Look at how the report references it to establish its role.</td></tr>
+<tr><td><code>domain-name</code></td><td><code>value</code></td><td>The domain in question is <code>connector-check.example</code>.</td></tr>
+<tr><td><code>report</code></td><td><code>name</code>, <code>description</code> and <code>published</code></td><td>“SecTools Lab — Connector 匯入驗證” tests the import process. The description says that the purpose of the domain is unknown.</td></tr>
+</tbody></table></div>
+<p>Identity and Report are STIX Domain Objects (SDOs), which describe entities or concepts in threat intelligence. Domain Name is a STIX Cyber-observable Object (SCO), which describes something you could observe on a system or network. Placing objects in a Bundle only tells you they traveled together. To see how a report connects them, compare the definitions of Bundle and Report in <a href="https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html">sections 8 and 4.16 of the OASIS STIX 2.1 standard</a>.</p>
+</section>
+
+<section id="stix-references">
+<h2>Follow two references to the object creator and the domain</h2>
+<p>Search the file for <code>"type": "report"</code> and scroll down to these two fields. Copy one full identifier into your editor’s search box. Besides the reference in the report, you should find a matching <code>id</code> on another object.</p>
+<div class="terminal" data-output><div class="terminal-title">Two fields from the original Report</div><pre><code>{
+  "created_by_ref": "identity--6494538f-b825-4a13-b6ed-5330e9261745",
+  "object_refs": [
+    "domain-name--80045241-a6a1-5a4d-b381-c7c52718be7f"
+  ]
+}</code></pre></div>
+<p><code>created_by_ref</code> points to the Identity that created the Report object, SecTools Lab. As <a href="https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html">sections 3.2 and 3.5 of STIX 2.1</a> explain, the creator may be a tool or organization that produced the data. The person who wrote the original text may be someone else. The <code>object_refs</code> list identifies the subjects of the report. Its only entry here is a domain.</p>
+<p>From the repository root, run this Python 3 exercise in Bash or Zsh. Looking up full IDs works even if you reorder the array. The last three lines remove one entry from an in-memory copy of the index to simulate receiving a partial dataset. You can leave Docker off. The file stays intact.</p>
+<div class="terminal"><div class="terminal-title">Offline exercise · Resolve the references and simulate a missing object</div><pre><code>python3 - lab/sample-bundle.json &lt;&lt;'PY'
+import json, sys
+from pathlib import Path
+
+bundle = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+objects = bundle["objects"]
+by_id = {obj["id"]: obj for obj in objects}
+if len(by_id) != len(objects):
+    raise SystemExit("Multiple objects with the same id")
+report, = [obj for obj in objects if obj["type"] == "report"]
+creator = by_id[report["created_by_ref"]]
+print("creator:", creator["name"])
+for ref in report["object_refs"]:
+    obj = by_id[ref]
+    print("subject:", obj["type"], obj.get("value", obj.get("name")))
+
+partial = by_id.copy()
+del partial[report["object_refs"][0]]
+print("missing:", [ref for ref in report["object_refs"] if ref not in partial])
+PY</code></pre></div>
+<details><summary>Why does the output say “missing”?</summary>
+<div class="terminal" data-output><div class="terminal-title">Output from the supplied sample</div><pre><code>creator: SecTools Lab
+subject: domain-name connector-check.example
+missing: ['domain-name--80045241-a6a1-5a4d-b381-c7c52718be7f']</code></pre></div>
+<p>The first two lines use the original index. The third line lists the domain ID that we deliberately removed from the copy. If you encounter a missing reference in a real file, check whether the sender split the delivery into batches or the recipient already has the object. This exercise assumes a single report and one object per ID. It covers only a small part of STIX validation.</p></details>
+</section>
+
+<section id="stix-observations">
+<h2>Does a mention count as an observation?</h2>
+<p>Find the report’s <code>published</code> timestamp. It records when the report came out. Even though <code>created</code> and <code>modified</code> have the same value in this sample, none of these timestamps tells you when a client looked up the domain.</p>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>How STIX 2.1 represents the answer</th><th>In the sample?</th></tr></thead><tbody>
+<tr><td>Which domain does the report mention?</td><td>The <code>domain-name</code> object stores the domain in <code>value</code>.</td><td>Yes. Its purpose remains unknown.</td></tr>
+<tr><td>How often was it seen, and over what period?</td><td>An <code>observed-data</code> object can reference the subjects in <code>object_refs</code> and record <code>first_observed</code>, <code>last_observed</code> and <code>number_observed</code>.</td><td>No. There is no basis for entering a count of 1.</td></tr>
+<tr><td>What would match an analyst’s detection pattern?</td><td>An <code>indicator</code> gives the matching conditions in <code>pattern</code> and the language in <code>pattern_type</code>. Validity starts at <code>valid_from</code>. An optional <code>valid_until</code> must be later.</td><td>No. The file contains no detection assessment.</td></tr>
+</tbody></table></div>
+<p>Try reading this example expression <code>[domain-name:value = 'connector-check.example']</code>. The object type precedes the colon, the property follows it, and the expected value comes after the equals sign. This is a STIX pattern fragment. The original file contains no such pattern and gives no grounds for blocking the domain. See <a href="https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html">sections 4.7, 4.14 and 9 of the standard</a>.</p>
+</section>
+
+<section id="stix-relationships">
+<h2>Read a uses relationship in the right direction</h2>
+<p>Search the original file for <code>"type": "relationship"</code>. You should get zero matches. The two references above are embedded in the Report. A statement such as “this intrusion set uses this malware” can have its own Relationship object and ID. It belongs to the STIX Relationship Object (SRO) category.</p>
+<p>Switch to <a href="../lab/verify.py">a different fictional case</a>, the phishing exercise titled “SecTools Lab — 釣魚事件建模練習”. The script creates the relationship in OpenCTI using <code>fromId</code> and <code>toId</code>. The table shows the corresponding fields in the exported STIX file. Download it in the <a href="#stix-export">export exercise</a> and look up the names at both ends to read the relationship as a sentence.</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>How to read it</th><th>In this case</th></tr></thead><tbody>
+<tr><td><code>source_ref</code></td><td>Find the source object by its full ID and read its name.</td><td>Demo Intrusion Set</td></tr>
+<tr><td><code>relationship_type</code></td><td>Read the verb.</td><td>uses</td></tr>
+<tr><td><code>target_ref</code></td><td>Find the target object by its full ID and read its name.</td><td>Demo Malware</td></tr>
+</tbody></table></div>
+<p>The <a href="../verification/api.txt">recorded API check</a> confirms <strong>Demo Intrusion Set → uses → Demo Malware</strong>. The report also includes <code>login.example</code>, which appears at neither end of this relationship. Resolve each endpoint using the full ID in the STIX file. OpenCTI internal IDs and ATT&amp;CK technique IDs serve different purposes. See <a href="https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html">section 5.1 of the standard</a> for relationships and <a href="https://docs.opencti.io/latest/usage/data-model/">OpenCTI’s data model</a> for platform extensions.</p>
+</section>
+
+<section id="stix-import">
+<h2>Import three objects and find the domain in the report</h2>
+<p>The next two sections write data. Complete the <a href="02-docker.html#docker-quickstart">local setup</a>, check that your active Docker context points to the isolated lab, and run the commands from the repository root. The lab’s <a href="../lab/compose.yaml">Compose configuration</a> processes JSON automatically with pre-import review disabled. Elsewhere, follow the <a href="https://docs.opencti.io/latest/usage/import-files/">official file import workflow</a> to check drafts or workbenches for items awaiting review.</p>
+<div class="terminal"><div class="terminal-title">Copy the three-object sample into the Worker and upload it to the platform</div><pre><code>docker compose -f lab/compose.yaml cp lab/sample-bundle.json worker:/tmp/sectools-sample.json
+docker compose -f lab/compose.yaml exec -T worker python &lt; lab/connector-check.py</code></pre></div>
+<ol class="steps">
+<li><h3>Record this run’s filename.</h3><p>The <a href="../lab/connector-check.py">import script</a> parses the original file with <code>stix2.parse</code>, gives the report a fresh ID and adds a random suffix to its name. Find that suffix in <code>uploaded_file</code> in the output. The recorded run used <code>732da3c34214</code>. Each run creates a new report.</p></li>
+<li><h3>Match the job to the report.</h3><p>In Integrations, open Works for SecTools Lab Import STIX. Check the filename, completion status and errors. Then search Analyses → Reports for the suffix and open the report from this run.</p></li>
+<li><h3>Check the references yourself.</h3><p>Check that the Report object lists SecTools Lab as its creator and find <code>connector-check.example</code> on the report’s Observables tab. The script searches for the report and the domain separately. Checking the report’s own references rules out a platform-wide search finding an old domain entry alone.</p></li>
+</ol>
+<details><summary>What did the import script check?</summary><div class="terminal" data-output data-kind="verified"><div class="terminal-title">Recorded lab run · import.txt</div><pre><code>{{evidence:import.txt}}</code></pre></div></details>
+</section>
+
+<section id="stix-export">
+<h2>Download the other report and check the exported relationship</h2>
+<p>To check <code>uses</code>, switch to the phishing exercise that contains that relationship. The first command creates or reuses the case. The second runs the <a href="../lab/export-check.py">export script</a> to request a fresh full export. You can run this exercise independently of the three-object import.</p>
+<div class="terminal"><div class="terminal-title">Prepare the case and request a STIX JSON export</div><pre><code>docker compose -f lab/compose.yaml exec -T worker python &lt; lab/verify.py
+docker compose -f lab/compose.yaml exec -T worker python &lt; lab/export-check.py</code></pre></div>
+<p>According to <a href="https://docs.opencti.io/latest/usage/export/">OpenCTI’s export guide</a>, a <code>simple</code> export focuses on the selected entity, while a <code>full</code> export includes directly associated content. Check both the maximum markings for included content and the markings that control access to the file itself. These limits still apply to a full export.</p>
+<figure class="screenshot-figure"><a class="screenshot-link" href="../assets/screenshots/opencti-export.jpg" target="_blank" rel="noopener" aria-label="Enlarge the list of exported report files"><img src="../assets/screenshots/opencti-export.jpg" alt="The Data tab for the phishing exercise shows two JSON exports and their download icons on the right." width="1280" height="720" loading="lazy" decoding="async"><span class="screenshot-zoom">Enlarge</span></a><figcaption><strong>Check the report title before picking a file.</strong> Open Data → Exported Files on the report. Match the filename and time to your run, then click the download icon in that row.<small>Local screenshot · OpenCTI 7.261124.0 · 2026-11-29</small></figcaption></figure>
+<div class="terminal" data-output data-kind="verified"><div class="terminal-title">Recorded lab run · export.txt</div><pre><code>{{evidence:export.txt}}</code></pre></div>
+<p>The downloaded Bundle contained 6 objects and measured 4,367 bytes. The script confirmed that the file contained a Report and at least one uses relationship. <strong>The two exercises use different reports, so subtracting 3 from 6 tells you nothing about how many objects the import added.</strong> The script keeps no copy on your host. Download the file as shown above to check the direction.</p>
+<details><summary>Use Python to check both ends of uses in the download</summary>
+<p>Replace <code>./export.json</code> with the path to your download. This exercise assumes that each ID appears once and that both endpoints are present and have names.</p>
+<div class="terminal"><div class="terminal-title">Read the downloaded lab report offline</div><pre><code>python3 - ./export.json &lt;&lt;'PY'
+import json, sys
+from pathlib import Path
+
+objects = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))["objects"]
+by_id = {obj["id"]: obj for obj in objects}
+if len(by_id) != len(objects):
+    raise SystemExit("Multiple objects with the same id")
+for obj in objects:
+    if obj["type"] == "relationship" and obj["relationship_type"] == "uses":
+        source = by_id[obj["source_ref"]]
+        target = by_id[obj["target_ref"]]
+        print(source["name"], "--uses--&gt;", target["name"])
+PY</code></pre></div>
+<p>Compare the output with the direction in the API record above. Expect <code>Demo Intrusion Set --uses--&gt; Demo Malware</code>. If the script prints nothing, it found no matching relationship in the file.</p></details>
+<p>The <a href="../verification/stix-attack.txt">December 19 Docker rerun</a> records a new import and a separate export. Compare the object types and relationship direction. File sizes and internal IDs can vary.</p>
+</section>
+
+<section id="stix-troubleshooting">
+<h2>Start with the first field that fails to match</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Next check</th></tr></thead><tbody>
+<tr><td>JSON parses but STIX parsing fails</td><td>Check required fields, version and ID prefix for the object type in the error. A Report needs an array in <code>object_refs</code> even when it references a single object.</td></tr>
+<tr><td>The script raises <code>KeyError</code></td><td>Read the missing key. For a field name, check the object type. For a full ID, search the source file to see whether the sender included the target object.</td></tr>
+<tr><td>The job completed but the report is missing</td><td>Check this run’s filename suffix, draft status and account visibility. If the script reaches its 180-second timeout, inspect the <a href="06-connectors.html#connector-check">Connector and Worker logs</a>.</td></tr>
+<tr><td>The export contains no uses relationship</td><td>Check the report title, export mode and marking limits. Compare the direction in the original report’s Relationships tab with the file. The three-object sample has no such relationship.</td></tr>
+</tbody></table></div>
+<p>Try answering your colleague in one sentence. “SecTools Lab’s import test report mentions connector-check.example, but its purpose is unknown and the file contains no observations of connections to it.” Continue to <a href="24-mitre-attack.html">Chapter 24 on MITRE ATT&amp;CK</a> to apply the same lookup skills to techniques, external IDs and relationships.</p>
+</section>

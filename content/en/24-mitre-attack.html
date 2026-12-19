@@ -1,0 +1,83 @@
+<section id="attack-matrix">
+<h2>Choose a matrix for a support ticket</h2>
+<p>Imagine an operator sends you a ticket that reads, “The motor speed looks unusual. Could this be Stuxnet?” Start with one question. <strong>Did the measured speed change, or did someone change a setting on the device?</strong> The answer determines whether you have enough evidence to map the behavior to a technique and which technique might fit.</p>
+<p><a href="https://attack.mitre.org/">MITRE ATT&amp;CK®</a> is a knowledge base of adversary behavior documented in real cases. Choose a domain based on the behavior you want to investigate, then explore its matrix. A browser is enough for the first exercise. For the second, use the screenshot and verification record below or follow along in OpenCTI if you have already imported the data.</p>
+<div class="table-wrap"><table><thead><tr><th>Official matrix</th><th>Question to investigate</th><th>Why choose this domain?</th></tr></thead><tbody>
+<tr><td><a href="https://attack.mitre.org/matrices/enterprise/">Enterprise</a></td><td>What happened to the engineer’s cloud account?</td><td>You are looking at enterprise endpoints, identity systems or cloud services.</td></tr>
+<tr><td><a href="https://attack.mitre.org/matrices/mobile/">Mobile</a></td><td>What data did the app access on the phone?</td><td>You are looking at Android or iOS devices, or network activity affecting mobile devices.</td></tr>
+<tr><td><a href="https://attack.mitre.org/matrices/ics/">ICS</a></td><td>Did a parameter change on the controller?</td><td>You are looking at industrial control systems and the physical processes they control. Start here for this ticket.</td></tr>
+</tbody></table></div>
+<p>Even within one plant, an engineer’s account and a controller setting can lead you to different matrices. Write down each question separately so you can explain which behavior each technique ID describes.</p>
+</section>
+
+<section id="attack-terms">
+<h2>What do tactics, techniques, sub-techniques and procedures tell you?</h2>
+<p>Analysts often refer to tactics, techniques and procedures as TTPs. Start with a column heading in the matrix, then read the entries below it. Expand a technique where available to see how it breaks down. The <a href="https://attack.mitre.org/resources/faq/">official FAQ</a> explains the terminology.</p>
+<div class="table-wrap"><table><thead><tr><th>Concept</th><th>Question</th><th>What to look for in this example</th></tr></thead><tbody>
+<tr><td>Tactic</td><td>What is the objective?</td><td>The <a href="https://attack.mitre.org/tactics/TA0106/">TA0106 · Impair Process Control</a> column groups actions aimed at disrupting control of a physical process.</td></tr>
+<tr><td>Technique</td><td>What kind of action serves that objective?</td><td><a href="https://attack.mitre.org/techniques/T0836/">T0836 · Modify Parameter</a> describes changes to the parameters of industrial control devices.</td></tr>
+<tr><td>Sub-technique</td><td>Does the knowledge base distinguish more specific forms?</td><td>T0836 has no sub-techniques. In the same column, <a href="https://attack.mitre.org/techniques/T1693/">T1693 · Modify Firmware</a> has a sub-technique called <a href="https://attack.mitre.org/techniques/T1693/001/">T1693.001 · System Firmware</a>.</td></tr>
+<tr><td>Procedure</td><td>What happened in a documented case?</td><td>One row under Procedure Examples for T0836 describes Stuxnet changing a drive’s maximum frequency setting. The description is the procedure example. S0603 identifies the software.</td></tr>
+</tbody></table></div>
+<div class="note"><strong>Try finding Modify Firmware twice in the matrix.</strong><p>Open it under Persistence and again under Impair Process Control. Both links lead to T1693. A technique can serve several objectives. To establish the sequence of events, look for timestamped observations.</p></div>
+</section>
+
+<section id="attack-walkthrough">
+<h2>Follow the citation and check the mapping in reverse</h2>
+<ol class="steps">
+<li><h3>Find the technique under its tactic.</h3><p>Open the <a href="https://attack.mitre.org/matrices/ics/">ICS Matrix</a>, scroll right to Impair Process Control and select Modify Parameter. On a small screen, use your browser’s Find in Page feature to locate the name. Check the ID, Tactic and Sub-techniques fields on the technique page.</p></li>
+<li><h3>Find the citation for this particular case.</h3><p>Under Procedure Examples on the <a href="https://attack.mitre.org/techniques/T0836/">T0836 page</a>, find <code>S0603</code>. Follow the footnote at the end of the Stuxnet row to the <a href="https://docs.broadcom.com/doc/security-response-w32-stuxnet-dossier-11-en">W32.Stuxnet Dossier</a>. Record the research title and URL. A footnote number alone may point elsewhere if the list changes.</p></li>
+<li><h3>Trace the mapping back from the software page.</h3><p>Open the <a href="https://attack.mitre.org/software/S0603/">Stuxnet software page</a> and confirm its Type is MALWARE. Under Techniques Used, find <code>T0836</code>, check that the Domain is ICS and read the Use column. The two pages show the same mapping. Count the underlying research only once.</p></li>
+<li><h3>Separate the historical record from defensive guidance.</h3><p>Back on the technique page, Audit (M0947) under Mitigations suggests checking the integrity and authenticity of changes. Follow Detection Strategy to <a href="https://attack.mitre.org/detectionstrategies/DET0776/">DET0776</a>. Its analytic AN1908 mentions device logs and alarms. Ask whether the equipment generates these records and whether your team retains them.</p></li>
+</ol>
+</section>
+
+<section id="attack-stix">
+<h2>Find the same row in the STIX 2.1 snapshot</h2>
+<p>The live site changes over time. The handbook uses <a href="https://raw.githubusercontent.com/mitre-attack/attack-stix-data/6c3719993d0401de199203ecc3f369544d9e091c/ics-attack/ics-attack-19.1.json">MITRE’s pinned ICS 19.1 JSON file</a>. Keep three version numbers separate. <strong>19.1</strong> identifies the dataset release. For T0836, <code>x_mitre_version</code> is <strong>1.3</strong> and the STIX <code>spec_version</code> is <strong>2.1</strong>. See the <a href="https://attack.mitre.org/resources/attack-data-and-tools/">official guide to data formats</a>.</p>
+<p>Use the <a href="23-stix.html#stix-relationships">relationship exercise from chapter 23</a>. Open the snapshot in a text editor and search for the first full identifier below. Find the object whose <code>type</code> is <code>relationship</code>. Then look up each endpoint by matching its reference value to an object’s <code>id</code>.</p>
+<div class="terminal" data-output><div class="terminal-title">Selected relationship fields to find in ICS 19.1</div><pre><code>id                 relationship--50b3247a-ea71-455e-b299-f00666c05146
+source_ref         malware--088f1d6e-0783-47c6-9923-9c79b2af43d4
+relationship_type  uses
+target_ref         attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722</code></pre></div>
+<p>In each endpoint’s <code>external_references</code>, look for the <code>external_id</code> from <code>mitre-attack</code>. The source should be Stuxnet (S0603) and the target Modify Parameter (T0836). Return to the <strong>relationship itself</strong> and read its description and references. You should find the same research paper. You have now traced one procedure example to two objects and the citation supporting their relationship.</p>
+</section>
+
+<section id="attack-opencti">
+<h2>Check direction, authorship and citations in OpenCTI</h2>
+<p>If you completed the <a href="21-open-source-intelligence.html#mitre-expanded-verify">ICS import and verification in chapter 21</a>, you can inspect the data directly. If you have yet to set up OpenCTI, locate the two endpoints, the arrow and the author in the screenshot below, then check the verification record.</p>
+<ol class="steps">
+<li><h3>Confirm the domain from the technique.</h3><p>Under <code>Techniques → Attack patterns</code>, search for Modify Parameter. Check T0836, its external link and the Impair Process Control tactic. If you only see Enterprise data, check whether the ICS source has been imported.</p></li>
+<li><h3>Open the relationship from the software.</h3><p>Under <code>Arsenal → Malware</code>, search for Stuxnet and check its S0603 external reference. Under <code>Knowledge → Attack patterns</code>, find Modify Parameter and open the existing Uses relationship. Read the arrow from left to right as “Stuxnet used the Modify Parameter technique.”</p></li>
+<li><h3>Check who made that claim.</h3><p>Compare Description, Author and Marking on the relationship. Find External References and check that the citation leads to the same research. Author shows The MITRE Corporation. Creators identifies who created the record in the platform. The research authors appear in the citation.</p></li>
+</ol>
+<figure class="screenshot-figure"><a class="screenshot-link" href="../assets/screenshots/opencti-ics-evidence.jpg" target="_blank" rel="noopener"><img src="../assets/screenshots/opencti-ics-evidence.jpg" alt="Stuxnet Knowledge view showing a relationship from Malware to Modify Parameter on the left and separate Author and Creators fields on the right" width="1280" height="720" loading="lazy" decoding="async"><span class="screenshot-zoom">View screenshot</span></a><figcaption>OpenCTI 7.261124.0 Community Edition lab. Check the arrow, description and copyright marking on the left. Compare the author and creator on the right. The full citation falls outside this view, so check it in the record below.</figcaption></figure>
+<details><summary>How does the verification record connect this relationship to the snapshot?</summary>
+<p>Open the <a href="../verification/mitre-expanded.txt">chapter 21 verification record</a> and locate an ICS check ending in <code>RESULT PASS</code>. Find <code>PASS direct source relationship</code> and check the source, target, <code>uses</code> and <code>"is_inferred": false</code>. The next line, <code>RELATION provenance</code>, lists the source relationship ID, the description comparison and the research URL.</p>
+<p>The <a href="../lab/mitre-expanded-check.py">verification script</a> compares the relationship’s description, author and citations. A pass confirms that the lab read back this public record. The condition of any plant’s equipment remains unknown.</p>
+</details>
+<p>The <a href="../verification/stix-attack.txt">December 19 Docker check</a> compared 109 previously imported ICS techniques against the pinned source and verified this relationship. The original import date appears on the WORK line.</p>
+</section>
+
+<section id="attack-troubleshooting">
+<h2>What if the screen and snapshot disagree?</h2>
+<div class="table-wrap"><table><thead><tr><th>What you see</th><th>What to check next</th></tr></thead><tbody>
+<tr><td>The website has changed</td><td>Save the access date and Version Permalink. Reproduce the exercise with the <a href="21-open-source-intelligence.html#mitre-expanded-pins">pinned source and SHA-256</a> and record the differences between releases.</td></tr>
+<tr><td>Same technique name, different identifiers</td><td>Distinguish the ATT&amp;CK external ID, the source STIX ID and the internal UUID in the OpenCTI URL. Check your local T0836 against the <code>sample_id</code> from your own verification run.</td></tr>
+<tr><td>The kill chain name has a version suffix</td><td>The snapshot’s <code>kill_chain_name</code> is <code>mitre-ics-attack</code>. This lab read back <code>mitre-ics-attack-v19</code> from the platform. In both places, <code>phase_name</code> is <code>impair-process-control</code>.</td></tr>
+<tr><td>Both objects appear but the relationship is missing</td><td>Check filters, account visibility and the verification record for this run. If you only find an inferred link, mark the source relationship as unverified and leave the data intact for review.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="attack-exercise">
+<h2>Reply to the operator with a traceable citation</h2>
+<p>Return to the fictional ticket. All you have is a report of unusual motor speed. Write three sentences covering what the public research documented, what the ticket establishes and which record you would request. Put each citation next to the claim it supports.</p>
+<details><summary>Write your reply, then compare it with this example</summary>
+<p>According to the <a href="https://attack.mitre.org/techniques/T0836/">T0836 procedure example</a> in ATT&amp;CK ICS 19.1 and its cited <a href="https://docs.broadcom.com/doc/security-response-w32-stuxnet-dossier-11-en">W32.Stuxnet Dossier</a>, Stuxnet (S0603) changed drive parameters. The ticket reports unusual speed alone, so we cannot confirm a parameter change or link it to Stuxnet. Please ask the equipment owner to use the device ID and time window to compare parameter change logs, values before and after each change, and maintenance approvals.</p>
+</details>
+<details><summary>How would a maintenance approval change your assessment?</summary>
+<p>Check the device, time and time zone, operator, parameter name and scope of approval. If the change record matches on all counts, routine maintenance has supporting evidence. An approval alone leaves execution unconfirmed. If device logs are unavailable, document the gap and leave the question open.</p>
+</details>
+<p>Ask a colleague to follow your citations from T0836 back to S0603 and the original research. Once they can retrieve the same evidence and explain what the ticket still lacks, continue with the <a href="12-capstone.html#public-source-case">public-source reporting exercise in chapter 12</a>.</p>
+<p><small>MITRE ATT&amp;CK® and ATT&amp;CK® are registered trademarks of The MITRE Corporation. This independent tutorial has no MITRE endorsement. When copying or distributing source material, preserve the original copyright notice, license and markings. Consult the <a href="https://attack.mitre.org/resources/legal-and-branding/terms-of-use/">terms of use</a> and <a href="https://attack.mitre.org/resources/legal-and-branding/">branding guidelines</a>.</small></p>
+</section>

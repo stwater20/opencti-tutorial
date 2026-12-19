@@ -64,11 +64,16 @@ async function loadSearch() {
 }
 function search() {
   if (!searchIndex) return;
-  const query = input.value.trim().toLocaleLowerCase();
+  const query = input.value.trim().toLocaleLowerCase()
+    .replace(/\bmitre[\s-]*att(?:a|&|＆)ck\b/g, 'mitre att&ck')
+    .replace(/\bstix(?=2\.1\b)/g, 'stix ');
   const terms = query.split(/\s+/).filter(Boolean);
   const matches = searchIndex.filter(item => terms.every(term => (item.title + item.text).toLocaleLowerCase().includes(term)));
   if (terms.length) {
-    const titleScore = item => terms.filter(term => item.title.toLocaleLowerCase().includes(term)).length;
+    const titleScore = item => {
+      const title = item.title.toLocaleLowerCase();
+      return terms.filter(term => title.includes(term)).length + Number(title.startsWith(query));
+    };
     matches.sort((a, b) => titleScore(b) - titleScore(a));
   }
   results.replaceChildren();

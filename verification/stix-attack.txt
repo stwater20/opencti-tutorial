@@ -1,0 +1,33 @@
+OpenCTI 7.261124.0 • 2026-12-19 • Docker Compose • local lab
+The core services were restarted with their existing volumes. Credentials and local configuration are excluded.
+Commands below use the lab Compose file and a local Docker context. Run from the repository root.
+
+1. Fresh STIX import of a fictional report (the connector check assigns a new report ID).
+$ docker compose -f lab/compose.yaml cp lab/sample-bundle.json worker:/tmp/sectools-sample.json
+$ docker compose -f lab/compose.yaml exec -T worker python < lab/connector-check.py
+PASS fixture: valid STIX 2.1; fictional reserved .example domain
+PASS uploaded STIX file to platform import area
+PASS connector -> queue -> worker: imported report can be queried
+PASS new work complete without errors; old report cannot satisfy this run
+PASS imported observable: connector-check.example
+RESULT {"report_id": "17a00da9-7259-4c36-8816-b8e53272962a", "uploaded_file": "import/global/sectools-connector-ca080a8d5c61.json"}
+
+2. Fresh STIX export of the separate chapter 05 training report.
+$ docker compose -f lab/compose.yaml exec -T worker python < lab/export-check.py
+PASS export request: new connector work requested
+PASS export connector: fresh work completed without errors
+PASS S3 file download: STIX report and uses relationship verified
+RESULT {"objects": 6, "bytes": 4367}
+
+3. Read back the pre-existing MITRE ATT&CK® ICS 19.1 import. No new connector import was requested.
+The existing work timestamp below is distinct from the verification timestamp.
+$ docker compose -f lab/compose.yaml exec -T -e SOURCE_LAB_LABEL=ics -e SOURCE_LAB_ACTION=baseline -e SOURCE_LAB_TIMEOUT=90 worker python < lab/mitre-expanded-check.py
+VERIFY UTC 2026-12-19T05:13:47.044136+00:00 action=baseline label=ics
+SOURCE ics {"after_connector_revoked_filter": 2152, "expected_attack_patterns": 109, "raw_objects": 2174, "sha256": "a91f659d6d03095e84089630b098edb2ed9d5cd5b1ea41369b27846cd32f2a43", "types_after_filter": {"attack-pattern": 109, "campaign": 9, "course-of-action": 52, "identity": 1, "intrusion-set": 14, "malware": 30, "marking-definition": 1, "relationship": 1657, "x-mitre-analytic": 97, "x-mitre-asset": 18, "x-mitre-collection": 1, "x-mitre-data-component": 36, "x-mitre-data-source": 17, "x-mitre-detection-strategy": 97, "x-mitre-matrix": 1, "x-mitre-tactic": 12}, "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/6c3719993d0401de199203ecc3f369544d9e091c/ics-attack/ics-attack-19.1.json", "version": "ATT&CK ICS 19.1"}
+WORK ics {"completed_time": "2026-12-02T07:54:52.757Z", "errors": [], "id": "work_76a96260-973f-4a2f-bc16-1d3f8727c7e8_2026-12-02T07:54:33.195Z", "status": "complete", "timestamp": "2026-12-02T07:54:33.195Z", "tracking": {"import_expected_number": 987, "import_processed_number": 987}}
+PASS direct source relationship {"createdBy": {"id": "40c66171-b175-415b-a1c1-4785dedbae5e", "name": "The MITRE Corporation"}, "from": {"id": "4a7f114b-fda2-40e6-972b-574d71740b5a", "name": "Stuxnet"}, "id": "95facf2d-a7ac-4810-a4ea-7c03de9ce8ad", "is_inferred": false, "relationship_type": "uses", "to": {"id": "ed5874c8-ecd5-4107-bac2-218c8c8e1d25", "name": "Modify Parameter", "x_mitre_id": "T0836"}}
+RELATION provenance {"description_matches": true, "references": [["Nicolas Falliere, Liam O Murchu, Eric Chien February 2011", "https://docs.broadcom.com/doc/security-response-w32-stuxnet-dossier-11-en"]], "source_stix_id": "relationship--50b3247a-ea71-455e-b299-f00666c05146"}
+PASS source readback ics {"matched_attack_patterns": 109, "sample_id": "ed5874c8-ecd5-4107-bac2-218c8c8e1d25", "unique_internal_ids": 109, "work_expected": 987, "work_id": "work_76a96260-973f-4a2f-bc16-1d3f8727c7e8_2026-12-02T07:54:33.195Z"}
+SAMPLE ics {"external_references": [{"external_id": "T0836", "source_name": "mitre-attack", "url": "https://attack.mitre.org/techniques/T0836"}], "id": "ed5874c8-ecd5-4107-bac2-218c8c8e1d25", "name": "Modify Parameter", "statement_marking_retained": true, "x_mitre_id": "T0836"}
+LIMIT Counts cover all non-revoked source attack patterns, not every STIX/custom object type. CAPEC ATTACK references are citations, not generated causal relationships. Fixed snapshots do not prove a future upstream update works.
+RESULT PASS

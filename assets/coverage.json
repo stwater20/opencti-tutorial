@@ -542,6 +542,11 @@
           "slug": "04-data-model",
           "label": "資料模型與 STIX",
           "anchor": "model-objects"
+        },
+        {
+          "slug": "23-stix",
+          "label": "STIX 2.1 物件與關係",
+          "anchor": "stix-relationships"
         }
       ],
       "verification": "未逐項實測；已驗證流程另列於第 13 章"
@@ -980,6 +985,11 @@
           "slug": "16-ingestion-workbench",
           "label": "Feed、Mapper 與草稿審核",
           "anchor": "ingestion-files"
+        },
+        {
+          "slug": "23-stix",
+          "label": "STIX 2.1 物件與關係",
+          "anchor": "stix-import"
         }
       ],
       "verification": "未逐項實測；已驗證流程另列於第 13 章"
@@ -1402,6 +1412,11 @@
           "slug": "17-automation-sharing",
           "label": "Playbook、自動化與分享",
           "anchor": "automation-export-fintel"
+        },
+        {
+          "slug": "23-stix",
+          "label": "STIX 2.1 物件與關係",
+          "anchor": "stix-export"
         }
       ],
       "verification": "未逐項實測；已驗證流程另列於第 13 章"

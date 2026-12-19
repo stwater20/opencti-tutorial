@@ -541,6 +541,11 @@
           "slug": "04-data-model",
           "label": "Data model and STIX",
           "anchor": "model-objects"
+        },
+        {
+          "slug": "23-stix",
+          "label": "STIX 2.1 objects and relationships",
+          "anchor": "stix-relationships"
         }
       ],
       "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
@@ -979,6 +984,11 @@
           "slug": "16-ingestion-workbench",
           "label": "Feeds, mappers and drafts",
           "anchor": "ingestion-files"
+        },
+        {
+          "slug": "23-stix",
+          "label": "STIX 2.1 objects and relationships",
+          "anchor": "stix-import"
         }
       ],
       "verification": "Not individually tested; verified workflows are listed separately in chapter 13",
@@ -1401,6 +1411,11 @@
           "slug": "17-automation-sharing",
           "label": "Automation and sharing",
           "anchor": "automation-export-fintel"
+        },
+        {
+          "slug": "23-stix",
+          "label": "STIX 2.1 objects and relationships",
+          "anchor": "stix-export"
         }
       ],
       "verification": "Not individually tested; verified workflows are listed separately in chapter 13",

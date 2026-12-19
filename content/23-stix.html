@@ -1,0 +1,125 @@
+<section id="stix-bundle">
+<h2>打開 STIX 2.1 檔案，先找出報告在談什麼</h2>
+<p>同事交給你一份 JSON，說裡面有個網域。誰建立了這個 Report 物件？網域出現在報告的哪裡？有人真的看過連線紀錄嗎？打開<a href="../lab/sample-bundle.json">教學用的 sample-bundle.json</a>，只要讀三個物件，就能回答前兩題，也能看出第三題還缺哪些資料。</p>
+<p>STIX（Structured Threat Information Expression）讓不同工具用一套共同的欄位交換威脅情資。最外層的 <code>type</code> 是 <code>bundle</code>，<code>id</code> 識別這一包資料。展開 <code>objects</code> 陣列，才會看到每個物件各自的 <code>spec_version</code>、<code>type</code> 和 <code>id</code>。這三個物件都標示為 2.1。</p>
+<div class="table-wrap"><table><thead><tr><th>物件類型</th><th>先讀哪個欄位</th><th>這份檔案告訴我們什麼</th></tr></thead><tbody>
+<tr><td><code>identity</code></td><td><code>name</code>、<code>identity_class</code></td><td>SecTools Lab 是虛構的組織。要確認它在報告中的角色，還得看報告怎麼引用它。</td></tr>
+<tr><td><code>domain-name</code></td><td><code>value</code></td><td>記錄的網域是 <code>connector-check.example</code>。</td></tr>
+<tr><td><code>report</code></td><td><code>name</code>、<code>description</code>、<code>published</code></td><td>「SecTools Lab — Connector 匯入驗證」用來測試匯入流程。說明明確註記網域用途未知。</td></tr>
+</tbody></table></div>
+<p>Identity 和 Report 都屬於 STIX Domain Object（SDO），用來描述情資中的實體或概念。Domain Name 屬於 STIX Cyber-observable Object（SCO），用來描述可觀測的技術資料。把物件放進同一個 Bundle，只說明它們一起傳送。要找出它們之間的關聯，請看<a href="https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html">OASIS STIX 2.1 規格第 8 節與第 4.16 節</a>的 Bundle 和 Report 定義。</p>
+</section>
+
+<section id="stix-references">
+<h2>沿著兩個引用，找回物件建立者與網域</h2>
+<p>先在檔案裡搜尋 <code>"type": "report"</code>，往下找到這兩個欄位。試著把其中一個完整識別碼貼進編輯器的搜尋列。除了報告裡的引用，還會找到另一個物件的 <code>id</code>。</p>
+<div class="terminal" data-output><div class="terminal-title">原始 Report 節錄，僅保留兩個欄位</div><pre><code>{
+  "created_by_ref": "identity--6494538f-b825-4a13-b6ed-5330e9261745",
+  "object_refs": [
+    "domain-name--80045241-a6a1-5a4d-b381-c7c52718be7f"
+  ]
+}</code></pre></div>
+<p><code>created_by_ref</code> 指向建立這個 Report 物件的 Identity，也就是 SecTools Lab。依<a href="https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html">STIX 2.1 規格第 3.2 與 3.5 節</a>，這個欄位可能指向製作資料的工具或組織，未必是原文撰稿人。<code>object_refs</code> 則是報告提及的物件清單，這裡只有一個網域。</p>
+<p>在儲存庫根目錄開啟 Bash 或 Zsh，使用 Python 3 執行以下練習。程式依完整 ID 查找物件，調換陣列順序也能讀出答案。最後三行會在記憶體中的索引副本移除一筆資料，模擬只拿到部分內容的情況。不需要啟動 Docker，也不會改寫檔案。</p>
+<div class="terminal"><div class="terminal-title">離線練習 · 解析引用，再模擬缺少一個物件</div><pre><code>python3 - lab/sample-bundle.json &lt;&lt;'PY'
+import json, sys
+from pathlib import Path
+
+bundle = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+objects = bundle["objects"]
+by_id = {obj["id"]: obj for obj in objects}
+if len(by_id) != len(objects):
+    raise SystemExit("Multiple objects with the same id")
+report, = [obj for obj in objects if obj["type"] == "report"]
+creator = by_id[report["created_by_ref"]]
+print("creator:", creator["name"])
+for ref in report["object_refs"]:
+    obj = by_id[ref]
+    print("subject:", obj["type"], obj.get("value", obj.get("name")))
+
+partial = by_id.copy()
+del partial[report["object_refs"][0]]
+print("missing:", [ref for ref in report["object_refs"] if ref not in partial])
+PY</code></pre></div>
+<details><summary>執行後，為什麼會看到 missing？</summary>
+<div class="terminal" data-output><div class="terminal-title">使用原始範例得到的結果</div><pre><code>creator: SecTools Lab
+subject: domain-name connector-check.example
+missing: ['domain-name--80045241-a6a1-5a4d-b381-c7c52718be7f']</code></pre></div>
+<p>前兩行用了完整索引。第三行刻意拿副本查找，才會列出找不到的網域 ID。若在真實檔案遇到缺項，先追查來源是否分批傳送，或接收端是否已有該物件。這段程式只適用於一份報告、每個 ID 一筆資料的練習檔，無法取代完整的 STIX 驗證。</p></details>
+</section>
+
+<section id="stix-observations">
+<h2>報告提到網域，能算一次觀測嗎？</h2>
+<p>找出這份報告的 <code>published</code>。它記錄發布時間。即使 <code>created</code>、<code>modified</code> 和它碰巧相同，也沒有任何一個欄位能告訴你用戶端何時查詢過這個網域。</p>
+<div class="table-wrap"><table><thead><tr><th>想回答的問題</th><th>STIX 2.1 怎麼表達</th><th>本例有嗎？</th></tr></thead><tbody>
+<tr><td>談的是哪個網域？</td><td><code>domain-name</code> 的 <code>value</code> 保存網域值。</td><td>有。用途仍未知。</td></tr>
+<tr><td>在哪段時間看到幾次？</td><td><code>observed-data</code> 用 <code>object_refs</code> 引用觀測對象，並記錄 <code>first_observed</code>、<code>last_observed</code> 和 <code>number_observed</code>。</td><td>沒有。不能自行把次數填成 1。</td></tr>
+<tr><td>哪些條件符合分析師提出的偵測模式？</td><td><code>indicator</code> 以 <code>pattern</code>、<code>pattern_type</code> 描述比對條件與語法，<code>valid_from</code> 表示開始生效的時間。若有 <code>valid_until</code>，須晚於生效時間。</td><td>沒有。檔案未提供偵測判斷。</td></tr>
+</tbody></table></div>
+<p>試讀這個語法範例 <code>[domain-name:value = 'connector-check.example']</code>。冒號左側指定物件類型，右側指定要比對的屬性，等號後面是預期值。這只是一段 STIX Pattern。原檔沒有這段模式，也沒有足夠依據把網域列入封鎖名單。進一步可對照<a href="https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html">規格第 4.7、4.14 與 9 節</a>。</p>
+</section>
+
+<section id="stix-relationships">
+<h2>讀懂一條有方向的 uses 關係</h2>
+<p>回到原始檔搜尋 <code>"type": "relationship"</code>，你會找到零筆。前面的兩個引用直接寫在 Report 裡。若要表達「某個活動群集使用了某個惡意程式」，則可以建立一個有自己 ID 的 Relationship，屬於 STIX Relationship Object（SRO）。</p>
+<p>換到<a href="../lab/verify.py">另一份虛構案例</a>「SecTools Lab — 釣魚事件建模練習」。程式以 OpenCTI 的 <code>fromId</code> 與 <code>toId</code> 建立關係。下表列出匯出成 STIX 後要核對的欄位。你可以在本章的<a href="#stix-export">匯出練習</a>下載檔案，把 ID 對到兩端的物件名稱，就能用一句話說出關係方向。</p>
+<div class="table-wrap"><table><thead><tr><th>欄位</th><th>查找方式</th><th>案例中的答案</th></tr></thead><tbody>
+<tr><td><code>source_ref</code></td><td>用完整 ID 找到起點物件，讀取名稱。</td><td>Demo Intrusion Set</td></tr>
+<tr><td><code>relationship_type</code></td><td>讀取關係動詞。</td><td>uses（使用）</td></tr>
+<tr><td><code>target_ref</code></td><td>用完整 ID 找到終點物件，讀取名稱。</td><td>Demo Malware</td></tr>
+</tbody></table></div>
+<p><a href="../verification/api.txt">API 實測紀錄</a>確認了 <strong>Demo Intrusion Set → uses → Demo Malware</strong>。報告還收錄 <code>login.example</code>，但這條關係的兩端都沒有它。查找端點時，請使用 STIX 檔內的完整 ID。OpenCTI 內部 ID 和 ATT&amp;CK 技術編號各有用途，不能直接代入。關係定義見<a href="https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html">規格第 5.1 節</a>，平台擴充則見<a href="https://docs.opencti.io/latest/usage/data-model/">官方資料模型</a>。</p>
+</section>
+
+<section id="stix-import">
+<h2>匯入三個物件，再從報告查回網域</h2>
+<p>以下兩節都會寫入資料。請先完成<a href="02-docker.html#docker-quickstart">本機部署</a>，確認目前的 Docker context 指向隔離實驗環境，並從儲存庫根目錄執行指令。這套 <a href="../lab/compose.yaml">Compose 設定</a>會自動處理 JSON，並關閉匯入前審核。其他環境請依<a href="https://docs.opencti.io/latest/usage/import-files/">官方檔案匯入流程</a>檢查草稿或工作台的待審項目。</p>
+<div class="terminal"><div class="terminal-title">把三物件範例複製到 Worker，再上傳到平台</div><pre><code>docker compose -f lab/compose.yaml cp lab/sample-bundle.json worker:/tmp/sectools-sample.json
+docker compose -f lab/compose.yaml exec -T worker python &lt; lab/connector-check.py</code></pre></div>
+<ol class="steps">
+<li><h3>記下這一輪的檔名。</h3><p><a href="../lab/connector-check.py">匯入程式</a>先用 <code>stix2.parse</code> 解析原檔，再替報告換新 ID，並在名稱加上隨機後綴。從輸出的 <code>uploaded_file</code> 找到後綴，例如這次紀錄中的 <code>732da3c34214</code>。每次重跑都會新增報告。</p></li>
+<li><h3>對照工作和報告。</h3><p>在 Integrations 找出 SecTools Lab Import STIX 的 Works，核對檔名、完成狀態與錯誤。再到 Analyses → Reports，搜尋該後綴，開啟這一輪的報告。</p></li>
+<li><h3>親自查核引用。</h3><p>確認 Report 物件的建立者為 SecTools Lab，並在該報告的 Observables 分頁找出 <code>connector-check.example</code>。程式會分別搜尋報告與網域，沒有逐項檢查報告的引用。這一步能排除只在全站搜尋到舊網域的情況。</p></li>
+</ol>
+<details><summary>查看匯入程式實際查核的項目</summary><div class="terminal" data-output data-kind="verified"><div class="terminal-title">既有實測紀錄 · import.txt</div><pre><code>{{evidence:import.txt}}</code></pre></div></details>
+</section>
+
+<section id="stix-export">
+<h2>下載另一份報告，核對匯出的關係</h2>
+<p>接著要驗證 <code>uses</code>，所以改用有這條關係的釣魚事件建模練習。第一行建立或沿用案例，第二行透過<a href="../lab/export-check.py">匯出程式</a>要求一次新的完整匯出。可以單獨做這個練習，無須先匯入三物件範例。</p>
+<div class="terminal"><div class="terminal-title">準備案例，再要求 STIX JSON 匯出</div><pre><code>docker compose -f lab/compose.yaml exec -T worker python &lt; lab/verify.py
+docker compose -f lab/compose.yaml exec -T worker python &lt; lab/export-check.py</code></pre></div>
+<p>依<a href="https://docs.opencti.io/latest/usage/export/">官方匯出說明</a>，<code>simple</code> 以指定實體為主，<code>full</code> 會一併匯出直接關聯的內容。匯出前分別確認允許納入的內容標記與匯出檔本身的存取標記。完整匯出仍有範圍限制。</p>
+<figure class="screenshot-figure"><a class="screenshot-link" href="../assets/screenshots/opencti-export.jpg" target="_blank" rel="noopener" aria-label="放大檢視報告的匯出檔清單"><img src="../assets/screenshots/opencti-export.jpg" alt="釣魚事件建模練習的 Data 分頁右側列出兩筆 JSON 匯出檔及下載圖示。" width="1280" height="720" loading="lazy" decoding="async"><span class="screenshot-zoom">放大檢視</span></a><figcaption><strong>先核對報告標題，再選本次產生的檔案。</strong>開啟報告的 Data → Exported Files，依檔名和時間找到這一輪的匯出檔，按該列的下載圖示。<small>本機實際畫面 · OpenCTI 7.261124.0 · 2026-11-29</small></figcaption></figure>
+<div class="terminal" data-output data-kind="verified"><div class="terminal-title">既有實測紀錄 · export.txt</div><pre><code>{{evidence:export.txt}}</code></pre></div>
+<p>這次下載的 Bundle 有 6 個物件，共 4,367 位元組。程式確認檔案含有 Report 和至少一條 uses 關係。<strong>這兩份報告不同，不能用 6 減去 3 推算匯入多了幾個物件。</strong>匯出程式也沒有把檔案存到你的主機，若想核對方向，請依上圖自行下載。</p>
+<details><summary>用 Python 讀取下載檔，核對 uses 的兩端</summary>
+<p>把下方的 <code>./export.json</code> 換成剛下載的檔案路徑。這段程式假設每個 ID 只出現一次，且兩個端點都在檔內並有名稱。</p>
+<div class="terminal"><div class="terminal-title">離線讀取下載的教學報告</div><pre><code>python3 - ./export.json &lt;&lt;'PY'
+import json, sys
+from pathlib import Path
+
+objects = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))["objects"]
+by_id = {obj["id"]: obj for obj in objects}
+if len(by_id) != len(objects):
+    raise SystemExit("Multiple objects with the same id")
+for obj in objects:
+    if obj["type"] == "relationship" and obj["relationship_type"] == "uses":
+        source = by_id[obj["source_ref"]]
+        target = by_id[obj["target_ref"]]
+        print(source["name"], "--uses--&gt;", target["name"])
+PY</code></pre></div>
+<p>請將輸出與前面的 API 方向比對。預期會看到 <code>Demo Intrusion Set --uses--&gt; Demo Malware</code>。若沒有任何輸出，代表這份檔案裡沒找到符合條件的關係。</p></details>
+<p>對照<a href="../verification/stix-attack.txt">12 月 19 日的 Docker 複驗紀錄</a>，可以看到新匯入工作與另一份報告的匯出結果。驗收時請比對物件類型和關係方向，檔案大小與內部識別碼可能隨環境改變。</p>
+</section>
+
+<section id="stix-troubleshooting">
+<h2>從第一個對不上的欄位開始排錯</h2>
+<div class="table-wrap"><table><thead><tr><th>現象</th><th>下一步</th></tr></thead><tbody>
+<tr><td>JSON 解析成功，STIX 解析失敗</td><td>依錯誤指出的物件類型檢查必要欄位、版本與 ID 前綴。Report 的 <code>object_refs</code> 要用陣列，即使只引用一個物件。</td></tr>
+<tr><td>程式出現 <code>KeyError</code></td><td>先讀缺少的鍵。若是欄位名，確認物件類型。若是完整 ID，回頭搜尋原始檔，確認目標物件是否隨檔交付。</td></tr>
+<tr><td>工作完成，報告卻找不到</td><td>核對本次檔名後綴、草稿狀態與帳號可見範圍。若等待超過程式設定的 180 秒，查看<a href="06-connectors.html#connector-check">Connector 和 Worker 紀錄</a>。</td></tr>
+<tr><td>匯出檔沒有 uses</td><td>確認報告標題、匯出模式與標記範圍。先在原報告的 Relationships 核對方向，再比對檔案。三物件範例本來就沒有這條關係。</td></tr>
+</tbody></table></div>
+<p>最後，試著用一句話回覆一開始的同事。你可以說「SecTools Lab 的匯入測試報告提到 connector-check.example，網域用途未知，檔案沒有提供連線觀測紀錄。」接著到<a href="24-mitre-attack.html">第 24 章 MITRE ATT&amp;CK®</a>，練習把相同的查找方式用在技術、外部編號與關係上。</p>
+</section>

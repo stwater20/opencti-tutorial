@@ -1,0 +1,83 @@
+<section id="attack-matrix">
+<h2>從一張工單選對矩陣</h2>
+<p>假設值班同事傳來一張工單，上頭只寫著「馬達轉速異常，會是 Stuxnet 嗎？」先問一句，<strong>變的是量測到的轉速，還是設備裡的設定值？</strong> 這個差別會影響你能把行為對應到哪一項技術，甚至決定目前有沒有足夠資料做對應。</p>
+<p><a href="https://attack.mitre.org/">MITRE ATT&amp;CK®</a> 把公開研究記載的攻擊行為整理成知識庫。先依要查的行為選擇領域（Domain），再從矩陣找線索。只用瀏覽器就能完成官網練習，後半段可用本章截圖和驗證紀錄，或在已匯入資料的 OpenCTI 跟著查。</p>
+<div class="table-wrap"><table><thead><tr><th>官方矩陣</th><th>你想釐清的問題</th><th>選擇依據</th></tr></thead><tbody>
+<tr><td><a href="https://attack.mitre.org/matrices/enterprise/">Enterprise</a></td><td>工程師的雲端帳號發生什麼事？</td><td>調查重點是企業端點、身分系統或雲端服務。</td></tr>
+<tr><td><a href="https://attack.mitre.org/matrices/mobile/">Mobile</a></td><td>手機上的應用程式接觸了哪些資料？</td><td>調查重點是 Android、iOS 裝置或影響行動裝置的網路行為。</td></tr>
+<tr><td><a href="https://attack.mitre.org/matrices/ics/">ICS</a></td><td>控制設備的參數曾被改動嗎？</td><td>調查重點是工業控制系統（Industrial Control Systems）與實體製程。本例從這裡開始。</td></tr>
+</tbody></table></div>
+<p>同一座工廠裡，調查工程師帳號和調查控制參數可以用到不同矩陣。先把問題分開寫，你就能說明每個技術編號對應的是哪一段行為。</p>
+</section>
+
+<section id="attack-terms">
+<h2>戰術、技術、子技術和程序各回答什麼？</h2>
+<p>報告裡常見的 TTPs 指戰術（Tactics）、技術（Techniques）與程序（Procedures）。讀矩陣時，先看欄名，再往下讀格子。遇到可以展開的技術，再看有沒有更細的分類。可搭配<a href="https://attack.mitre.org/resources/faq/">官方常見問題</a>核對用語。</p>
+<div class="table-wrap"><table><thead><tr><th>概念</th><th>要問的問題</th><th>在本例怎麼讀</th></tr></thead><tbody>
+<tr><td>戰術 Tactic</td><td>想達成什麼目的？</td><td><a href="https://attack.mitre.org/tactics/TA0106/">TA0106 · Impair Process Control</a> 這一欄收錄干擾製程控制的行為。</td></tr>
+<tr><td>技術 Technique</td><td>用了哪一類手法？</td><td><a href="https://attack.mitre.org/techniques/T0836/">T0836 · Modify Parameter</a> 描述修改工控設備參數的行為。</td></tr>
+<tr><td>子技術 Sub-technique</td><td>官方有沒有再細分？</td><td>T0836 沒有子技術。看同欄另一項 <a href="https://attack.mitre.org/techniques/T1693/">T1693 · Modify Firmware</a>，其中的 <a href="https://attack.mitre.org/techniques/T1693/001/">T1693.001 · System Firmware</a> 就是子技術。</td></tr>
+<tr><td>程序 Procedure</td><td>研究記載了哪個具體案例？</td><td>T0836 的 Procedure Examples 有一列說明 Stuxnet 曾更動變頻器的最高頻率設定。這段描述才是程序範例，S0603 是軟體編號。</td></tr>
+</tbody></table></div>
+<div class="note"><strong>試著在矩陣找兩次 Modify Firmware。</strong><p>它出現在 Persistence 和 Impair Process Control 等欄位，點進去都會看到 T1693。同一技術可能服務多個目的。要還原事件先後順序，得另外找帶有時間的觀察紀錄。</p></div>
+</section>
+
+<section id="attack-walkthrough">
+<h2>從矩陣查到原始研究，再反向核對</h2>
+<ol class="steps">
+<li><h3>從戰術欄找到技術。</h3><p>開啟 <a href="https://attack.mitre.org/matrices/ics/">ICS Matrix</a>，往右找到 Impair Process Control，點選欄內的 Modify Parameter。小螢幕可用瀏覽器的「在頁面中尋找」搜尋名稱。進入技術頁後，核對 ID、Tactic 和 Sub-techniques 三欄。</p></li>
+<li><h3>找出支持這個案例的引用。</h3><p>在 <a href="https://attack.mitre.org/techniques/T0836/">T0836 技術頁</a>找到 Procedure Examples，搜尋 <code>S0603</code>，沿 Stuxnet 那一列末尾的註腳找到 <a href="https://docs.broadcom.com/doc/security-response-w32-stuxnet-dossier-11-en">W32.Stuxnet Dossier</a>。記下研究名稱與網址。若只抄下註腳號碼，日後清單順序一變就很難查回原文。</p></li>
+<li><h3>從軟體頁走回來。</h3><p>開啟 <a href="https://attack.mitre.org/software/S0603/">Stuxnet 軟體頁</a>，確認 Type 為 MALWARE。在 Techniques Used 搜尋 <code>T0836</code>，核對 Domain 為 ICS，再讀 Use 欄。兩個頁面呈現的是同一筆對應，引用同一篇研究只能算一份來源。</p></li>
+<li><h3>把查到的事實和防禦建議分開。</h3><p>回到技術頁，Mitigations 裡的 Audit（M0947）提醒你查核變更是否可信。Detection Strategy 連到 <a href="https://attack.mitre.org/detectionstrategies/DET0776/">DET0776</a>，其中的 AN1908 提到設備日誌與警報。先問設備是否會產生這些紀錄，再問團隊有沒有保存。</p></li>
+</ol>
+</section>
+
+<section id="attack-stix">
+<h2>在 STIX 2.1 快照裡找回這一列</h2>
+<p>官網會更新。本手冊使用 <a href="https://raw.githubusercontent.com/mitre-attack/attack-stix-data/6c3719993d0401de199203ecc3f369544d9e091c/ics-attack/ics-attack-19.1.json">MITRE 固定的 ICS 19.1 JSON</a>。這裡有三個版本號，各自回答不同問題。<strong>19.1</strong> 是資料集版本，T0836 的 <code>x_mitre_version</code> 是 <strong>1.3</strong>，這筆物件的 <code>spec_version</code> 是 <strong>2.1</strong>。可對照<a href="https://attack.mitre.org/resources/attack-data-and-tools/">官方資料格式說明</a>。</p>
+<p>沿用<a href="23-stix.html#stix-relationships">第 23 章讀關係的方法</a>。用文字編輯器開啟快照，搜尋下方第一個完整識別碼。找到 <code>type</code> 為 <code>relationship</code> 的物件，再分別用兩端的參照值搜尋對應物件的 <code>id</code>。</p>
+<div class="terminal" data-output><div class="terminal-title">ICS 19.1 關係欄位摘錄，供搜尋比對</div><pre><code>id                 relationship--50b3247a-ea71-455e-b299-f00666c05146
+source_ref         malware--088f1d6e-0783-47c6-9923-9c79b2af43d4
+relationship_type  uses
+target_ref         attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722</code></pre></div>
+<p>查看兩端物件的 <code>external_references</code>，找出來源為 <code>mitre-attack</code> 的 <code>external_id</code>。起點應為 Stuxnet（S0603），終點應為 Modify Parameter（T0836）。最後回到<strong>關係本身</strong>，讀它的描述和外部引用，你會找到前面那份研究。這樣就能把一列程序範例還原成兩個物件和一條有出處的關係。</p>
+</section>
+
+<section id="attack-opencti">
+<h2>在 OpenCTI 核對方向、作者和引用</h2>
+<p>已有第 21 章的 <a href="21-open-source-intelligence.html#mitre-expanded-verify">ICS 匯入與驗收結果</a>，就能直接查詢。若還沒架設平台，先看下方實機截圖，試著找出左右兩端、箭頭方向和作者，再開啟驗證紀錄核對。</p>
+<ol class="steps">
+<li><h3>從技術確認領域。</h3><p>到 <code>Techniques → Attack patterns</code> 搜尋 Modify Parameter，核對 T0836、外部連結和 Impair Process Control。若只有 Enterprise 資料，請先確認 ICS 來源是否已匯入。</p></li>
+<li><h3>從軟體開啟關係。</h3><p>到 <code>Arsenal → Malware</code> 搜尋 Stuxnet，核對 S0603 的外部引用。從 <code>Knowledge → Attack patterns</code> 找到 Modify Parameter，開啟既有的 Uses 關係。請把它讀成「Stuxnet 使用了修改參數這項技術」。</p></li>
+<li><h3>檢查這句話的出處。</h3><p>在關係詳情比對 Description、Author 和 Marking。往下找 External References，確認能追溯到同一篇研究。畫面裡的 Author 是 The MITRE Corporation，Creators 顯示的是平台建立者，原研究的作者則要到引用中查看。</p></li>
+</ol>
+<figure class="screenshot-figure"><a class="screenshot-link" href="../assets/screenshots/opencti-ics-evidence.jpg" target="_blank" rel="noopener"><img src="../assets/screenshots/opencti-ics-evidence.jpg" alt="Stuxnet 的 Knowledge 關係詳情，左側由 Malware 指向 Modify Parameter，右側分列 Author 與 Creators" width="1280" height="720" loading="lazy" decoding="async"><span class="screenshot-zoom">放大截圖</span></a><figcaption>OpenCTI 7.261124.0 社群版實驗畫面。左側能看到方向、說明和著作權標記，右側可比對作者與建立者。截圖未顯示引用全文，請在下方紀錄查證。</figcaption></figure>
+<details><summary>在實測紀錄中，怎麼確認這條關係來自快照？</summary>
+<p>開啟<a href="../verification/mitre-expanded.txt">第 21 章實測紀錄</a>，找到以 <code>RESULT PASS</code> 結束的 ICS 驗收段落。搜尋 <code>PASS direct source relationship</code>，核對起點、終點、<code>uses</code> 與 <code>"is_inferred": false</code>。下一行 <code>RELATION provenance</code> 列出來源關係 ID、說明比對結果與研究網址。</p>
+<p><a href="../lab/mitre-expanded-check.py">驗收程式</a>把這條關係的說明、作者與引用拿來比對。通過代表這筆公開資料已讀回，不能據此判斷任何工廠的設備狀態。</p>
+</details>
+<p><a href="../verification/stix-attack.txt">12 月 19 日的 Docker 複驗</a>逐筆比對先前匯入的 109 筆 ICS 技術和這條關係。紀錄中 WORK 這一行顯示原本的匯入時間。</p>
+</section>
+
+<section id="attack-troubleshooting">
+<h2>畫面和快照對不起來時，先查哪裡？</h2>
+<div class="table-wrap"><table><thead><tr><th>遇到的狀況</th><th>下一步</th></tr></thead><tbody>
+<tr><td>官網的內容變了</td><td>記下查閱日期與 Version Permalink。重現本例時，回到<a href="21-open-source-intelligence.html#mitre-expanded-pins">固定來源和 SHA-256</a>，分別記錄兩版差異。</td></tr>
+<tr><td>技術名稱相同，識別碼卻不同</td><td>先看你比的是 ATT&amp;CK 外部編號、STIX 來源 ID，還是 OpenCTI 網址裡的內部 UUID。用你這一輪在本機驗收 ICS 資料時取得的 <code>sample_id</code> 核對本機的 T0836。</td></tr>
+<tr><td>Kill Chain 名稱多了版本尾碼</td><td>快照的 <code>kill_chain_name</code> 是 <code>mitre-ics-attack</code>，本次平台讀回的是 <code>mitre-ics-attack-v19</code>。兩邊的 <code>phase_name</code> 都是 <code>impair-process-control</code>。</td></tr>
+<tr><td>兩個物件都找到了，卻看不到關係</td><td>檢查篩選條件、帳號可見範圍與本輪驗收紀錄。若只能找到推論關係，先記為「來源關係待確認」，保留現況供查證，避免手動補線。</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="attack-exercise">
+<h2>練習回覆值班同事，附上可查證的來源</h2>
+<p>回到開頭那張虛構工單。目前只有轉速異常的描述。請用三句話回覆，交代公開研究記載了什麼、現有資料能支持什麼，以及你想請同事提供哪份紀錄。把引用放在它支持的句子旁。</p>
+<details><summary>寫完再展開，對照一份回覆範例</summary>
+<p>依據 ATT&amp;CK ICS 19.1 的 <a href="https://attack.mitre.org/techniques/T0836/">T0836 程序範例</a>及其引用的 <a href="https://docs.broadcom.com/doc/security-response-w32-stuxnet-dossier-11-en">W32.Stuxnet Dossier</a>，Stuxnet（S0603）曾更動變頻器參數。工單只提到轉速異常，目前無法確認參數曾被修改，也無法判定與 Stuxnet 有關。請設備負責人依異常時段和設備編號，核對參數變更日誌、變更前後值與維護核准單。</p>
+</details>
+<details><summary>如果找到一張核准單，結論會怎麼變？</summary>
+<p>先比對設備、時間與時區、操作者、參數名稱和核准範圍。若變更紀錄全部吻合，例行維護就有了佐證。若只有核准單，仍要確認工作是否實際執行。若設備缺少日誌，請列出缺少的紀錄，保留未知。</p>
+</details>
+<p>請同事只靠你的引用，從 T0836 找回 S0603 和研究原文。能查回同一筆資料，也能說清楚工單仍缺什麼，就可以接著做<a href="12-capstone.html#public-source-case">第 12 章的公開來源報告練習</a>。</p>
+<p><small>MITRE ATT&amp;CK® 與 ATT&amp;CK® 是 The MITRE Corporation 的註冊商標。本章為獨立教學，未獲 MITRE 背書。複製或散布來源資料時，請保留原始著作權聲明、授權條文與標記，並查閱<a href="https://attack.mitre.org/resources/legal-and-branding/terms-of-use/">使用條款</a>及<a href="https://attack.mitre.org/resources/legal-and-branding/">品牌規範</a>。</small></p>
+</section>
