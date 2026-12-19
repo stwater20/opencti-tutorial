@@ -5,6 +5,7 @@ achievement tracker. Its browser-local progress is a separate feature.
 """
 from html import escape
 import json
+from support import support_links
 
 
 COPY = {
@@ -59,7 +60,6 @@ COPY = {
         "terms": "使用與授權",
         "credit": "網站策劃",
         "independent": "獨立學習遊戲，非 OpenCTI 或 Filigran 官方產品。",
-        "github": "GitHub 給星",
         "footer_label": "維護、政策與官方資源",
     },
     "en": {
@@ -113,7 +113,6 @@ COPY = {
         "terms": "Terms & licenses",
         "credit": "Website planning",
         "independent": "An independent learning game, not an official OpenCTI or Filigran product.",
-        "github": "Star on GitHub",
         "footer_label": "Maintenance, policies and official resources",
     },
 }
@@ -175,6 +174,7 @@ def build_game(root, base, version, date):
   <script src="{prefix}assets/game-model.js?v={version}" defer></script>
   <script src="{prefix}assets/intel-grove.js?v={version}" defer></script>
   <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
+  <link rel="stylesheet" href="{prefix}assets/support.css?v={version}">
 </head>
 <body>
 <div class="game-page">
@@ -185,7 +185,6 @@ def build_game(root, base, version, date):
       <a class="handbook-link" href="{home}">{c['home']}</a>
       <a class="language-link" href="{alternate}" lang="{'zh-Hant' if en else 'en'}" hreflang="{'zh-Hant' if en else 'en'}" aria-label="{c['switch_label']}">{c['switch']}</a>
       <a class="sectools-link" href="{cta}">SecTools.tw</a>
-      <a class="github-link" href="https://github.com/stwater20/opencti-tutorial" target="_blank" rel="noopener noreferrer" aria-label="{c['github']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg><span>GitHub</span></a>
     </nav>
   </header>
   <main class="game-root" id="game-root" tabindex="-1">
@@ -237,11 +236,12 @@ def build_game(root, base, version, date):
     <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" id="live-status"></p>
     <noscript><div class="no-script">{c['noscript']} <a href="{home}">{c['home']}</a></div></noscript>
   </main>
+</div>
   <footer class="game-footer">
     <div class="footer-meta"><span>{c['maintained']} <a href="{cta}">SecTools.tw</a> {c['maintained_tail']}</span><span>{version}</span><span class="planning-credit">{c['credit']} <a href="https://sectools.tw/about/sean">陳勝舢 博士 (Dr. Sheng-Shan Chen)</a></span></div>
     <nav aria-label="{c['footer_label']}"><a href="https://filigran.io/products/opencti">{c['official']}</a><a href="../privacy.html">{c['privacy']}</a><a href="../terms.html">{c['terms']}</a><span class="independent-note">{c['independent']}</span></nav>
+    {support_links(lang)}
   </footer>
-</div>
 <dialog id="game-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-copy">
   <div class="dialog-emblem" aria-hidden="true">✦</div>
   <h2 id="dialog-title"></h2>

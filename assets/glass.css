@@ -50,9 +50,7 @@ html[lang="en"] .sidebar nav a { gap: 7px; }
 .header-nav { font-size: .875rem; gap: 22px; }
 .header-nav .sectools-link { color: #fff; background: linear-gradient(140deg,#007fa7,#00648f); border: 1px solid #00648f; box-shadow: 0 3px 9px #006b961b, 0 1px 0 #ffffff30 inset; border-radius: 9px; padding: 10px 15px; }
 .header-nav .sectools-link:hover { background: #005b82; color: #fff; }
-.header-nav .github-star { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 9px 12px; border: 1px solid #c6dbe8; border-radius: 9px; background: #ffffffb8; color: #23465e; white-space: nowrap; box-shadow: 0 2px 7px #006b960a; }
-.header-nav .github-star:hover { background: #edf7ff; border-color: #86b6d3; color: #005b82; }
-.github-star svg { flex-shrink: 0; color: #a36d12; }
+.header-nav .search-trigger > span { font-size: inherit; line-height: 1.4; }
 .search-trigger { background: #ffffff9c; border-color: #d6e3ee; border-radius: 8px; color: #4f6b80; min-height: 40px; }
 kbd { border-color: #d8e4ec; color: #638094; border-radius: 4px; }
 .sidebar { top: var(--header-offset, var(--header)); height: calc(100dvh - var(--header-offset, var(--header))); background: rgba(242,248,253,.8); border-right-color: #dce7f0; -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); padding: 30px 18px 24px; }
@@ -209,11 +207,24 @@ article td { color: #45657b; min-width: 135px; }
 article tr:last-child td { border-bottom: 0; }
 article tbody tr:nth-child(even) { background: #fbfdff; }
 article td code { overflow-wrap: anywhere; }
-.chapter-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 32px; border-top: 1px solid #cfdfeb; margin: 26px 0; }
-.chapter-card { display: flex; flex-direction: column; gap: 8px; padding: 24px 4px; border-bottom: 1px solid #dce8f1; text-decoration: none; min-width: 0; transition: background .2s; }
-.chapter-card:hover { background: linear-gradient(90deg,#eef8fe,#fff); }
+.chapter-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin: 26px 0; }
+.chapter-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #d4e4ef;
+  border-radius: 18px;
+  background: linear-gradient(125deg,#f5fbff,#fff);
+  text-decoration: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.chapter-card:is(:hover,:focus-visible) { background: #eef8fe; border-color: #8fbed7; box-shadow: 0 6px 20px #206e9212; }
+.chapter-card .section-kicker { margin: 0; }
+.chapter-card .card-read { margin-top: auto; padding-top: 4px; }
 .chapter-card h3 { color: #1d5778; font-size: 1.0625rem; margin: 0; line-height: 1.65; }
-.chapter-card p { color: #5e7a8e; font-size: .875rem; line-height: 1.85; margin: 0; }
+.chapter-card p { color: #45677d; font-size: 1rem; line-height: 1.8; margin: 0; }
 .chapter-card small,.chapter-card .chapter-number { color: #55859f; font-size: .75rem; letter-spacing: .04em; }
 .learning-paths { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin: 28px 0; }
 .learning-paths>a,.learning-paths>div { padding: 21px; border: 1px solid #d5e5f0; background: linear-gradient(135deg,#f0f8fd,#ffffffc9); border-radius: 10px; box-shadow: 0 1px 0 #fff inset; text-decoration: none; min-width: 0; }
@@ -274,35 +285,32 @@ dialog input { border-color: #bdd8e8; border-radius: 8px; font-size: 1rem; paddi
   .header-nav .sectools-link { font-size: .875rem; }
   .header-nav .search-trigger { font-size: .875rem; }
   .header { padding-inline: 20px; }
-  .chapter-grid { gap: 0 20px; }
+  .chapter-grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
   .graph-node span { font-size: .75rem; }
   .graph-node small { font-size: .625rem; }
 }
 @media (max-width:720px) {
-  :root { --header: 116px; }
+  :root { --header: 62px; }
   .header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "identity menu" "actions actions";
+    flex-wrap: wrap;
     height: auto;
     min-height: var(--header);
     align-content: center;
-    gap: 6px 10px;
-    padding: 10px max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));
+    gap: 4px 8px;
+    padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
   }
   .brand { font-size: 1.0625rem; gap: 7px; }
   .brand-icon { width: 31px; height: 31px; }
   .header-nav .sectools-link { display: inline-flex; align-items: center; background: transparent; box-shadow: none; border: none; color: #00688f; font-size: .875rem; padding: 8px 0; white-space: nowrap; }
   .header-nav .sectools-link:hover { background: transparent; color: #004b70; }
-  .header-nav .search-trigger { font-size: 0; }
-  .header .header-identity { grid-area: identity; flex-wrap: wrap; gap: 4px 10px; }
-  .header .menu-toggle { grid-area: menu; min-height: 44px; min-width: 44px; white-space: nowrap; }
-  .header .header-nav { grid-area: actions; min-width: 0; width: 100%; margin: 0; flex-wrap: wrap; justify-content: flex-end; gap: 6px 10px; }
+  .header .header-identity { flex-wrap: wrap; gap: 4px 6px; }
+  .header .menu-toggle { min-width: 44px; white-space: nowrap; }
+  .header .header-nav { min-width: 0; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; gap: 4px 10px; }
   .header-nav > a, .header-nav > button { flex-shrink: 0; min-height: 44px; }
-  .header-nav .github-star { min-height: 44px; padding: 8px 10px; font-size: .875rem; }
-  .header-nav .search-trigger { min-width: 44px; width: 44px; min-height: 44px; padding: 4px 11px; }
+  .header-nav .search-trigger { width: 44px; padding: 0; justify-content: center; }
+  .header-nav .search-trigger span, .header-nav .search-trigger kbd { display: none; }
   .menu-toggle { color: #285b79; border-color: #cce0ee; border-radius: 6px; font-size: .875rem; padding: 7px 8px; background: #ffffffb8; }
-  .header .language-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+  .header .language-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border: 0; }
   .sidebar { width: min(300px,calc(100vw - 32px)); background: rgba(245,250,254,.97); box-shadow: 15px 12px 50px #1644672b; }
   .sidebar nav a { font-size: .875rem; min-height: 42px; }
   .hero { padding: 40px 25px 38px; min-height: 0; }
@@ -348,10 +356,7 @@ dialog input { border-color: #bdd8e8; border-radius: 8px; font-size: 1rem; paddi
   .table-wrap,.table-scroll { border-radius: 8px; }
   article table { min-width: 510px; }
   article th,article td { padding: 12px 14px; }
-  .chapter-grid { grid-template-columns: 1fr; gap: 0; }
-  .chapter-card { padding: 22px 1px; }
-  .chapter-card h3 { font-size: 1.0625rem; }
-  .chapter-card p { font-size: .875rem; }
+  .chapter-card { padding: 20px clamp(16px,5vw,22px); border-radius: 16px; }
   .chapter-pagination { grid-template-columns: 1fr; gap: 12px; padding-bottom: 32px; }
   .roadmap-row p { font-size: .875rem; }
   .roadmap-row h3 { font-size: 1rem; }
@@ -364,15 +369,26 @@ dialog input { border-color: #bdd8e8; border-radius: 8px; font-size: 1rem; paddi
   .site-footer .footer-links { gap: 12px 20px; }
   .site-footer small,.site-footer p:last-child { font-size: .75rem; }
 }
+@media (max-width:460px) {
+  .header-nav .sectools-link span { display: none; }
+  .header { padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); gap: 4px; }
+  .header .header-nav { gap: 6px; }
+  .header .header-identity { gap: 2px; }
+  .header .menu-toggle { padding-inline: 5px; }
+}
 @media (max-width:380px) {
-  .header { padding-inline: 10px; gap: 6px; }
-  .header-nav { gap: 7px; }
-  .header-nav .github-star { width: 44px; padding: 8px; justify-content: center; }
-  .header-nav .github-star span { display: none; }
+  .header .brand-icon { display: none; }
   .brand { font-size: 1rem; gap: 5px; }
   .hero,.chapter-hero { padding-inline: 21px; }
   .reading-layout { padding-inline: 21px; }
   h1 { font-size: 2.05rem; }
+}
+@media (max-width:350px) {
+  .header .header-identity { gap: 0; }
+  .header .header-nav { gap: 4px; }
+  .header-nav .sectools-link { font-size: .8125rem; }
+  .header .menu-toggle { padding-inline: 3px; }
+  .header .brand { font-size: .9375rem; }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .header,.sidebar { background: #f4f9fd; }

@@ -44,6 +44,8 @@
 
 v1.10.0 再加入官方 ICS ATT&CK 19.1 與 CAPEC 3.9，Compose 在 `lab/compose.mitre-expanded.yaml`。完整核對 109／559 個未撤回攻擊模式及同批次重播識別碼，演練 CAPEC 404 後復原，並建立使用既有 Stuxnet → T0836 關係的來源分析報告。驗收程式 `lab/mitre-expanded-check.py` 與原始紀錄 `verification/mitre-expanded.txt` 保留失敗反例與範圍限制；固定快照不代表已測長期排程或未來來源更新。
 
+v1.12.2 將 GitHub 連結與 Buy Me a Coffee 集中在雙語頁尾，手機導覽精簡成一列，放大字體時可自動換行。
+
 v1.12.1 修正手機導覽列、窄螢幕英文遊戲標題與語言切換擠壓，以及放大文字後的章節目錄位置。已透過原生 Chrome 響應式預覽檢查，範圍見 [verification/mobile-nav.txt](verification/mobile-nav.txt)。
 
 v1.12.0 新增獨立的 [情資森林 Intel Grove](https://octi-zh.sectools.tw/play/) 與[英文版](https://octi-zh.sectools.tw/en/play/)。原創 Canvas 橫向冒險包含跳躍、脈衝攻擊、升級、三座 OpenCTI 觀測站及雜訊核心；學習 Observable、依 DNS 證據建立關係及 TLP 分享範圍。提供鍵盤、觸控、免受傷模式、可閱讀的調查手記與本機存檔。遊戲不連線至 OpenCTI，不把遊戲 XP 當成情資 Confidence，也不改動手冊成就。
@@ -68,7 +70,7 @@ v1.8.0 加入首頁章節進度清單（全部／未讀／已讀）、側欄及�
 
 ## 編輯與建置
 
-v1.8.0 在全站右上角加入「GitHub 給星」連結，另開本手冊儲存庫，由讀者自行加星。手機使用雙列導覽，保留搜尋、SecTools.tw 與目錄；新增驗收 320px 窄螢幕。CSS 與 JavaScript 加上手冊版本參數，避免改版後沿用舊資源快取。
+v1.8.0 在全站右上角加入GitHub 連結，另開本手冊儲存庫，由讀者自行加星。手機使用雙列導覽，保留搜尋、SecTools.tw 與目錄；新增驗收 320px 窄螢幕。CSS 與 JavaScript 加上手冊版本參數，避免改版後沿用舊資源快取。
 
 網站是純靜態 HTML/CSS/JavaScript，建置只需 Python 標準庫，無 npm 套件或外部字型依賴。
 

@@ -1,0 +1,35 @@
+.st-support {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+}
+.maintenance .st-support { margin-top: 16px; }
+.st-support p { flex-basis: 100%; margin: 0; font-size: .9375rem; line-height: 1.7; text-wrap: pretty; color: #365871; }
+.st-support a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  font: 650 .9375rem/1.4 system-ui, sans-serif;
+  text-align: center;
+  text-decoration: none;
+}
+.st-support svg { flex: none; }
+.st-support .github-star { background: white; color: #21445e; border-color: #b8d3e5; }
+.st-support .github-star svg { color: #a36d12; }
+.st-support .github-star:hover { background: #e6f5ff; border-color: #7eaac5; }
+.st-support .st-coffee { color: #202419; background: #ffdd00; }
+.st-support .st-coffee:hover { background: #ffcf00; }
+.st-support a:focus-visible { outline: 3px solid #12678c; outline-offset: 3px; }
+@media (max-width: 480px) {
+  .st-support { width: 100%; gap: 8px; }
+  .st-support a { flex: 1 0 auto; padding-inline: 10px; font-size: .875rem; gap: 6px; }
+}
+@media print { .st-support { display: none; } }

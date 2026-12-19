@@ -36,7 +36,7 @@ button:disabled { opacity: .55; cursor: default; }
 }
 .skip-link { position: fixed; left: 12px; top: -100px; z-index: 30; padding: 12px; background: white; }
 .skip-link:focus { top: 12px; }
-.game-page { display: grid; grid-template-rows: auto minmax(330px, 1fr) auto; height: 100vh; height: 100svh; }
+.game-page { display: grid; grid-template-rows: auto minmax(330px, 1fr); height: 100vh; height: 100svh; }
 .game-header {
   display: flex;
   justify-content: space-between;
@@ -56,8 +56,6 @@ button:disabled { opacity: .55; cursor: default; }
 .top-links a:hover { color: var(--teal); }
 .sectools-link { color: var(--teal); }
 .language-link { border: 1px solid var(--line); padding: 6px 8px; border-radius: 7px; }
-.github-link { display: inline-flex; align-items: center; gap: 6px; }
-.github-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .game-root { position: relative; min-height: 0; isolation: isolate; overflow: hidden; background: #d9f0fc; }
 #game-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .scene-vignette { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 25px 60px rgba(21, 80, 93, .05); }
@@ -167,9 +165,8 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
   .game-brand small { font-size: .75rem; letter-spacing: .1em; }
   .top-links { min-width: 0; flex-wrap: wrap; gap: 6px 12px; font-size: .875rem; }
   .top-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
-  .language-link, .github-link { min-width: 44px; }
-  .github-link span, .top-links .handbook-link { display: none; }
-  .github-link svg { width: 20px; height: 20px; }
+  .language-link { min-width: 44px; }
+  .top-links .handbook-link { display: none; }
   .game-hud { top: 12px; left: 12px; width: 245px; gap: 8px; }
   .player-card { gap: 8px; padding: 9px; border-radius: 12px; }
   .level-medallion { min-width: 34px; border-radius: 10px; }
@@ -216,7 +213,7 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
   .attack-button, .jump-button { min-width: 55px; min-height: 58px; }
 }
 @media (max-height: 660px) {
-  .game-page { grid-template-rows: auto minmax(270px, 1fr) auto; }
+  .game-page { grid-template-rows: auto minmax(270px, 1fr); }
   .start-screen { align-items: flex-start; }
   .intro-panel { padding: 8px 0; }
   .intro-panel h1 { font-size: 2.4rem; }
@@ -229,7 +226,7 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 @media (max-height: 480px) and (min-width: 600px) {
   .game-header { min-height: 44px; padding-block: 4px; }
   .game-brand small { display: none; }
-  .game-page { grid-template-rows: auto minmax(250px, 1fr) auto; }
+  .game-page { grid-template-rows: auto minmax(250px, 1fr); }
   .game-hud { top: 10px; left: 12px; width: 255px; }
   .player-card { padding: 8px; }
   .quest-card { max-width: 235px; padding: 8px 10px; }
@@ -260,7 +257,7 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 /* Keep the English toolbar clear of the HUD on narrow portrait screens.
    The minimum scene height also leaves room between the quest and touch row. */
 @media (max-width: 360px) {
-  .game-page { grid-template-rows: auto minmax(400px, 1fr) auto; }
+  .game-page { grid-template-rows: auto minmax(400px, 1fr); }
   .game-tools {
     top: auto;
     bottom: 88px;
