@@ -27,10 +27,10 @@ for p in files:
     assert (ROOT/'VERSION').read_text().strip() in s,(p,'version')
     header=s.split('<header ',1)[1].split('</header>',1)[0]
     footer=s.split('<footer ',1)[1].split('</footer>',1)[0]
-    assert 'github.com' not in header and 'buymeacoffee.com' not in header,(p,'support belongs in footer')
+    assert 'github.com' not in header and 'ko-fi.com' not in header,(p,'support belongs in footer')
     assert footer.count('class="st-support"')==1 and '給星' not in footer,(p,'support copy')
     support=footer.split('class="st-support"',1)[1].split('</div>',1)[0]
-    for url in ['https://github.com/stwater20/opencti-tutorial','https://buymeacoffee.com/stwater20']:
+    for url in ['https://github.com/stwater20/opencti-tutorial','https://ko-fi.com/stwater20']:
         assert support.count(f'href="{url}"')==1,(p,'support link',url)
 for p,x in parsed.items():
     for link in x.links:
