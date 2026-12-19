@@ -60,7 +60,7 @@ v1.13.0 加入 [STIX 2.1](https://octi-zh.sectools.tw/chapters/23-stix.html)、[
 
 ## 首頁與導覽
 
-v1.15.0 在[繁中首頁](https://octi-zh.sectools.tw/)與[英文首頁](https://octi-zh.sectools.tw/en/)加入動態插畫，呈現 OpenCTI 如何串起情資報告、威脅行為者、可觀測資料與攻擊手法。插畫可手動暫停，捲出畫面時也會暫停。若讀者設定減少動態效果或停用 JavaScript，則顯示靜態插畫。兩個語言版本共用 [SVG 原稿](content/hero-network.svg) 和[動畫樣式](assets/hero.css)。
+v1.15.1 的[繁中首頁](https://octi-zh.sectools.tw/)與[英文首頁](https://octi-zh.sectools.tw/en/)共用 [OpenCTI 實測截圖](assets/screenshots/opencti-graph.jpg)。[SVG](content/hero-network.svg) 和 [CSS](assets/hero.css) 沿著已確認的 `uses` 關係標示方向。點開圖片可檢視原始截圖，再到[報告總覽](https://octi-zh.sectools.tw/#real-screenshots)核對網域沒有連線的原因。動畫可以手動暫停，捲出畫面時也會暫停。若讀者設定減少動態效果或停用 JavaScript，則顯示靜態截圖。
 
 v1.12.2 將 GitHub 連結與 Buy Me a Coffee 集中在雙語頁尾，手機導覽精簡成一列，放大字體時可自動換行。
 

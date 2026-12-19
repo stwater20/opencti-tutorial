@@ -142,6 +142,12 @@ if (screenshotLinks.length) {
   viewport.setAttribute('aria-label', 'Screenshot viewer; scroll to inspect enlarged details');
   const img = document.createElement('img'); img.decoding = 'async';
   let opener = null;
+  function focusGraph() {
+    // At native resolution, start on the uses edge instead of the navigation pane.
+    if (!opener?.classList.contains('map-view') || !viewer.classList.contains('is-detail')) return;
+    viewport.scrollLeft = img.clientWidth * (803 / 1280) - viewport.clientWidth / 2;
+    viewport.scrollTop = img.clientHeight * (407 / 720) - viewport.clientHeight / 2;
+  }
   function setImageDetail(detail) {
     viewer.classList.toggle('is-detail', detail);
     zoom.setAttribute('aria-pressed', String(detail));
@@ -151,6 +157,7 @@ if (screenshotLinks.length) {
   }
   img.addEventListener('load', () => {
     viewer.style.setProperty('--image-width', img.naturalWidth + 'px');
+    focusGraph();
   });
   img.addEventListener('error', () => {
     help.textContent = 'The screenshot could not load. Use Open original, or close the viewer and try again.';
@@ -158,7 +165,10 @@ if (screenshotLinks.length) {
   heading.append(title, close); controls.append(zoom, original);
   viewport.append(img); viewer.append(heading, controls, help, viewport); document.body.append(viewer);
   close.addEventListener('click', () => viewer.close());
-  zoom.addEventListener('click', () => setImageDetail(!viewer.classList.contains('is-detail')));
+  zoom.addEventListener('click', () => {
+    setImageDetail(!viewer.classList.contains('is-detail'));
+    focusGraph();
+  });
   viewer.addEventListener('close', () => {
     if (opener && opener.isConnected) opener.focus({ preventScroll: true });
   });
@@ -180,7 +190,7 @@ if (screenshotLinks.length) {
       viewer.style.setProperty('--image-width', (source?.naturalWidth || source?.width || 1280) + 'px');
       title.textContent = link.closest('figure')?.querySelector('figcaption strong')?.textContent || img.alt;
       setImageDetail(window.matchMedia('(max-width: 720px)').matches);
-      viewer.showModal(); viewport.scrollTop = 0; viewport.scrollLeft = 0; close.focus();
+      viewer.showModal(); viewport.scrollTop = 0; viewport.scrollLeft = 0; focusGraph(); close.focus();
     });
   });
 }

@@ -77,23 +77,31 @@ def home_hero(lang='zh-Hant'):
     en = lang == 'en'
     source = ROOT / ('content/en' if en else 'content') / 'home-hero.html'
     illustration = (ROOT / 'content/hero-network.svg').read_text()
-    labels = ('Report', 'Threat actor', 'Observable', 'Technique') if en else ('情資報告', '威脅行為者', '可觀測資料', '攻擊手法')
-    description = ('OpenCTI connects reports, threat actors, observables and techniques.'
-                   if en else 'OpenCTI 串起情資報告、威脅行為者、可觀測資料與攻擊手法。')
+    graph = ('../' if en else '') + 'assets/screenshots/opencti-graph.jpg'
+    description = ('OpenCTI lab graph. Demo Intrusion Set uses Demo Malware. The domain login.example has no recorded relationship.'
+                   if en else 'OpenCTI 實測關係圖。Demo Intrusion Set 使用 Demo Malware，網域 login.example 沒有已知關係。')
+    caption = '3 entities, 1 relationship' if en else '3 個實體，1 條關係'
+    expand = 'View original' if en else '放大原圖'
     pause, play = ('Pause animation', 'Play animation') if en else ('暫停動畫', '播放動畫')
-    network = f"""<div class="hero-art">
-      <div class="map-scene" role="img" aria-label="{description}">
-        {illustration}
-        <span class="map-label map-report">{labels[0]}</span>
-        <span class="map-label map-actor">{labels[1]}</span>
-        <span class="map-label map-observable">{labels[2]}</span>
-        <span class="map-label map-technique">{labels[3]}</span>
-        <strong class="map-name">OpenCTI</strong>
-      </div>
-      <button type="button" class="map-motion" hidden>
-        <span class="map-pause">{pause}</span><span class="map-play">{play}</span>
-      </button>
-    </div>"""
+    network = f"""<figure class="hero-art">
+      <a class="screenshot-link map-view" href="{graph}" target="_blank" rel="noopener">
+        <span class="map-scene">
+          <img src="{graph}" width="1280" height="720" fetchpriority="high" alt="{description}">
+          {illustration}
+        </span>
+        <span class="map-expand" title="{expand}">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+          <span>{expand}</span>
+        </span>
+      </a>
+      <figcaption>
+        <strong>{caption}</strong>
+        <button type="button" class="map-motion" hidden>
+          <span class="map-pause" title="{pause}"><span>{pause}</span></span>
+          <span class="map-play" title="{play}"><span>{play}</span></span>
+        </button>
+      </figcaption>
+    </figure>"""
     return source.read_text().replace('{{network}}', network)
 
 
