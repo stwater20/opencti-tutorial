@@ -25,8 +25,8 @@
 .st-support .github-star { background: white; color: #21445e; border-color: #b8d3e5; }
 .st-support .github-star svg { color: #a36d12; }
 .st-support .github-star:hover { background: #e6f5ff; border-color: #7eaac5; }
-.st-support .st-coffee { color: #202419; background: #ffdd00; }
-.st-support .st-coffee:hover { background: #ffcf00; }
+.st-support .st-coffee { color: inherit; background: transparent; font-weight: 500; font-size: 14px; padding-inline: 8px; }
+.st-support .st-coffee:hover { text-decoration: underline; text-underline-offset: 3px; }
 .st-support a:focus-visible { outline: 3px solid #12678c; outline-offset: 3px; }
 @media (max-width: 480px) {
   .st-support { width: 100%; gap: 8px; }
