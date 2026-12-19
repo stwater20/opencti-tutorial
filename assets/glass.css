@@ -93,16 +93,6 @@ h1>span { color: #007fa9; }
 .secondary:hover { background: #fff; border-color: #7eafca; }
 .hero-meta { font-size: .75rem; line-height: 1.7; color: #5d7b8f; gap: 12px; flex-wrap: wrap; }
 .hero-meta span+span:before { color: #7f9fb3; margin-right: 12px; }
-.hero-lines path { stroke: #4b9cbd; opacity: .55; }
-.orbit { border-color: #75b7d529; }
-.orbit-one { background: #ffffff21; box-shadow: 0 0 40px #ffffff26 inset; }
-.art-center { background: radial-gradient(circle at 25% 10%,#ffffffdf,#e2f2fbe0); border-color: #ffffff; box-shadow: 0 14px 45px #277ca321,0 0 0 1px #a7d0e65c,0 2px 1px #fff inset; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #00678e; width: 150px; height: 150px; }
-.center-symbol { color: #0087b4; }
-.art-center small { color: #416f88; font-size: .75rem; }
-.art-node { background: linear-gradient(130deg,#fffffff2,#f7fbff99); border: 1px solid #ffffff; color: #355f76; box-shadow: 0 8px 25px #3e82a115,0 0 0 1px #bedce85c; border-radius: 11px; font-size: .875rem; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-.art-node i,.node-technique i,.node-observable i { color: #0083ac; }
-.art-dot { background: #48a5c9; box-shadow: 0 0 0 7px #83c7e024; }
-.art-caption { color: #56829b; font-size: .625rem; letter-spacing: .12em; }
 .intro-strip { background: #f8fcff; border-color: #dfeaf2; font-size: .8125rem; }
 .strip-mark { color: #335b74; font-size: .875rem; }
 .intro-strip a { color: #006d96; font-size: .8125rem; }
@@ -274,7 +264,6 @@ dialog input { border-color: #bdd8e8; border-radius: 8px; font-size: 1rem; paddi
   .hero-copy>p { font-size: 1rem; }
   .hero-meta { font-size: .75rem; gap: 10px; }
   .hero-meta span+span:before { margin-right: 10px; }
-  .hero-art { transform: scale(.85); }
   .hero-actions .button { font-size: .875rem; }
   .chapter-hero { padding: 34px 40px; }
   .learning-paths { grid-template-columns: 1fr; gap: 10px; }
@@ -282,7 +271,6 @@ dialog input { border-color: #bdd8e8; border-radius: 8px; font-size: 1rem; paddi
 }
 @media (max-width:960px) {
   .hero { grid-template-columns: 1fr; }
-  .hero-art { display: none; }
   .header-nav .sectools-link { font-size: .875rem; }
   .header-nav .search-trigger { font-size: .875rem; }
   .header { padding-inline: 20px; }
@@ -393,7 +381,6 @@ dialog input { border-color: #bdd8e8; border-radius: 8px; font-size: 1rem; paddi
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .header,.sidebar { background: #f4f9fd; }
-  .art-center,.art-node { background: #f7fcff; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }

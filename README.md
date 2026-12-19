@@ -58,6 +58,10 @@ v1.10.0 再加入官方 ICS ATT&CK 19.1 與 CAPEC 3.9，Compose 在 `lab/compose
 
 v1.13.0 加入 [STIX 2.1](https://octi-zh.sectools.tw/chapters/23-stix.html)、[MITRE ATT&CK®](https://octi-zh.sectools.tw/chapters/24-mitre-attack.html) 兩篇實作與[首頁互動關係圖](https://octi-zh.sectools.tw/#stix-attack)。[Docker 複驗紀錄](verification/stix-attack.txt)分開標示全新 STIX 工作與既有 ICS 資料的讀回驗證。
 
+## 首頁與導覽
+
+v1.15.0 在[繁中首頁](https://octi-zh.sectools.tw/)與[英文首頁](https://octi-zh.sectools.tw/en/)加入動態插畫，呈現 OpenCTI 如何串起情資報告、威脅行為者、可觀測資料與攻擊手法。插畫可手動暫停，捲出畫面時也會暫停。若讀者設定減少動態效果或停用 JavaScript，則顯示靜態插畫。兩個語言版本共用 [SVG 原稿](content/hero-network.svg) 和[動畫樣式](assets/hero.css)。
+
 v1.12.2 將 GitHub 連結與 Buy Me a Coffee 集中在雙語頁尾，手機導覽精簡成一列，放大字體時可自動換行。
 
 v1.12.1 修正手機導覽列、窄螢幕英文遊戲標題與語言切換擠壓，以及放大文字後的章節目錄位置。已透過原生 Chrome 響應式預覽檢查，範圍見 [verification/mobile-nav.txt](verification/mobile-nav.txt)。

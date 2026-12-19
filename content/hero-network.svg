@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 332" aria-hidden="true" focusable="false" class="intel-map">
+  <defs>
+    <radialGradient id="map-aura">
+      <stop stop-color="#77d5ff" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#a1e6ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="map-tile" x2=".38" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#e3f5ff"/>
+    </linearGradient>
+    <linearGradient id="map-top" x2=".6" y2="1">
+      <stop stop-color="#c5efff"/><stop offset=".56" stop-color="#fff"/><stop offset="1" stop-color="#aae6ff"/>
+    </linearGradient>
+    <linearGradient id="map-edge">
+      <stop stop-color="#76ceef"/><stop offset=".05" stop-color="#bdeeff"/>
+      <stop offset=".47" stop-color="#6bc1f0"/><stop offset=".5" stop-color="#ddf8ff"/>
+      <stop offset=".55" stop-color="#58aee1"/><stop offset=".95" stop-color="#3398d0"/><stop offset="1" stop-color="#91dcfa"/>
+    </linearGradient>
+    <linearGradient id="map-shield" x1="0" y1="0" x2=".88" y2="1">
+      <stop stop-color="#64e3f2"/><stop offset=".38" stop-color="#12b5de"/>
+      <stop offset=".7" stop-color="#0784cc"/><stop offset="1" stop-color="#155eae"/>
+    </linearGradient>
+    <linearGradient id="map-glint" x2=".7" y2="1">
+      <stop stop-color="#fff" stop-opacity=".88"/><stop offset="1" stop-color="#e6ffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="map-rim" x2=".4" y2="1">
+      <stop stop-color="#fff"/><stop offset=".55" stop-color="#a4f0ff"/><stop offset="1" stop-color="#43b9ea"/>
+    </linearGradient>
+    <g id="map-satellite">
+      <rect x="-34" y="-28" width="68" height="68" rx="21" fill="#1c749f" opacity=".08"/>
+      <rect x="-34" y="-32" width="68" height="68" rx="20" fill="url(#map-edge)" stroke="#96cce5"/>
+      <rect x="-34" y="-35" width="68" height="68" rx="20" fill="url(#map-tile)" stroke="#fff" stroke-width="2"/>
+      <path d="M-30 4v-19q0-16 16-16h21" fill="none" stroke="#fff" stroke-width="2"/>
+    </g>
+    <g id="map-plate">
+      <path d="M149 186v12q0 7 10 12l77 42q14 7 28 0l77-42q10-5 10-12v-12Z"
+            fill="url(#map-edge)" stroke="#57abd5" stroke-width=".8"/>
+      <path d="M236 139q14-7 28 0l77 38q20 10 0 21l-77 42q-14 7-28 0l-77-42q-20-11 0-21Z"
+            fill="url(#map-top)" stroke="white" stroke-width="2.5"/>
+      <path d="M162 195l76 41q12 6 24 0l76-41" fill="none" stroke="#f9ffff" stroke-width="2"/>
+    </g>
+    <path id="map-crest" d="M250 39C275 55 295 60 317 64V113C317 152 292 182 250 202C208 182 183 152 183 113V64C205 60 225 55 250 39Z"/>
+    <path id="map-report" pathLength="100" d="M110 61H133Q155 61 155 83V104Q155 119 168 127L235 171"/>
+    <path id="map-actor" pathLength="100" d="M390 61H367Q345 61 345 83V104Q345 119 332 127L265 171"/>
+    <path id="map-observable" pathLength="100" d="M110 248H131Q150 248 150 229V222Q150 205 171 193L205 175"/>
+    <path id="map-technique" pathLength="100" d="M390 248H369Q350 248 350 229V222Q350 205 329 193L295 175"/>
+    <path id="map-star" d="M0-9Q1-1 8 0Q1 1 0 9Q-1 1-8 0Q-1-1 0-9Z"/>
+  </defs>
+
+  <!-- Thin orbital guides and four incoming paths. -->
+  <ellipse cx="250" cy="169" rx="240" ry="160" fill="url(#map-aura)"/>
+  <g stroke="#81bddc" fill="none">
+    <ellipse cx="250" cy="162" rx="226" ry="124" stroke-dasharray="3 7" opacity=".6"/>
+    <circle cx="250" cy="154" r="142" opacity=".25"/>
+    <circle cx="250" cy="154" r="123" opacity=".38" stroke-dasharray="2 5"/>
+    <path d="M27 163H473M250 12V296" opacity=".24" stroke-dasharray="1 6"/>
+  </g>
+  <g fill="#6bb6db">
+    <circle cx="24" cy="162" r="3"/><circle cx="476" cy="162" r="3"/>
+    <circle cx="179" cy="31" r="3"/><circle cx="321" cy="31" r="3"/>
+    <use href="#map-star" x="126" y="155"/><use href="#map-star" x="367" y="27"/>
+    <use href="#map-star" x="310" y="273"/><use href="#map-star" x="38" y="207"/>
+  </g>
+  <g fill="none" stroke="#78b9da" stroke-width="2" stroke-linecap="round">
+    <use href="#map-report"/><use href="#map-actor"/>
+    <use href="#map-observable"/><use href="#map-technique"/>
+    <g class="map-pulses" stroke-width="7" stroke-dasharray="2 110">
+      <use class="signal" href="#map-report" stroke="#258edd"/>
+      <use class="signal" href="#map-observable" stroke="#07ab9b"/>
+      <use class="signal" href="#map-actor" stroke="#6575e5"/>
+      <use class="signal" href="#map-technique" stroke="#037faf"/>
+    </g>
+  </g>
+
+  <!-- Bevels, diffused light and the knowledge graph above the two glass plates. -->
+  <ellipse cx="250" cy="262" rx="110" ry="28" fill="url(#map-aura)"/>
+  <use href="#map-plate" y="22" opacity=".68"/>
+  <use href="#map-plate"/>
+  <g stroke="#fff" stroke-linecap="round" stroke-width="3">
+    <path d="M284 235l9-5m5-3 3-1.5m5-3 3-1.5"/>
+  </g>
+  <ellipse cx="250" cy="193" rx="72" ry="29" fill="url(#map-aura)"/>
+  <g fill="none" stroke="#32b4dc">
+    <ellipse cx="250" cy="193" rx="56" ry="21" opacity=".38"/>
+    <ellipse class="map-wave" cx="250" cy="193" rx="45" ry="16" opacity=".45"/>
+  </g>
+  <g class="map-emblem" stroke-linejoin="round">
+    <use href="#map-crest" y="5" fill="#287abd" stroke="#479dd2" stroke-width="5"/>
+    <use href="#map-crest" fill="url(#map-shield)" stroke="url(#map-rim)" stroke-width="6"/>
+    <path d="M250 48C274 62 296 68 309 70V112C309 148 287 173 250 193C213 173 191 148 191 112V70C204 68 226 62 250 48Z"
+          fill="none" stroke="#b4f7ff" stroke-opacity=".68" stroke-width="1.6"/>
+    <path d="M250 44C271 57 294 64 313 67Q235 80 190 134Q186 123 186 110V66Q219 62 250 44Z" fill="url(#map-glint)" opacity=".56"/>
+    <path d="M250 48V193Q309 161 309 113V70Q279 65 250 48Z" fill="#075ca5" opacity=".13"/>
+    <g fill="#fff" stroke="#fff" stroke-width="3.5">
+      <path d="M218 100L250 119 281 97M250 119L230 149M250 119L275 145" fill="none"/>
+      <path d="M218 100L249 80 281 97 275 145 230 149Z" opacity=".46" stroke-width="2" fill="none"/>
+      <circle cx="218" cy="100" r="6"/><circle cx="281" cy="97" r="6"/>
+      <circle cx="249" cy="80" r="3"/><circle cx="230" cy="149" r="5"/><circle cx="275" cy="145" r="4"/>
+      <circle cx="250" cy="119" r="11" fill="#0a93c5"/><circle cx="250" cy="119" r="4" fill="#ddffff" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- Report, threat actor, observable, and technique. -->
+  <g stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g transform="translate(84 61)" stroke="#227ec7">
+      <use href="#map-satellite" stroke="none"/>
+      <path d="M-13-19H5L15-9V17Q15 20 12 20H-13Q-16 20-16 17V-16Q-16-19-13-19Z" fill="#ceebff"/>
+      <path d="M5-19V-9H15M-8-2H7M-8 5H7M-8 12H1"/>
+    </g>
+    <g transform="translate(416 61)" stroke="#6663c9">
+      <use href="#map-satellite" stroke="none"/>
+      <path d="M-21 15V7M-21-10V-18H-13M13-18H21V-10M21 7V15" opacity=".55"/>
+      <circle cy="-7" r="9" fill="#dfdfff"/>
+      <path d="M-15 17C-14 0 14 0 15 17Z" fill="#cacbff"/>
+    </g>
+    <g transform="translate(84 248)" stroke="#008c87">
+      <use href="#map-satellite" stroke="none"/>
+      <path d="M6 6L19 19" stroke-width="6"/><circle cx="-4" cy="-4" r="15" fill="#c4f7ee"/>
+      <path d="M-13-3H-9L-6-9-2 1 1-5H5" stroke-width="2.5"/>
+    </g>
+    <g transform="translate(416 248)" stroke="#087aa9">
+      <use href="#map-satellite" stroke="none"/>
+      <circle r="17" fill="#cdefff"/><circle r="9" fill="white"/>
+      <circle r="2"/><path d="M-22 0H-14M14 0H22M0-22V-14M0 14V22"/>
+    </g>
+  </g>
+</svg>

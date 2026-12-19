@@ -1,5 +1,17 @@
 // Generated English edition. Edit assets/app.js and scripts/i18n-js.json.
 'use strict';
+const illustration = document.querySelector('.hero-art');
+const motion = illustration?.querySelector('.map-motion');
+if (motion) {
+  motion.addEventListener('click', () => illustration.classList.toggle('is-paused'));
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      illustration.classList.toggle('is-away', !entry.isIntersecting);
+    }).observe(illustration);
+  }
+  motion.hidden = false;
+  illustration.classList.add('is-ready');
+}
 const menuButton = document.querySelector('.menu-toggle');
 const sidebar = document.querySelector('.sidebar');
 // Keep the drawer below the actual header when labels wrap or text is enlarged.
