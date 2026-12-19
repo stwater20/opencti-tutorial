@@ -1,0 +1,54 @@
+# Merge AFTER ../compose.yaml, via run.py. Tested immutable references from
+# verification/environment.json and verification/mitre-expanded-summary.json.
+# The eight core services run by default. Public ICS data requires an explicit opt-in.
+services:
+  redis:
+    image: redis@sha256:8a1efc5f479551822b47424ccae982026b633f28818eab0387348120a61e10e2
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch@sha256:cbf5cd6cfe5532a9c02d510c66d238bf329cd51fe3d57170a2a880aca7d47419
+  minio:
+    image: pgsty/silo@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329
+  rabbitmq:
+    image: rabbitmq@sha256:2831d9a97da910ec16d131abbb205f02e49933985af9d3d1521d257b17bfeb8c
+  opencti:
+    image: opencti/platform@sha256:5e7301b0215b6ef8febce4cc590a994a9c1b2faa508096c9962776600fbd3fce
+    ports: !override ["127.0.0.1:18081:8080"]
+    environment:
+      APP__BASE_URL: http://localhost:18081
+  worker:
+    image: opencti/worker@sha256:d2a2075180574e8fa18172b95c43afd7f9d6feaaa6f65ed959aac033e2509e16
+    environment:
+      NO_PROXY: opencti,localhost,127.0.0.1
+      no_proxy: opencti,localhost,127.0.0.1
+  connector-import:
+    image: opencti/connector-import-file-stix@sha256:3dd571ff082efe8b706520edf37f22d435b5c6f93ea22558f53df93c6c5f9ee8
+    environment:
+      NO_PROXY: opencti,localhost,127.0.0.1
+      no_proxy: opencti,localhost,127.0.0.1
+  connector-export:
+    image: opencti/connector-export-file-stix@sha256:53a2536e843a417ff08f8d019a05740437829cdd51511343579617cfa57ce67b
+    environment:
+      NO_PROXY: opencti,localhost,127.0.0.1
+      no_proxy: opencti,localhost,127.0.0.1
+  connector-mitre-ics:
+    profiles: [ics]
+    image: opencti/connector-mitre@sha256:d80cb96c3184cc4bbfacec8fb1fe726015d44abbe88983ee472ba2d0c9fe49b9
+    environment:
+      NO_PROXY: opencti,localhost,127.0.0.1
+      no_proxy: opencti,localhost,127.0.0.1
+      OPENCTI_URL: http://opencti:8080
+      OPENCTI_TOKEN: ${OPENCTI_ADMIN_TOKEN}
+      OPENCTI_TLS_REJECT_UNAUTHORIZED: 'true'
+      CONNECTOR_ID: 76a96260-973f-4a2f-bc16-1d3f8727c7e8
+      CONNECTOR_NAME: SecTools Lab MITRE ICS ATT&CK 19.1
+      CONNECTOR_AUTO_CREATE_SERVICE_ACCOUNT: 'false'
+      CONNECTOR_RUN_AND_TERMINATE: 'true'
+      CONNECTOR_LOG_LEVEL: info
+      MITRE_INTERVAL: '7'
+      MITRE_REMOVE_STATEMENT_MARKING: 'false'
+      MITRE_ENTERPRISE_FILE_URL: 'false'
+      MITRE_MOBILE_ATTACK_FILE_URL: 'false'
+      MITRE_ICS_ATTACK_FILE_URL: https://raw.githubusercontent.com/mitre-attack/attack-stix-data/6c3719993d0401de199203ecc3f369544d9e091c/ics-attack/ics-attack-19.1.json
+      MITRE_CAPEC_FILE_URL: 'false'
+    mem_limit: 2g
+    restart: 'no'

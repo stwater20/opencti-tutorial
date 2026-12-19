@@ -8,3 +8,11 @@ node_modules/
 .runtime/
 lab/backups/
 __pycache__/
+# Private material and local lab exports
+*.pem
+*.key
+*.p12
+*.pfx
+lab/**/backups/
+lab/**/exports/
+lab/**/secrets/

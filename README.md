@@ -6,6 +6,18 @@
 
 **English edition: [OpenCTI Hands-on Handbook](https://octi-zh.sectools.tw/en/)** · Original code: [MIT](LICENSE) · Original prose: [CC BY 4.0](CONTENT-LICENSE.md) · [Scope and third-party exclusions](LICENSING.md)
 
+**重現實測結果 · [Version-locked lab](lab/reproduce/README.md)**
+
+從空白資料卷建立第 5 章的虛構案例，驗證 STIX 匯入及匯出。固定八個核心服務與一個選用 MITRE 映像的摘要。使用本機新產生的密鑰，與一般教學環境分開。詳見[手冊第 2 章](https://octi-zh.sectools.tw/chapters/02-docker.html#docker-reproduce)與[實測證據](verification/reproduce.txt)。
+
+```sh
+git clone --branch v1.14.0 --depth 1 https://github.com/stwater20/opencti-tutorial.git opencti-replay
+cd opencti-replay
+python3 lab/reproduce/run.py verify
+```
+
+若要重現第 24 章真實公開情資，再執行 `python3 lab/reproduce/run.py ics`。完畢用 `python3 lab/reproduce/run.py stop` 停止，保留設定與資料。
+
 **一鍵啟動本機實驗：** 安裝並啟動 Docker、Compose v2 與 Python 3 後，在本專案根目錄執行 `bash lab/start.sh`。腳本會保留既有密鑰、啟動核心服務並驗證登入；`bash lab/stop.sh` 停止核心服務而不刪除資料。[完整一鍵部署教學](https://octi-zh.sectools.tw/chapters/02-docker.html#docker-quickstart)說明資源需求、專用 context 與排錯。這不是公網多人服務的部署模板。
 
 以完整可閱讀的章節，串起情資觀念、Docker 部署、資料模型、分析、Connector、GraphQL、安全、維運及驗證。網站採淺藍玻璃視覺，正文保留清楚對比，實驗紀錄使用可搜尋的 terminal 文字。
@@ -88,10 +100,16 @@ v1.9.0 起提供完整英文版於 [`/en/`](https://octi-zh.sectools.tw/en/)。�
 python3 scripts/build.py
 python3 scripts/check.py
 node --check assets/app.js
-python3 -m http.server 4173 --bind 127.0.0.1
+python3 scripts/check-reproduce.py
+# 先暫存要發布的公開檔案，然後檢查整份 Git 暫存區
+python3 scripts/check-release-secrets.py || exit 1
+# 僅預覽已檢查的 Git 暫存內容，避免提供工作目錄中的 .env
+preview_dir="$(mktemp -d)" || exit 1
+git checkout-index --all --prefix="$preview_dir/" || exit 1
+python3 -m http.server 4173 --bind 127.0.0.1 --directory "$preview_dir"
 ```
 
-開啟 `http://127.0.0.1:4173/`，修改後重新整理。
+開啟 `http://127.0.0.1:4173/`，修改後重新建置、暫存、檢查並匯出到新的預覽目錄。發布檢查會掃描 Git 暫存內容中的本機實驗密鑰與常見敏感檔案，不涵蓋舊提交、圖片畫面或經過轉換的密鑰。不要將工作目錄、私有設定檔或資料卷打包上傳。
 
 - `content/chapters.json`：章節順序、標題、SEO 說明。
 - `content/*.html`：文章來源。不要直接改 `chapters/` 的生成頁。

@@ -73,6 +73,7 @@ missing: ['domain-name--80045241-a6a1-5a4d-b381-c7c52718be7f']</code></pre></div
 
 <section id="stix-import">
 <h2>Import three objects and find the domain in the report</h2>
+<p>To repeat both connector checks without a prepared report, follow the <a href="02-docker.html#docker-reproduce">pinned replay lab</a>. The <code>verify</code> action creates the report and runs both checks in a separate project.</p>
 <p>The next two sections write data. Complete the <a href="02-docker.html#docker-quickstart">local setup</a>, check that your active Docker context points to the isolated lab, and run the commands from the repository root. The lab’s <a href="../lab/compose.yaml">Compose configuration</a> processes JSON automatically with pre-import review disabled. Elsewhere, follow the <a href="https://docs.opencti.io/latest/usage/import-files/">official file import workflow</a> to check drafts or workbenches for items awaiting review.</p>
 <div class="terminal"><div class="terminal-title">Copy the three-object sample into the Worker and upload it to the platform</div><pre><code>docker compose -f lab/compose.yaml cp lab/sample-bundle.json worker:/tmp/sectools-sample.json
 docker compose -f lab/compose.yaml exec -T worker python &lt; lab/connector-check.py</code></pre></div>

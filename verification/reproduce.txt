@@ -1,0 +1,57 @@
+OpenCTI handbook v1.14.0 | 2026-12-19 | Docker Compose replay
+Docker Engine 29.5.2 / Compose 5.6.1 / Python 3.9.6 / Linux aarch64 VM, 6 vCPUs, 16734244864 bytes memory
+Scope: new project sectools-opencti-replay-v1. One published port, 127.0.0.1:18081.
+Eight pinned core images and one optional MITRE image. See lab/reproduce/compose.lock.yaml and lock.json.
+
+First run: clean project, no prior project volumes or containers. New owner-only credentials
+outside the repository. Existing Docker image caches were available. No database copy.
+verify exited 0: authenticated, seeded and queried the training report, imported a fresh
+fixture and downloaded a separate six-object STIX export.
+ics exited 0: downloaded the pinned MITRE ATT&CK® ICS 19.1 source, checked the hash,
+started the connector, verified 987/987 processed and matched 109 non-revoked techniques.
+The Stuxnet relationship, original description and references matched the source.
+No malware execution, live device check or victim telemetry was involved.
+
+Repeat run: clean directory exported from the Git index with git checkout-index --all.
+The replay volumes and local credentials were reused. The checks below show rerun
+output, not a second fresh database. Docker context name omitted (local Unix socket).
+ICS checks may reuse an existing work record within seven days.
+
+$ python3 lab/reproduce/run.py verify
+PASS local input hashes, STIX fixture and nine image pins for 7.261124.0
+PASS Compose lock, isolated volumes and loopback binding
+START eight core services. Initial image downloads and startup may take several minutes.
+PASS homepage: HTTP 200
+PASS administrator password authentication: accepted; session value hidden
+PASS authenticated cookie session: admin / 7.261124.0
+PASS chapter 05 report, objects, uses direction and stable report ID
+PASS chapter 23 fresh import and reserved domain lookup
+PASS chapter 23 separate export downloaded, 6 objects including report and uses
+READY http://localhost:18081 | credentials remain in the private replay directory.
+
+$ python3 lab/reproduce/run.py ics
+PASS local input hashes, STIX fixture and nine image pins for 7.261124.0
+PASS Compose lock, isolated volumes and loopback binding
+START eight core services. Initial image downloads and startup may take several minutes.
+PASS homepage: HTTP 200
+PASS administrator password authentication: accepted; session value hidden
+PASS authenticated cookie session: admin / 7.261124.0
+PASS ICS 19.1 source hash. Starting the one-shot connector.
+CHECK validating the ICS import queue and source relationships. This can take several minutes.
+PASS chapter 24 readback: 987/987 processed, 109 ICS techniques and Stuxnet --uses--> T0836
+READY http://localhost:18081 | credentials remain in the private replay directory.
+
+$ python3 lab/reproduce/run.py stop
+PASS local input hashes, STIX fixture and nine image pins for 7.261124.0
+PASS Compose lock, isolated volumes and loopback binding
+STOPPED replay project. Credentials and named volumes retained.
+
+Restart test: after stop, up exited 0 with the same private configuration.
+PASS homepage: HTTP 200
+PASS administrator password authentication: accepted; session value hidden
+PASS authenticated cookie session: admin / 7.261124.0
+READY http://localhost:18081 | credentials remain in the private replay directory.
+
+Limits: not every lab exercise, operating system, image architecture or network is tested.
+External registries and the pinned public GitHub URL must remain available for new downloads.
+The lab uses private local admin credentials for worker and connectors and is unsuitable for public hosting.

@@ -194,6 +194,7 @@ summary:after { color: #4d8da8; }
 .terminal-title,.terminal-label { display: block; min-height: 47px; padding: 13px 102px 12px 18px; background: #1a3a51; color: #d2e9f5; border-bottom: 1px solid #335269; font-size: .8125rem; font-weight: 500; line-height: 1.7; letter-spacing: .02em; }
 .terminal pre,article pre { margin: 0; padding: 21px 22px; overflow-x: auto; max-width: 100%; white-space: pre; tab-size: 2; scrollbar-color: #4b7b96 #10283c; font-family: "SFMono-Regular",Consolas,"Liberation Mono",monospace; font-size: .875rem; line-height: 1.85; color: #d9ecf7; background: #112c42; }
 .terminal pre code { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; overflow-wrap: normal; word-break: normal; }
+#docker-reproduce details .terminal pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .copy-code { position: absolute; top: 9px; right: 11px; border: 1px solid #6b8da2; border-radius: 5px; padding: 5px 10px; color: #edf8ff; background: #264b64; font-size: .8125rem; line-height: 1.4; min-height: 30px; cursor: pointer; }
 .copy-code:hover { background: #386781; border-color: #9ac0d6; }
 .copy-code:focus-visible { outline-color: #a6e6ff; }

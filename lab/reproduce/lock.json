@@ -1,0 +1,20 @@
+{
+  "platform": "7.261124.0",
+  "ics": {
+    "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/6c3719993d0401de199203ecc3f369544d9e091c/ics-attack/ics-attack-19.1.json",
+    "version": "ATT&CK ICS 19.1",
+    "sha256": "a91f659d6d03095e84089630b098edb2ed9d5cd5b1ea41369b27846cd32f2a43"
+  },
+  "files": {
+    "compose.yaml": "0b3db882cc35111065d3749d0d8f8a41e6c6d2f51da5858ffa2d61a367000cf0",
+    "connector-check.py": "7c45fa54ae786e61de0f688ef3729ff63a9b8f6a3c1eabcbc59ba80238abe998",
+    "export-check.py": "d017562a09a3f41bb110803d854726680faefc9a229678c0cda4ae1ee9820bb6",
+    "http-check.py": "3e1289712056c2828dbd90756abb0cf5bc9958f8a4ca22640236852542cd34f0",
+    "init-env.py": "f5d92e06dcffb8c1218ae755cc91c842f9df2c2646dbe89278f7f0872b1dca3d",
+    "mitre-expanded-check.py": "d77e0356626ac0674cc292a7cbc0dbbbfe74a9425d7f85536d6708e7c921161f",
+    "reproduce/compose.lock.yaml": "5b5d9096fd7c3bcec93ae0f3dc2471db8032dacab58ce6afbfac77733fd435f5",
+    "reproduce/run.py": "27e1233c32612ad5c9972e6e4429507ed1021f0541253d2cdf5b7152e0564aba",
+    "sample-bundle.json": "f5ba917c82ff78a8a3403b40310631fcc578e7c7a263e0d953f239b401e6ed1a",
+    "verify.py": "5c1c3c210c952baf92e5ea4ae317eb95c3219b173d1d34b4881345e1a8a67396"
+  }
+}

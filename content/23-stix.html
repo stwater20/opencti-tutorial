@@ -73,6 +73,7 @@ missing: ['domain-name--80045241-a6a1-5a4d-b381-c7c52718be7f']</code></pre></div
 
 <section id="stix-import">
 <h2>匯入三個物件，再從報告查回網域</h2>
+<p>若還沒有建模報告，可先依<a href="02-docker.html#docker-reproduce">第 2 章固定版本重建實驗</a>執行 <code>verify</code>。它會在獨立專案建立報告並執行兩次 Connector 驗收。</p>
 <p>以下兩節都會寫入資料。請先完成<a href="02-docker.html#docker-quickstart">本機部署</a>，確認目前的 Docker context 指向隔離實驗環境，並從儲存庫根目錄執行指令。這套 <a href="../lab/compose.yaml">Compose 設定</a>會自動處理 JSON，並關閉匯入前審核。其他環境請依<a href="https://docs.opencti.io/latest/usage/import-files/">官方檔案匯入流程</a>檢查草稿或工作台的待審項目。</p>
 <div class="terminal"><div class="terminal-title">把三物件範例複製到 Worker，再上傳到平台</div><pre><code>docker compose -f lab/compose.yaml cp lab/sample-bundle.json worker:/tmp/sectools-sample.json
 docker compose -f lab/compose.yaml exec -T worker python &lt; lab/connector-check.py</code></pre></div>

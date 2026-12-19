@@ -1,0 +1,5 @@
+# Preserve the exact bytes checked by lab/reproduce/lock.json.
+lab/**/*.py text eol=lf
+lab/**/*.json text eol=lf
+lab/**/*.yaml text eol=lf
+lab/**/*.sh text eol=lf

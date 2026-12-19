@@ -1,5 +1,7 @@
 # SecTools OpenCTI 教學實驗
 
+想重現手冊已有資料的環境，請先看[固定版本重建指南 · Reproduce the lab](reproduce/README.md)。該專案使用 18081 與獨立資料卷，下方 18080 指令適用於一般教學環境。
+
 固定 OpenCTI `7.261124.0`，搭配八個 Docker Compose 服務。這是單機教學實驗，不是正式環境部署模板。功能驗證使用虛構資料；可選的 CISA 與 MITRE Connector 另匯入真實官方公開情資。主機入口 `http://localhost:18080`；容器內平台入口 `http://opencti:8080`。
 
 新增的 ICS ATT&CK／CAPEC 固定來源、同批次去重、HTTP 404 假成功與恢復演練，請見 [EXPANDED-SOURCES.md](EXPANDED-SOURCES.md)。這些是可選的隔離 Connector，不會由一鍵啟動自動開啟。

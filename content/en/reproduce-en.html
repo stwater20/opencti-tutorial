@@ -1,0 +1,30 @@
+<section id="docker-reproduce">
+<h2>Reproduce the handbook lab from a pinned release</h2>
+<p>Want to open the chapter 5 report and follow the arrow between its objects? Start with a fresh database, create the same fictional case and run the STIX import and export exercises from chapter 23. You can also import the public data used in chapter 24.</p>
+<div class="note"><strong>Choose one environment.</strong><p>The standard lab uses <code>bash lab/start.sh</code> and port <code>18080</code>. This section uses the separate <code>sectools-opencti-replay-v1</code> project with its own volumes and port <code>18081</code>. Keep using <code>run.py</code> for this project. The default Compose commands elsewhere in the handbook address the standard lab.</p></div>
+<h3>Get the lab files for handbook v1.14.0</h3>
+<p>Use Git, Python 3.9 or later, a local Docker engine and Compose 2.24.4 or later on macOS, Linux or WSL2. We tested on arm64 with six virtual CPUs and 16 GiB of memory. The first image download requires a network connection. Start in a directory where you can create a fresh checkout.</p>
+<div class="terminal"><div class="terminal-title">Host terminal · Pin the release and check the files offline</div><pre><code>git clone --branch v1.14.0 --depth 1 https://github.com/stwater20/opencti-tutorial.git opencti-replay
+cd opencti-replay
+python3 lab/reproduce/run.py check</code></pre></div>
+<p>Look for <code>PASS local input hashes</code>. This confirms that the sample, scripts and Compose configuration match the <a href="../lab/reproduce/lock.json">release manifest</a>. The <a href="../lab/reproduce/compose.lock.yaml">Compose overlay</a> pins eight core images and one optional connector by digest. Docker has not started yet.</p>
+<h3>Create the case and check the results</h3>
+<div class="terminal"><div class="terminal-title">First run or repeat verification</div><pre><code>python3 lab/reproduce/run.py verify</code></pre></div>
+<ol class="steps">
+<li><h3>Check login and version.</h3><p>Wait for <code>READY</code> and open <code>http://localhost:18081</code> locally. Use a private local editor to find <code>OPENCTI_ADMIN_EMAIL</code> and <code>OPENCTI_ADMIN_PASSWORD</code> in <code>~/.local/share/sectools-opencti-replay-v1/.env</code>. Preserve this file and keep its contents out of chats, screenshots and GitHub.</p></li>
+<li><h3>Follow the arrow.</h3><p>Search for “SecTools Lab — 釣魚事件建模練習” and open the report as in <a href="05-first-investigation.html">chapter 5</a>. Confirm that Demo Intrusion Set points to Demo Malware via <code>uses</code>. Repeating the creation step checks that the report keeps its ID.</p></li>
+<li><h3>Keep the two reports separate.</h3><p>Each run imports a new connector test report with a random suffix. The script downloads an export of the modeling report from the previous step and checks for six objects including a report and a <code>uses</code> relationship. Compare content with <a href="23-stix.html#stix-export">chapter 23</a>. Internal IDs, filenames and timestamps can differ across installations.</p></li>
+</ol>
+<h3>Optional exercise · Add MITRE ATT&amp;CK® for ICS</h3>
+<div class="terminal"><div class="terminal-title">Download the pinned ICS 19.1 snapshot from GitHub</div><pre><code>python3 lab/reproduce/run.py ics</code></pre></div>
+<p>This contacts a public source and verifies SHA-256 before starting the MITRE connector. Expect a work count of 987/987 and a separate source check of 109 non-revoked techniques. Follow <a href="24-mitre-attack.html#attack-opencti">chapter 24</a> to look up T0836 and find the relationship from Stuxnet to Modify Parameter. If you repeat the command within seven days, the connector may reuse its previous work. In that case the check verifies existing data.</p>
+<h3>Stop, resume and troubleshoot</h3>
+<div class="terminal"><div class="terminal-title">Stop the replay project and preserve its settings and volumes</div><pre><code>python3 lab/reproduce/run.py stop</code></pre></div>
+<p>Run <code>python3 lab/reproduce/run.py up</code> to revisit existing reports. For a hash mismatch, check the Git tag and local changes. For startup errors, check the Docker engine, memory and port 18081. If your volumes exist but the settings file is missing, recover the original secrets. A new key cannot recover the old data.</p>
+<details><summary>Copy these instructions for a local AI assistant</summary><div class="terminal"><div class="terminal-title">Task for a local assistant</div><pre><code>In the root of the v1.14.0 checkout, run python3 lab/reproduce/run.py check.
+If it passes, run python3 lab/reproduce/run.py verify. Run ics only if I specifically request it.
+Report the version, exit codes, relationship direction, import and export results and skipped checks.
+Stop on failure and give a sanitized summary of the failed stage.
+Do not read or print .env, expanded Compose settings, raw logs or secrets. Do not delete volumes.</code></pre></div></details>
+<p><a href="../verification/reproduce.txt">Read the lab evidence</a> · <a href="https://github.com/stwater20/opencti-tutorial/tree/v1.14.0/lab/reproduce">Get the scripts and GitHub guide</a> · <a href="https://docs.docker.com/reference/compose-file/merge/#replace-value">Docker Compose merge rules</a></p>
+</section>

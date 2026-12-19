@@ -45,6 +45,7 @@ target_ref         attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722</code></
 
 <section id="attack-opencti">
 <h2>Check direction, authorship and citations in OpenCTI</h2>
+<p>To import the pinned snapshot into your own isolated project, run <code>ics</code> in the <a href="02-docker.html#docker-reproduce">replay lab</a> and open port 18081.</p>
 <p>If you completed the <a href="21-open-source-intelligence.html#mitre-expanded-verify">ICS import and verification in chapter 21</a>, you can inspect the data directly. If you have yet to set up OpenCTI, locate the two endpoints, the arrow and the author in the screenshot below, then check the verification record.</p>
 <ol class="steps">
 <li><h3>Confirm the domain from the technique.</h3><p>Under <code>Techniques → Attack patterns</code>, search for Modify Parameter. Check T0836, its external link and the Impair Process Control tactic. If you only see Enterprise data, check whether the ICS source has been imported.</p></li>

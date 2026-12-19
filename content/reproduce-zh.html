@@ -1,0 +1,30 @@
+<section id="docker-reproduce">
+<h2>用固定版本重現手冊裡的實驗</h2>
+<p>想親手打開第 5 章的報告，沿著圖上的箭頭查證兩端的物件嗎？選這條路就能從空白資料庫開始，建立同一個虛構案例，再完成第 23 章的 STIX 匯入與匯出。你也可以選擇匯入第 24 章使用的公開資料。</p>
+<div class="note"><strong>先選一種環境就好。</strong><p>一般教學用 <code>bash lab/start.sh</code> 和連接埠 <code>18080</code>。本節使用獨立的 <code>sectools-opencti-replay-v1</code> 專案、連接埠 <code>18081</code> 和自己的資料卷。以下步驟都使用 <code>run.py</code>，其餘章節的預設 Compose 指令會連到另一套實驗。</p></div>
+<h3>取得手冊 v1.14.0 的實驗檔案</h3>
+<p>準備 Git、Python 3.9 以上、本機 Docker 和 Compose 2.24.4 以上，使用 macOS、Linux 或 WSL2。這次實驗使用 arm64，配置 6 個虛擬 CPU 和 16 GiB 記憶體。首次下載映像需要網路。先進入一個能放置新專案的目錄，再執行下面的指令。</p>
+<div class="terminal"><div class="terminal-title">主機終端機 · 固定版本與離線檢查</div><pre><code>git clone --branch v1.14.0 --depth 1 https://github.com/stwater20/opencti-tutorial.git opencti-replay
+cd opencti-replay
+python3 lab/reproduce/run.py check</code></pre></div>
+<p>看到 <code>PASS local input hashes</code>，代表手上的範例、程式與 Compose 設定符合<a href="../lab/reproduce/lock.json">這一版的檔案清單</a>。<a href="../lab/reproduce/compose.lock.yaml">版本鎖定檔</a>用映像摘要固定八個核心服務和一個選用的 Connector。這一步還沒啟動 Docker。</p>
+<h3>建立案例，逐一核對結果</h3>
+<div class="terminal"><div class="terminal-title">首次重建或重新驗收</div><pre><code>python3 lab/reproduce/run.py verify</code></pre></div>
+<ol class="steps">
+<li><h3>確認登入與版本。</h3><p>等到 <code>READY</code> 出現，在本機瀏覽器開啟 <code>http://localhost:18081</code>。用本機編輯器私下查看 <code>~/.local/share/sectools-opencti-replay-v1/.env</code> 裡的 <code>OPENCTI_ADMIN_EMAIL</code> 與 <code>OPENCTI_ADMIN_PASSWORD</code>。請保留這份私人設定檔，別把內容貼進對話、截圖或 GitHub。</p></li>
+<li><h3>沿著關係圖讀一遍。</h3><p>搜尋「SecTools Lab — 釣魚事件建模練習」，依<a href="05-first-investigation.html">第 5 章</a>開啟報告，確認箭頭從 Demo Intrusion Set 經由 <code>uses</code> 指向 Demo Malware。重跑會檢查相同報告是否沿用原本的識別碼。</p></li>
+<li><h3>分清楚兩份報告。</h3><p>每輪都會新匯入一份名稱帶有隨機後綴的 Connector 測試報告。程式另從上一步的建模報告下載匯出檔，核對 6 個物件以及報告和 <code>uses</code> 關係。對照<a href="23-stix.html#stix-export">第 23 章</a>時，請比對內容。每台機器的內部識別碼、檔名與時間會不同。</p></li>
+</ol>
+<h3>選用實驗 · 加入 MITRE ATT&amp;CK® 工控資料</h3>
+<div class="terminal"><div class="terminal-title">從 GitHub 下載固定的 ICS 19.1 快照</div><pre><code>python3 lab/reproduce/run.py ics</code></pre></div>
+<p>這一步會連線至公開來源，先比對 SHA-256，再啟動 MITRE Connector。工作計數應為 987／987，另有 109 筆未撤回的技術須逐筆對回來源。依<a href="24-mitre-attack.html#attack-opencti">第 24 章</a>搜尋 T0836，找出 Stuxnet 指向 Modify Parameter 的關係。七天內再次執行時，Connector 可能沿用上一次工作，這時驗收的是已匯入的資料。</p>
+<h3>停止、重開與排錯</h3>
+<div class="terminal"><div class="terminal-title">停止這套實驗，保留設定與資料卷</div><pre><code>python3 lab/reproduce/run.py stop</code></pre></div>
+<p>下次只想接著閱讀既有報告，執行 <code>python3 lab/reproduce/run.py up</code>。若雜湊不符，先核對 Git 標籤與檔案變更。若啟動失敗，檢查 Docker 是否執行中、記憶體與 18081 連接埠。如果資料卷還在卻找不到設定檔，請先找回當初的密鑰。換一把新金鑰無法還原舊資料。</p>
+<details><summary>交給 AI 重現時，可以直接複製這段說明</summary><div class="terminal"><div class="terminal-title">給本機 AI 助手的任務</div><pre><code>在已取得 v1.14.0 的儲存庫根目錄，先執行 python3 lab/reproduce/run.py check。
+通過後執行 python3 lab/reproduce/run.py verify。只有我另行指定時才執行 ics。
+回報版本、各階段結束碼、關係方向、匯入匯出結果與未驗證的範圍。
+若失敗，停在失敗的步驟，回報已去除敏感資訊的錯誤摘要。
+不要讀取或輸出 .env、完整 Compose 設定、原始日誌或任何密鑰，也不要刪除資料卷。</code></pre></div></details>
+<p><a href="../verification/reproduce.txt">查看本次實測紀錄</a> · <a href="https://github.com/stwater20/opencti-tutorial/tree/v1.14.0/lab/reproduce">取得 GitHub 重建指南和完整程式</a> · <a href="https://docs.docker.com/reference/compose-file/merge/#replace-value">Docker Compose 設定合併規則</a></p>
+</section>

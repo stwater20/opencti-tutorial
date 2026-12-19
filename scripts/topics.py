@@ -39,6 +39,7 @@ def topic_example(lang='zh-Hant'):
         {attack_view}
       </fieldset>
       <div class="topic-source"><span>MITRE ATT&amp;CK® · ICS 19.1</span>
+        <a href="chapters/02-docker.html#docker-reproduce">{'Reproduce this in Docker' if en else '用 Docker 重現這筆資料'}</a>
         <a href="chapters/21-open-source-intelligence.html#mitre-expanded-verify">{'Check the OpenCTI import' if en else '核對 OpenCTI 匯入結果'}</a>
         <a href="https://attack.mitre.org/techniques/T0836/">{'Official T0836 entry' if en else '查閱 T0836 官方資料'}</a>
       </div>

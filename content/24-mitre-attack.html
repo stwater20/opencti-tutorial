@@ -45,6 +45,7 @@ target_ref         attack-pattern--097924ce-a9a9-4039-8591-e0deedfb8722</code></
 
 <section id="attack-opencti">
 <h2>在 OpenCTI 核對方向、作者和引用</h2>
+<p>若要在自己的獨立環境匯入固定快照，依<a href="02-docker.html#docker-reproduce">第 2 章重建實驗</a>執行 <code>ics</code>，再到 18081 開啟平台。</p>
 <p>已有第 21 章的 <a href="21-open-source-intelligence.html#mitre-expanded-verify">ICS 匯入與驗收結果</a>，就能直接查詢。若還沒架設平台，先看下方實機截圖，試著找出左右兩端、箭頭方向和作者，再開啟驗證紀錄核對。</p>
 <ol class="steps">
 <li><h3>從技術確認領域。</h3><p>到 <code>Techniques → Attack patterns</code> 搜尋 Modify Parameter，核對 T0836、外部連結和 Impair Process Control。若只有 Enterprise 資料，請先確認 ICS 來源是否已匯入。</p></li>
