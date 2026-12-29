@@ -1,0 +1,50 @@
+/* Keep the query and close button in view while navigating a long list. */
+#search-dialog {
+  width: min(43rem, calc(100% - 24px));
+  max-height: 86vh;
+  max-height: 86dvh;
+  padding: clamp(14px, 3vw, 26px);
+  color: #173750;
+  background: linear-gradient(155deg, #f2faff, #ffffff 45%);
+}
+#search-dialog[open] { display: flex; flex-direction: column; }
+#search-dialog .search-heading { margin-bottom: 8px; }
+#search-dialog .search-heading h2 { color: #183d58; font-size: 1.25rem; }
+#close-search { min-width: 44px; min-height: 44px; background: transparent; color: #3b6279; }
+#close-search:hover { background: #deeffa; }
+#search-input {
+  flex: none;
+  background: white;
+  color: #163752;
+  border-radius: 11px;
+  border-color: #aacbdf;
+  padding: 12px;
+}
+#search-dialog label { color: #395971; margin-bottom: 7px; }
+#search-status { color: #405e73; margin: 14px 0 10px; line-height: 1.5; }
+#search-results {
+  margin: 0 -8px;
+  overflow-y: auto;
+  scrollbar-color: #a9c8dc transparent;
+  overscroll-behavior: contain;
+  scroll-padding: 3px;
+}
+#search-results li { border-color: #e2edf5; }
+#search-results a {
+  padding: 13px 12px;
+  line-height: 1.5;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  color: #173952;
+}
+#search-results a:is(:hover, :focus-visible) { background: #edf8ff; color: #00577c; }
+#search-results a:focus-visible { outline-offset: -3px; }
+#search-results a > span { display: block; font-size: .8125rem; color: #00678a; margin-bottom: 3px; }
+#search-results strong { font-weight: 650; }
+#search-results small { font-size: .875rem; color: #415c70; }
+#search-results mark { border-radius: 3px; color: #004463; background: #bbebfd; font-weight: 600; }
+@media (max-height: 32rem) {
+  #search-dialog { max-height: 96dvh; padding-block: 8px; }
+  #search-dialog .search-heading, #search-status { margin-block: 4px; }
+  #search-dialog label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+}

@@ -24,7 +24,7 @@ python3 lab/reproduce/run.py verify
 
 ## 內容與版本
 
-目前 25 篇教學、功能導讀與實測紀錄，包含可下載的 Compose、STIX fixture 與 Python 驗證程式。手冊版本以根目錄 `VERSION` 為準；每頁顯示手冊版本、OpenCTI 版本及日期，更新紀錄位於[版本與實測頁](https://octi-zh.sectools.tw/chapters/13-verification.html#release-history)。Git tags 保留各階段版本。
+目前 26 篇教學、功能導讀與實測紀錄，包含可下載的 Compose、STIX fixture 與 Python 驗證程式。手冊版本以根目錄 `VERSION` 為準；每頁顯示手冊版本、OpenCTI 版本及日期，更新紀錄位於[版本與實測頁](https://octi-zh.sectools.tw/chapters/13-verification.html#release-history)。Git tags 保留各階段版本。
 
 本機實測 OpenCTI：`7.261124.0`。已驗證：
 
@@ -52,6 +52,16 @@ python3 lab/reproduce/run.py verify
 
 ## 真實公開情資
 
+v1.16.0 新增[漏洞研判與交接實作](https://octi-zh.sectools.tw/chapters/25-vulnerability-triage.html)和[英文版](https://octi-zh.sectools.tw/en/chapters/25-vulnerability-triage.html)。練習中的客服入口、報表服務及處置建議都是教學情境。選擇與交接單僅在瀏覽器內處理，沒有送往 OpenCTI 或其他服務。
+
+完成 KEV 匯入及 [FIRST EPSS 手動擴充](lab/EPSS.md)後，可在儲存庫根目錄執行下列唯讀檢查。先確認目前 Docker context 指向自己的教學環境。
+
+```sh
+docker compose -f lab/compose.yaml exec -T worker python < lab/triage-readback.py
+```
+
+[實測輸出](verification/triage-readback.txt)記錄 2026-12-29 讀回的儲存值。FIRST 來源日期為 2026-12-03，若重新向 FIRST 查詢，分數可能不同。若未建立合成對照組，程式會標示略過。此步驟不發出擴充請求。
+
 新增 [公開情資串接章](https://octi-zh.sectools.tw/chapters/21-open-source-intelligence.html)，用官方 Connector 匯入 CISA KEV 與固定版 Enterprise ATT&CK。Compose 分別在 `lab/compose.cisa.yaml`、`lab/compose.mitre.yaml`；檢查來源版本、工作完成與實體關係讀回，另提供私人工作台。這部分使用真實公開資料，與虛構功能測試分開。沒有宣稱所有 IOC 服務、需 API Key 來源或跨平台 MISP 都已串接。
 
 v1.10.0 再加入官方 ICS ATT&CK 19.1 與 CAPEC 3.9，Compose 在 `lab/compose.mitre-expanded.yaml`。完整核對 109／559 個未撤回攻擊模式及同批次重播識別碼，演練 CAPEC 404 後復原，並建立使用既有 Stuxnet → T0836 關係的來源分析報告。驗收程式 `lab/mitre-expanded-check.py` 與原始紀錄 `verification/mitre-expanded.txt` 保留失敗反例與範圍限制；固定快照不代表已測長期排程或未來來源更新。
@@ -59,6 +69,8 @@ v1.10.0 再加入官方 ICS ATT&CK 19.1 與 CAPEC 3.9，Compose 在 `lab/compose
 v1.13.0 加入 [STIX 2.1](https://octi-zh.sectools.tw/chapters/23-stix.html)、[MITRE ATT&CK®](https://octi-zh.sectools.tw/chapters/24-mitre-attack.html) 兩篇實作與[首頁互動關係圖](https://octi-zh.sectools.tw/#stix-attack)。[Docker 複驗紀錄](verification/stix-attack.txt)分開標示全新 STIX 工作與既有 ICS 資料的讀回驗證。
 
 ## 首頁與導覽
+
+v1.16.0 的站內搜尋會列出相符段落及上下文。按 `/` 開啟搜尋，可用上下鍵選擇，再按 Enter 前往目標。新章節沿用既有的章節識別碼規則，讀者保留過去的閱讀進度。頁尾小額贊助連結依語言前往 [SecTools.tw](https://sectools.tw/support) 或[英文贊助頁](https://sectools.tw/en/support)。
 
 v1.15.1 的[繁中首頁](https://octi-zh.sectools.tw/)與[英文首頁](https://octi-zh.sectools.tw/en/)共用 [OpenCTI 實測截圖](assets/screenshots/opencti-graph.jpg)。[SVG](content/hero-network.svg) 和 [CSS](assets/hero.css) 沿著已確認的 `uses` 關係標示方向。點開圖片可檢視原始截圖，再到[報告總覽](https://octi-zh.sectools.tw/#real-screenshots)核對網域沒有連線的原因。動畫可以手動暫停，捲出畫面時也會暫停。若讀者設定減少動態效果或停用 JavaScript，則顯示靜態截圖。
 
@@ -96,7 +108,7 @@ v1.9.0 起提供完整英文版於 [`/en/`](https://octi-zh.sectools.tw/en/)。�
 
 `scripts/build_en.py` 產生英文頁面與搜尋索引；`scripts/english_ui.py` 翻譯共用介面，`scripts/i18n-js.json` 在建置時產生英文互動程式。請修改來源後重建，不直接修改 `en/` 的產出。兩種語言使用相同瀏覽器進度 key 與備份格式，切換語言不重設成就；沒有語言追蹤 Cookie 或自動轉址。
 
-雙語檢查：`python3 scripts/check-bilingual.py`，涵蓋完整章節結構、29 組語言對照、canonical／hreflang、58 個 sitemap 頁面與英文控制文字。`python3 scripts/check.py` 會檢查兩種語言的連結、錨點、版本及截圖雜湊。策劃署名僅放在頁尾，不作為 OpenCTI 官方作者或背書。
+雙語檢查：`python3 scripts/check-bilingual.py`，涵蓋完整章節結構、30 組語言對照、canonical／hreflang、60 個 sitemap 頁面與英文控制文字。`python3 scripts/check.py` 會檢查兩種語言的連結、錨點、版本及截圖雜湊。策劃署名僅放在頁尾，不作為 OpenCTI 官方作者或背書。
 
 `node scripts/check-language-progress.cjs` 驗證兩種語言共用進度及備份互通。英文官方對照下載位於 `en/assets/coverage.json`，由相同 159 項來源與 `scripts/english-coverage.json` 產生。2026-12-02 的實際桌面／手機、語言切換、搜尋、截圖、備份與政策頁驗收見 [verification/bilingual-ui.txt](verification/bilingual-ui.txt)；翻譯不算新的 Docker 實測。
 
@@ -104,6 +116,9 @@ v1.9.0 起提供完整英文版於 [`/en/`](https://octi-zh.sectools.tw/en/)。�
 python3 scripts/build.py
 python3 scripts/check.py
 node --check assets/app.js
+node scripts/check-section-search.cjs
+node scripts/check-triage.cjs
+python3 scripts/check-discovery.py
 python3 scripts/check-reproduce.py
 # 先暫存要發布的公開檔案，然後檢查整份 Git 暫存區
 python3 scripts/check-release-secrets.py || exit 1
@@ -138,7 +153,7 @@ utm_medium=referral
 utm_campaign=opencti-handbook
 ```
 
-UTM 只提供歸因標記；由 sectools.tw 的分析系統接收。本站沒有新增追蹤程式或 Cookie。首頁以「OpenCTI 教學｜從 Docker 安裝到威脅情資分析」呈現搜尋主題，章節各自描述具體任務；分享預覽採真實圖譜截圖。依 [Google 標題指南](https://developers.google.com/search/docs/appearance/title-link)與[摘要指南](https://developers.google.com/search/docs/appearance/snippet)保持獨特、精簡且符合正文，不承諾收錄時間或排名。SEO 包含繁中語系、各頁獨立 title/description、canonical、Open Graph、TechArticle／Breadcrumb JSON-LD、sitemap 與原生可索引文章內容。
+UTM 只提供歸因標記；由 sectools.tw 的分析系統接收。本站沒有新增追蹤程式或 Cookie。首頁主題為「OpenCTI 繁體中文教學｜Docker 部署、STIX 2.1 與 MITRE ATT&CK®」。各章從截圖清單挑選對應主題的分享預覽，圖片 Sitemap 僅列該頁實際展示的教學截圖。依 [Google 標題指南](https://developers.google.com/search/docs/appearance/title-link)與[摘要指南](https://developers.google.com/search/docs/appearance/snippet)保持獨特、精簡且符合正文，不承諾收錄時間或排名。SEO 包含繁中語系、各頁獨立 title/description、canonical、Open Graph、TechArticle／Breadcrumb JSON-LD、sitemap 與原生可索引文章內容。
 
 ## 編寫與維護原則
 

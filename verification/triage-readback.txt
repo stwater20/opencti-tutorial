@@ -1,0 +1,4 @@
+Read-only OpenCTI 7.261124.0 2026-12-29 UTC
+{"cve": "CVE-2021-44228", "kev": true, "epss": 0.99999, "percentile": 1}
+Synthetic control: both fields null
+Stored values only. Source date and local asset status require separate evidence.

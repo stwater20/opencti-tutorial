@@ -184,5 +184,13 @@
     "group": "情資標準與框架",
     "description": "從一張轉速異常的工單出發，練習選擇矩陣、區分戰術與技術，沿 Stuxnet 與 T0836 的關係查回公開研究，寫出有依據的判斷。",
     "published": "2026-12-19"
+  },
+  {
+    "slug": "25-vulnerability-triage",
+    "title": "OpenCTI 漏洞情資實戰｜用 CISA KEV 與 EPSS 排出修補優先順序",
+    "short": "漏洞研判與修補優先順序",
+    "group": "情資應用",
+    "description": "從 OpenCTI 的 Log4Shell 實測紀錄出發，讀懂 CISA KEV、EPSS 分數與百分位。比較兩個服務的曝險與部署證據，練習安排修補、複驗並產生交接單。",
+    "published": "2026-12-29"
   }
 ]

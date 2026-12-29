@@ -46,7 +46,8 @@ function updateReading() {
   scrollPending = false;
   const article = document.querySelector('article');
   if (!article) return;
-  const active = [...sections].reverse().find(section => !section.hidden && section.getBoundingClientRect().top < 180) || sections[0];
+  const readingLine = header.getBoundingClientRect().bottom + 80;
+  const active = [...sections].reverse().find(section => !section.hidden && section.getBoundingClientRect().top < readingLine) || sections[0];
   tocLinks.forEach(link => { const current = active && link.hash === '#' + active.id; link.classList.toggle('active', current); if (current) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
   const start = article.getBoundingClientRect().top + window.scrollY;
   const end = start + article.offsetHeight - window.innerHeight;
@@ -62,48 +63,160 @@ const input = document.getElementById('search-input');
 const results = document.getElementById('search-results');
 const status = document.getElementById('search-status');
 const prefix = document.body.dataset.prefix || '';
+const indexVersion = document.currentScript?.src.split('?')[1] || '';
 let searchIndex = null;
 let loading = false;
 async function loadSearch() {
   if (searchIndex || loading) return;
   loading = true; status.textContent = 'Loading the chapter index…';
   try {
-    const response = await fetch(prefix + 'assets/search-index.json');
+    const response = await fetch(prefix + 'assets/search-index.json' + (indexVersion ? '?' + indexVersion : ''));
     if (!response.ok) throw new Error('Index unavailable');
-    searchIndex = await response.json(); search();
+    searchIndex = prepareSearch(await response.json());
+    search();
   } catch {
     status.textContent = 'Search could not load. Use the chapter list, or close search and try again.';
   } finally { loading = false; }
 }
+const searchTopics = ['docker-quickstart', 'triage-workbench', 'osint-cisa-connect', 'stix-bundle', 'attack-walkthrough', 'troubleshooting-map'];
+function prepareSearch(chapters) {
+  return chapters.flatMap(chapter => {
+    if (!/^chapters\/[a-z0-9-]+\.html$/.test(chapter.url)) return [];
+    const lines = chapter.text.split('\n');
+    // A cached pre-section index can still open the chapter.
+    const entries = chapter.sections?.length ? chapter.sections : [{ id: '', title: '' }];
+    return entries.map(({id, title}, i) => {
+      const text = lines[i] || '';
+      const body = text.startsWith(title) ? text.slice(title.length).trim() : text;
+      return {
+        url: chapter.url + (id ? '#' + encodeURIComponent(id) : ''), id,
+        chapter: chapter.title, title, body, first: i === 0,
+        parent: chapter.title.toLowerCase(), heading: title.toLowerCase(), content: body.toLowerCase()
+      };
+    });
+  });
+}
+function searchTerms(value) {
+  const query = value.trim().normalize('NFKC').toLowerCase()
+    .replace(/\bmitre[\s-]*att(?:a|&)ck\b/g, 'mitre att&ck')
+    .replace(/\bstix(?=2\.1\b)/g, 'stix ')
+    .replace(/(\p{Script=Han})(?=[a-z0-9])|([a-z0-9])(?=\p{Script=Han})/gu, '$1$2 ');
+  return [...new Set(query.split(/\s+/).filter(Boolean))];
+}
+function searchMatches(index, terms) {
+  if (!terms.length) {
+    const suggestions = searchTopics.map(id => index.find(row => row.id === id)).filter(Boolean);
+    return suggestions.length ? suggestions : index.filter(row => row.first);
+  }
+  const phrase = terms.join(' ');
+  const matches = [];
+  for (const row of index) {
+    let score = 0;
+    let local = false;
+    for (const term of terms) {
+      const inHeading = row.heading.includes(term);
+      const inChapter = row.parent.includes(term);
+      const inBody = row.content.includes(term);
+      if (!inHeading && !inChapter && !inBody) { score = 0; break; }
+      local ||= inHeading || inBody;
+      score += (inHeading ? 8 : 0) + (inChapter ? 3 : 0) + (inBody ? 1 : 0);
+    }
+    if (!score || (!local && !row.first)) continue;
+    // Prefer a literal error message or CLI command over scattered short tokens.
+    if (row.heading.includes(phrase)) score += terms.length > 2 ? 25 : 10;
+    if (row.content.includes(phrase)) score += terms.length > 2 ? 23 : 8;
+    if (row.first && terms.every(term => row.parent.includes(term))) {
+      score += 16;
+      if (row.parent.startsWith(phrase)) score += 12;
+    }
+    if (searchTopics.includes(row.id)) score += 2;
+    matches.push({ row, score });
+  }
+  return matches.sort((a, b) => b.score - a.score).map(hit => hit.row);
+}
+function searchExcerpt(row, terms) {
+  const excerpt = document.createElement('small');
+  const phrase = terms.join(' ');
+  const match = row.content.includes(phrase) ? phrase : terms.find(term => row.content.includes(term));
+  if (!match) {
+    excerpt.textContent = row.body.slice(0, 105) + (row.body.length > 105 ? '…' : '');
+    return excerpt;
+  }
+  const at = row.content.indexOf(match);
+  const start = Math.max(0, at - 30);
+  const end = Math.min(row.body.length, at + match.length + 78);
+  // Mark a full error message as one span, or one occurrence of each nearby keyword.
+  const visible = row.content.slice(start, end);
+  const hits = (match === phrase ? [phrase] : terms)
+    .map(term => ({pos: visible.indexOf(term), length: term.length}))
+    .filter(hit => hit.pos !== -1)
+    .sort((a, b) => a.pos - b.pos || b.length - a.length);
+  let cursor = start;
+  for (const {pos, length} of hits) {
+    if (start + pos < cursor) continue;
+    const highlight = document.createElement('mark');
+    highlight.textContent = row.body.slice(start + pos, start + pos + length);
+    excerpt.append((cursor === start && start ? '…' : '') + row.body.slice(cursor, start + pos), highlight);
+    cursor = start + pos + length;
+  }
+  excerpt.append(row.body.slice(cursor, end) + (end < row.body.length ? '…' : ''));
+  return excerpt;
+}
 function search() {
   if (!searchIndex) return;
-  const query = input.value.trim().toLocaleLowerCase()
-    .replace(/\bmitre[\s-]*att(?:a|&|＆)ck\b/g, 'mitre att&ck')
-    .replace(/\bstix(?=2\.1\b)/g, 'stix ');
-  const terms = query.split(/\s+/).filter(Boolean);
-  const matches = searchIndex.filter(item => terms.every(term => (item.title + item.text).toLocaleLowerCase().includes(term)));
-  if (terms.length) {
-    const titleScore = item => {
-      const title = item.title.toLocaleLowerCase();
-      return terms.filter(term => title.includes(term)).length + Number(title.startsWith(query));
-    };
-    matches.sort((a, b) => titleScore(b) - titleScore(a));
-  }
+  const terms = searchTerms(input.value);
+  const matches = searchMatches(searchIndex, terms);
   results.replaceChildren();
-  status.textContent = query ? (matches.length ? `Matching chapters: ${matches.length}` : 'No chapters found. Try Docker, token or backup.') : 'Search the handbook, or choose a chapter below.';
-  for (const item of matches) {
-    const li = document.createElement('li'); const a = document.createElement('a'); const detail = document.createElement('small');
-    a.href = prefix + item.url; a.append(document.createTextNode(item.title));
-    const matchAt = query ? item.text.toLocaleLowerCase().indexOf(terms[0]) : 0;
-    const start = Math.max(0, matchAt - 20);
-    detail.textContent = (start ? '…' : '') + item.text.slice(start, start + 95) + '…';
-    a.append(detail); li.append(a); results.append(li);
+  results.scrollTop = 0;
+  status.textContent = !terms.length ? 'Select a suggested topic to go straight to that section.'
+    : matches.length ? `Matching sections (${matches.length})` : 'No matching sections. Try a shorter error message or separate keywords with spaces.';
+  for (const row of matches) {
+    const li = document.createElement('li');
+    const link = document.createElement('a');
+    const title = document.createElement('strong');
+    link.href = prefix + row.url;
+    if (row.title) {
+      const chapter = document.createElement('span');
+      chapter.textContent = row.chapter;
+      link.append(chapter);
+    }
+    title.textContent = row.title || row.chapter;
+    link.append(title);
+    if (terms.length && row.body) link.append(searchExcerpt(row, terms));
+    li.append(link);
+    results.append(li);
   }
 }
 function openSearch() { closeMenu(); dialog.showModal(); if (searchIndex) search(); else loadSearch(); input.focus(); }
 document.querySelector('.search-trigger').addEventListener('click', openSearch);
 document.getElementById('close-search').addEventListener('click', () => dialog.close());
 input.addEventListener('input', search);
+dialog.addEventListener('keydown', event => {
+  if (event.isComposing || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+  if (event.target === input && event.key === 'Enter') {
+    results.querySelector('a')?.click();
+    return;
+  }
+  if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+  if (event.target !== input && !results.contains(event.target)) return;
+  const links = [input, ...results.querySelectorAll('a')];
+  if (links.length < 2) return;
+  event.preventDefault();
+  const offset = event.key === 'ArrowDown' ? 1 : -1;
+  links[(links.indexOf(event.target) + offset + links.length) % links.length].focus();
+});
+results.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (link.pathname === location.pathname && link.hash) {
+    const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    if (target?.classList.contains('coverage-group') && coverageInput?.value) {
+      coverageInput.value = '';
+      coverageInput.dispatchEvent(new Event('input'));
+    }
+  }
+  dialog.close();
+});
 dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
 document.addEventListener('keydown', event => { if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !document.querySelector('dialog[open]') && !event.target.closest('input,textarea,[contenteditable="true"]')) { event.preventDefault(); openSearch(); } });
 document.querySelectorAll('.terminal:not([data-output])').forEach(terminal => {

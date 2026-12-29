@@ -29,6 +29,14 @@
 依據：[Sitemaps 報表](https://support.google.com/webmasters/answer/7451001)、
 [多語系頁面](https://developers.google.com/search/docs/specialty/international/localized-versions)。
 
+## 檢查分享預覽與圖片
+
+1. 建置後執行 `python3 scripts/check-discovery.py`，檢查 canonical、分享圖的尺寸與替代文字、中英文頁面和 sitemap 中的圖片網址。
+2. 新增章節時，在 `scripts/discovery.py` 挑選相符的截圖和兩個延伸練習。圖片來源以 `assets/screenshots/manifest.json` 為準。手冊的 sitemap 會從每頁實際展示的截圖產生圖片項目。
+3. 用[複合式搜尋結果測試](https://search.google.com/test/rich-results)檢查發布後的章節。檢視日期時，分開核對頁面修改日、實測日期及上游情資日期，避免讀者把歷史快照誤當即時資料。
+
+參考 Google 的[文章結構化資料](https://developers.google.com/search/docs/appearance/structured-data/article)、[網站名稱](https://developers.google.com/search/docs/appearance/site-names)和[圖片 Sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/image-sitemaps)說明。
+
 ## 用搜尋資料決定下一次更新
 
 每次人工檢查選固定期間（例如最近 28 天），先依手冊子網域篩選，再分中文路徑與
