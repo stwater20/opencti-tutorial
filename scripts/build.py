@@ -7,6 +7,7 @@ import re, json
 from coverage import render as render_coverage
 from achievements import achievements_home, chapter_completion, learning_data
 from learning_paths import learning_paths
+from mobile import interactive_content
 from fragments import expand_fragments
 from support import support_links
 from topics import topic_example
@@ -52,6 +53,17 @@ def head(title,description,path,article=False,published=PUBLISHED,lang="zh-Hant"
         extra+=f'<link rel="stylesheet" href="{prefix}assets/triage.css?v={VERSION}">'
         if article:
             extra+=f'<script src="{prefix}assets/triage.js?v={VERSION}" defer></script>'
+    interactive_assets={'/chapters/21-open-source-intelligence.html':'source-picker',
+                        '/chapters/26-mobile-attack.html':'mobile-lab'}
+    if zh_path in interactive_assets:
+        picker=interactive_assets[zh_path]=='source-picker'
+        section='source-picker' if picker else 'mobile-practice'
+        exercise=('Compare seven OpenCTI intelligence sources' if picker else 'Verify an ATT&CK Mobile import') if lang=='en' else ('比較七種開源情資來源' if picker else '驗收 ATT&CK Mobile 匯入結果')
+        schema['hasPart']={'@type':'LearningResource','url':url+'#'+section,'name':exercise,
+                           'inLanguage':lang,'isAccessibleForFree':True,
+                           'learningResourceType':'Interactive comparison' if picker else 'Self-assessment'}
+        stem=prefix+'assets/'+interactive_assets[zh_path]
+        extra+=f'<link rel="stylesheet" href="{stem}.css?v={VERSION}"><script src="{stem}.js?v={VERSION}" defer></script>'
     jsbase=prefix+('en/assets/' if lang=='en' else 'assets/')
     return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}｜SecTools.tw</title><meta name="description" content="{escape(description,quote=True)}"><meta name="theme-color" content="#f5f9fd"><link rel="canonical" href="{url}">{alt}<meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:locale" content="{locale}"><meta property="og:site_name" content="{site}"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{share_image}"><meta property="og:image:width" content="{image_width}"><meta property="og:image:height" content="{image_height}"><meta property="og:image:alt" content="{image_alt}"><meta property="og:locale:alternate" content="{'zh_TW' if lang=='en' else 'en_US'}"><meta name="robots" content="max-image-preview:large"><meta name="twitter:image:alt" content="{image_alt}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{share_image}"><link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}assets/style.css?v={VERSION}"><link rel="stylesheet" href="{prefix}assets/glass.css?v={VERSION}"><link rel="stylesheet" href="{prefix}assets/achievements.css?v={VERSION}"><link rel="stylesheet" href="{prefix}assets/learning-paths.css?v={VERSION}"><script src="{prefix}assets/learning-paths.js?v={VERSION}" defer></script><script src="{jsbase}app.js?v={VERSION}" defer></script><script src="{jsbase}achievements.js?v={VERSION}" defer></script>{learning_data(CHAPTERS if lang=="zh-Hant" else json.loads((ROOT/"content/en/chapters.json").read_text()))}<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script><link rel="stylesheet" href="{prefix}assets/support.css?v={VERSION}">{home_style}{extra}</head>'''
 def header(prefix,alternate=None):
@@ -74,6 +86,7 @@ for i,c in enumerate(CHAPTERS):
     body=expand_fragments(path.read_text(),path.parent)
     if c['slug']==TRIAGE_SLUG:
         body=body.replace('{{triage-workbench}}',workbench('zh-Hant'))
+    body=interactive_content(body,c['slug'],'zh-Hant')
     body=re.sub(r'\{\{evidence:([a-z-]+\.txt)\}\}',lambda m:escape((ROOT/'verification'/m.group(1)).read_text()),body)
     body=re.sub(r'<section(?![^>]*class=)', '<section class="article-section"',body)
     headings=re.findall(r'<section[^>]*id="([^"]+)"[^>]*>[\s\S]*?<h2[^>]*>([\s\S]*?)</h2>',body)

@@ -11,7 +11,7 @@
 從空白資料卷建立第 5 章的虛構案例，驗證 STIX 匯入及匯出。固定八個核心服務與一個選用 MITRE 映像的摘要。使用本機新產生的密鑰，與一般教學環境分開。詳見[手冊第 2 章](https://octi-zh.sectools.tw/chapters/02-docker.html#docker-reproduce)與[實測證據](verification/reproduce.txt)。
 
 ```sh
-git clone --branch v1.14.0 --depth 1 https://github.com/stwater20/opencti-tutorial.git opencti-replay
+git clone --branch v1.17.0 --depth 1 https://github.com/stwater20/opencti-tutorial.git opencti-replay
 cd opencti-replay
 python3 lab/reproduce/run.py verify
 ```
@@ -24,7 +24,7 @@ python3 lab/reproduce/run.py verify
 
 ## 內容與版本
 
-目前 26 篇教學、功能導讀與實測紀錄，包含可下載的 Compose、STIX fixture 與 Python 驗證程式。手冊版本以根目錄 `VERSION` 為準；每頁顯示手冊版本、OpenCTI 版本及日期，更新紀錄位於[版本與實測頁](https://octi-zh.sectools.tw/chapters/13-verification.html#release-history)。Git tags 保留各階段版本。
+目前 27 篇教學、功能導讀與實測紀錄，包含可下載的 Compose、STIX fixture 與 Python 驗證程式。手冊版本以根目錄 `VERSION` 為準；每頁顯示手冊版本、OpenCTI 版本及日期，更新紀錄位於[版本與實測頁](https://octi-zh.sectools.tw/chapters/13-verification.html#release-history)。Git tags 保留各階段版本。
 
 本機實測 OpenCTI：`7.261124.0`。已驗證：
 
@@ -46,11 +46,15 @@ python3 lab/reproduce/run.py verify
 - 私人雙來源 Number／List 工作台；Dashboard 配置匯出入、匿名公開條件與停用。
 - 表單能力隔離、強制草稿，以及 Observed Data／Sighting 的同識別碼與時間窗計數。
 
-目前三十六張實際 UI 截圖存於 `assets/screenshots/`，manifest 記錄版本、擷取日期與 SHA-256；手機可切換原始尺寸。官方功能對照表將 2026-11-29 官方目錄的 159 個文件入口連到本站段落，這是閱讀對照，並非所有功能、參數或企業版功能皆已實測。
+目前三十八張實際 UI 截圖存於 `assets/screenshots/`，manifest 記錄版本、擷取日期與 SHA-256；手機可切換原始尺寸。官方功能對照表將 2026-11-29 官方目錄的 159 個文件入口連到本站段落，這是閱讀對照，並非所有功能、參數或企業版功能皆已實測。
 
 原始紀錄在 `verification/`，執行方式見 [lab/README.md](lab/README.md)。本實驗採 `localhost:18080`；不要把它和教學網站網址混淆。正式反向代理、SSO、高可用、跨版本升級、完整權限矩陣及整套災難復原並未宣稱實測。
 
 ## 真實公開情資
+
+v1.17.0 新增[七種情資來源比較](https://octi-zh.sectools.tw/chapters/21-open-source-intelligence.html#source-picker)，可依問題選擇 CISA KEV、FIRST EPSS、MITRE ATT&CK 的三個領域、CAPEC 或 Google DNS，並排比較接入條件、驗收與排錯。選擇只留在目前分頁。
+
+跟著 [ATT&CK Mobile 實作](https://octi-zh.sectools.tw/chapters/26-mobile-attack.html)或[英文版](https://octi-zh.sectools.tw/en/chapters/26-mobile-attack.html)在一般教學環境匯入 19.1。另有[四道互動題](https://octi-zh.sectools.tw/chapters/26-mobile-attack.html#mobile-practice)，使用實測紀錄，無須連線到自己的 OpenCTI。[Docker 操作與驗收範圍](lab/README.md#mobile-attack-191)包含[首次讀回](verification/mobile.txt)和[重啟後讀回](verification/mobile-recheck.txt)。本章的選用 Compose 與第 2 章的隔離重現工具各自運作。
 
 v1.16.0 新增[漏洞研判與交接實作](https://octi-zh.sectools.tw/chapters/25-vulnerability-triage.html)和[英文版](https://octi-zh.sectools.tw/en/chapters/25-vulnerability-triage.html)。練習中的客服入口、報表服務及處置建議都是教學情境。選擇與交接單僅在瀏覽器內處理，沒有送往 OpenCTI 或其他服務。
 
@@ -108,7 +112,7 @@ v1.9.0 起提供完整英文版於 [`/en/`](https://octi-zh.sectools.tw/en/)。�
 
 `scripts/build_en.py` 產生英文頁面與搜尋索引；`scripts/english_ui.py` 翻譯共用介面，`scripts/i18n-js.json` 在建置時產生英文互動程式。請修改來源後重建，不直接修改 `en/` 的產出。兩種語言使用相同瀏覽器進度 key 與備份格式，切換語言不重設成就；沒有語言追蹤 Cookie 或自動轉址。
 
-雙語檢查：`python3 scripts/check-bilingual.py`，涵蓋完整章節結構、30 組語言對照、canonical／hreflang、60 個 sitemap 頁面與英文控制文字。`python3 scripts/check.py` 會檢查兩種語言的連結、錨點、版本及截圖雜湊。策劃署名僅放在頁尾，不作為 OpenCTI 官方作者或背書。
+雙語檢查：`python3 scripts/check-bilingual.py`，涵蓋完整章節結構、31 組語言對照、canonical／hreflang、62 個 sitemap 頁面與英文控制文字。`python3 scripts/check.py` 會檢查兩種語言的連結、錨點、版本及截圖雜湊。策劃署名僅放在頁尾，不作為 OpenCTI 官方作者或背書。
 
 `node scripts/check-language-progress.cjs` 驗證兩種語言共用進度及備份互通。英文官方對照下載位於 `en/assets/coverage.json`，由相同 159 項來源與 `scripts/english-coverage.json` 產生。2026-12-02 的實際桌面／手機、語言切換、搜尋、截圖、備份與政策頁驗收見 [verification/bilingual-ui.txt](verification/bilingual-ui.txt)；翻譯不算新的 Docker 實測。
 
@@ -118,6 +122,9 @@ python3 scripts/check.py
 node --check assets/app.js
 node scripts/check-section-search.cjs
 node scripts/check-triage.cjs
+node scripts/check-source-picker.cjs
+node scripts/check-mobile-lab.cjs
+python3 scripts/check-mobile-readback.py
 python3 scripts/check-discovery.py
 python3 scripts/check-reproduce.py
 # 先暫存要發布的公開檔案，然後檢查整份 Git 暫存區

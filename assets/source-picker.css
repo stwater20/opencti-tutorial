@@ -1,0 +1,146 @@
+/* Use the width of the reading column, including when both sidebars are visible. */
+.source-picker {
+  container-type: inline-size;
+  margin: 24px 0 14px;
+  --picker-gap: clamp(12px, 2.2cqi, 18px);
+  --picker-pad: clamp(14px, 3cqi, 22px);
+}
+.source-choices[hidden] { display: none; }
+.source-choices, .source-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--picker-gap);
+}
+.source-choices {
+  padding: var(--picker-pad);
+  margin-bottom: var(--picker-gap);
+  border: 1px solid #c6e1ed;
+  border-radius: 18px;
+  background: linear-gradient(125deg, #e8f8ff, #f2f5ff);
+  box-shadow: inset 0 1px 0 #fff;
+}
+.source-choices label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  font-size: .9rem;
+  font-weight: 650;
+  color: #184865;
+}
+.source-choices select {
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #163e56;
+  min-width: 0;
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 8px;
+  border: 1px solid #a9cadf;
+  border-radius: 10px;
+  background-color: #ffffffee;
+  cursor: pointer;
+}
+.source-choices select:disabled { cursor: default; opacity: .65; }
+.source-picker :is(select, a):focus-visible { outline: 3px solid #007399; outline-offset: 3px; }
+.source-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.source-option {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  min-width: 0;
+  padding: var(--picker-pad);
+  border: 1px solid #d1e3ee;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #f5fbff, #ffffffed 42%);
+  box-shadow: inset 0 1px 0 #fff, 0 6px 20px #164b7209;
+  overflow-wrap: anywhere;
+}
+.source-head span, .source-option dt {
+  color: #00698d;
+  font-size: .8375rem;
+  font-weight: 670;
+  line-height: 1.5;
+}
+.source-head span { display: flex; align-items: center; gap: 8px; }
+.source-head span::before {
+  content: "";
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: #0f92af;
+}
+.source-head h3 { font-size: 1.25rem; line-height: 1.4; color: #123951; margin: 7px 0 4px; }
+#source-picker .source-head code {
+  font-size: .8125rem;
+  line-height: 1.5;
+  color: #44647c;
+  background: none;
+  padding: 0;
+  border: 0;
+  white-space: normal;
+}
+.source-option p, .source-option dd {
+  font-size: .9625rem;
+  line-height: 1.74;
+  color: #335269;
+  margin: 0;
+}
+.source-option p { padding: 12px 0; }
+.source-option dl { margin: 0; }
+.source-option dl > div { padding: 12px 0; border-top: 1px solid #dae9f2; }
+.source-option dt { margin-bottom: 3px; }
+.source-option dl > div:last-child dt { color: #875009; }
+.source-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding-top: 6px;
+}
+#source-picker .source-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  font-size: .9rem;
+  font-weight: 620;
+  line-height: 1.5;
+  text-underline-offset: .25em;
+}
+#source-picker .source-actions a:first-child {
+  background: #07688c;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 11px;
+  text-decoration: none;
+}
+#source-picker .source-actions a:first-child:hover { background: #064f70; }
+@container (min-width: 36rem) {
+  .source-choices, .source-results:not(.single) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* In browsers with subgrid, align each pair's prerequisites, checks and fixes. */
+  @supports (grid-template-rows: subgrid) {
+    .source-results:not(.single) .source-option {
+      grid-row: span 6;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    .source-results:not(.single) .source-option dl {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
+}
+@media print {
+  .source-choices { display: none; }
+  .source-results { display: block; }
+  .source-option { break-inside: avoid; box-shadow: none; margin-bottom: 12px; }
+}

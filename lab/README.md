@@ -186,3 +186,19 @@ v1.10.0 的兩個獨立官方 Connector、完整模式讀回、同批次重播�
 - [DNS 專用服務帳號](ENRICHMENT-ACCESS.md)：建立、切換、能力正反例、實際資料處理及撤銷清理。
 
 驗收腳本會新增工作與明確標示的教學資料；不是唯讀腳本。來源日期、Token、請求者、Connector 與 Worker 的身分各自有意義，不要把本次有限範圍推論為全平台最低權限或長期營運保證。
+
+## Mobile ATT&CK 19.1
+
+使用一般教學環境，在儲存庫根目錄執行。先用 `docker context show` 確認目前指向自己的隔離環境。若尚未啟動，執行 `bash lab/start.sh`，並確認平台、Worker、MITRE Connector 的映像版本皆為 `7.261124.0`。這組指令使用 `lab/.env`，不會套用 `lab/reproduce` 的設定。只在本機使用實驗室權杖，不要分享完整的 Compose 展開結果。
+
+```sh
+docker compose -f lab/compose.yaml -f lab/compose.mitre-mobile.yaml config --quiet
+docker compose -f lab/compose.yaml -f lab/compose.mitre-mobile.yaml config --images
+docker compose -f lab/compose.yaml -f lab/compose.mitre-mobile.yaml up -d --no-deps connector-mitre-mobile
+docker compose -f lab/compose.yaml -f lab/compose.mitre-mobile.yaml ps -a connector-mitre-mobile
+docker compose -f lab/compose.yaml exec -T worker python < lab/mobile-check.py
+```
+
+[官方 MITRE Connector](compose.mitre-mobile.yaml) 會把固定的 Mobile 19.1 公開資料寫入平台。執行後容器會自行結束，實驗室會保留資料。[驗收程式](mobile-check.py) 只讀取 OpenCTI 與公開檔案。它會等候 Work，重新下載同一份 STIX Bundle 比對 SHA-256，逐筆核對 137 筆未撤銷技術（含 13 筆已棄用技術），並驗證 M1011 → mitigates → T1660。Worker 和 Connector 都要能連到 `raw.githubusercontent.com`。
+
+[首次實測](../verification/mobile.txt)中，Connector 已退出時 Worker 才處理 484／2,050 筆。[短時間內重啟](../verification/mobile-recheck.txt)後仍是同一筆 Work。驗收以平台保留的最新工作為準。對特定批次驗收時，可在 `exec -T` 後加上 `-e MOBILE_WORK_STARTED=完整時間戳記`，以你要驗收的那一筆 Work 的 UTC 開始時間取代範例值。詳見[第 26 章](https://octi-zh.sectools.tw/chapters/26-mobile-attack.html#mobile-proof)。

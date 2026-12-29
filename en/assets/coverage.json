@@ -787,6 +787,11 @@
           "slug": "14-exploration",
           "label": "Search, PIR and exploration",
           "anchor": "exploration-navigation"
+        },
+        {
+          "slug": "26-mobile-attack",
+          "label": "Verify an ATT&CK Mobile import",
+          "anchor": "mobile-readback"
         }
       ],
       "verification": "Not individually tested; verified workflows are listed separately in chapter 13",

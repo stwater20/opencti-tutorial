@@ -77,7 +77,7 @@ async function loadSearch() {
     status.textContent = '目前無法載入搜尋。請使用章節目錄，或關閉搜尋後重試。';
   } finally { loading = false; }
 }
-const searchTopics = ['docker-quickstart', 'triage-workbench', 'osint-cisa-connect', 'stix-bundle', 'attack-walkthrough', 'troubleshooting-map'];
+const searchTopics = ['docker-quickstart', 'source-picker', 'mobile-practice', 'triage-workbench', 'osint-cisa-connect', 'stix-bundle', 'attack-walkthrough', 'troubleshooting-map'];
 function prepareSearch(chapters) {
   return chapters.flatMap(chapter => {
     if (!/^chapters\/[a-z0-9-]+\.html$/.test(chapter.url)) return [];

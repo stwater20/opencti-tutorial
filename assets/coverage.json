@@ -788,6 +788,11 @@
           "slug": "14-exploration",
           "label": "搜尋、PIR 與知識探索",
           "anchor": "exploration-navigation"
+        },
+        {
+          "slug": "26-mobile-attack",
+          "label": "串接與驗收 ATT&CK Mobile",
+          "anchor": "mobile-readback"
         }
       ],
       "verification": "未逐項實測；已驗證流程另列於第 13 章"

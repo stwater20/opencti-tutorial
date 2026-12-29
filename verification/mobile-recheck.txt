@@ -1,0 +1,12 @@
+Restart within MITRE_INTERVAL (7 days)
+connector-mitre-mobile exited 0
+Read at 2026-12-29T03:13:14+00:00
+Scope: latest retained Work. A successful check alone does not prove a new import.
+OpenCTI 7.261124.0 | latest Mobile Work started 2026-12-29T03:02:02.321Z
+status complete processed 2050/2050 errors 0
+PASS ATT&CK Mobile 19.1 SHA-256 423cbceb604770c8997845151fe7cc4813de01033b8cc50c84dd3bd0d96d8322
+STIX objects 2635 | non-revoked patterns 137 | deprecated 13 | active 124
+MATCH T1521.002 | created_by_ref absent in source, createdBy null in OpenCTI
+PASS 137/137 distinct patterns | STIX ID, name, author, external ID and URL
+PASS M1011 User Guidance -> mitigates -> T1660 Phishing
+PASS direct relationship | source description and MITRE author match

@@ -47,6 +47,9 @@ for (const language of ['', 'en']) {
   assert.ok(match('CISA KEV').some(row => row.id === 'osint-cisa-connect'));
   assert.ok(match('FIRST EPSS').some(row => row.id === 'enrichment-epss'));
   assert.ok(match('T0836').some(row => row.id === 'attack-walkthrough'));
+  assert.ok(match('T1660 M1011').some(row => row.id === 'mobile-readback'));
+  assert.ok(match('T1521.002').some(row => row.id === 'mobile-troubleshooting'));
+  assert.ok(match('ATT&CK Mobile').some(row => row.id === 'source-picker'));
   if (!language) assert.equal(match('Docker安裝')[0].id, 'docker-quickstart');
   const topics = match('');
   assert.ok(topics.length >= 5 && topics.every(row => row.url.includes('#')));

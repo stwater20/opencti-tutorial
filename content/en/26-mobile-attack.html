@@ -1,0 +1,91 @@
+<section id="mobile-source">
+<h2>Two techniques called Phishing. Which one belongs in a mobile training guide?</h2>
+<p>A colleague gets a text on their phone claiming to be from HR. “Can I report this right here on my phone?” they ask. You decide to add a mobile reporting exercise to the next training session. When you search OpenCTI for Phishing, two techniques have the same name. Which should you cite?</p>
+<p>For a lesson on recognizing suspicious messages on Android and iOS, choose <a href="https://attack.mitre.org/matrices/mobile/">MITRE ATT&amp;CK® Mobile</a> and look up <a href="https://attack.mitre.org/techniques/T1660/">T1660 Phishing</a>. If the investigation shifts to the corporate mail system, check Enterprise <a href="https://attack.mitre.org/techniques/T1566/">T1566 Phishing</a>. Even when the recipient works at a plant, identify the system involved first. Use the <a href="24-mitre-attack.html#attack-matrix">ICS matrix</a> to examine behavior in an industrial control system.</p>
+<p>In this lab, you will import Mobile 19.1 and retrieve a defensive recommendation you can cite. <strong>Mobile is the only dataset you need. Enterprise and ICS are optional.</strong> Seeing just one Phishing entry is fine. If you do not have Docker, open the official technique page above and follow the screenshots in this chapter.</p>
+</section>
+
+<section id="mobile-connect">
+<h2>Import ATT&amp;CK Mobile 19.1 with Docker Compose</h2>
+<p>Start OpenCTI Community Edition and its worker in the <a href="02-docker.html#pull-and-start">local lab from chapter 2</a>. Both the platform and the MITRE connector use version <code>7.261124.0</code>. If your terminal is still in <code>lab/</code>, run <code>cd ..</code> first. Run all the commands below from the repository root.</p>
+<ol class="steps">
+<li><h3>Check the source and the Docker environment</h3>
+<p>Open the <a href="../lab/compose.mitre-mobile.yaml">Compose file for this chapter</a>. Check that <code>MITRE_MOBILE_ATTACK_FILE_URL</code> points to the <a href="https://raw.githubusercontent.com/mitre-attack/attack-stix-data/6c3719993d0401de199203ecc3f369544d9e091c/mobile-attack/mobile-attack-19.1.json">pinned STIX 2.1 file published by MITRE</a>. Enterprise, ICS and CAPEC are set to <code>'false'</code>, so this connector reads only Mobile. Check that Docker points to your lab, then validate the configuration.</p>
+<div class="terminal"><div class="terminal-title">Check the Docker context and service status</div><pre><code>docker context show
+docker compose -f lab/compose.yaml -f lab/compose.mitre-mobile.yaml config --quiet
+docker compose -f lab/compose.yaml -f lab/compose.mitre-mobile.yaml config --images
+docker compose -f lab/compose.yaml ps</code></pre></div>
+<p>The first config command is silent on success. In the image list, check that the platform, Worker and MITRE Connector all use <code>7.261124.0</code>. Check that <code>opencti</code> and <code>worker</code> are running and that you can sign in to the platform before continuing.</p></li>
+<li><h3>Start a single import and note the time</h3>
+<div class="terminal"><div class="terminal-title">Start only the Mobile connector</div><pre><code>docker compose -f lab/compose.yaml -f lab/compose.mitre-mobile.yaml up -d --no-deps connector-mitre-mobile
+docker compose -f lab/compose.yaml -f lab/compose.mitre-mobile.yaml ps -a connector-mitre-mobile</code></pre></div>
+<p>With <code>CONNECTOR_RUN_AND_TERMINATE</code> enabled, the connector exits after submitting the data. When you see <code>Exited (0)</code>, the worker may still be processing objects in the queue.</p></li>
+<li><h3>Find the Work for this run</h3>
+<p>In Integrations, open <code>SecTools Lab MITRE Mobile ATT&amp;CK 19.1</code>. In Works, match the start time to this import. Use the <a href="https://filigran.io/docs/opencti/use/ingest/connectors/">official connector guide</a> to interpret progress and errors. Continue when the processed count matches the expected count, the total is greater than zero and there are no errors.</p></li>
+<li><h3>Read the imported data back from the worker</h3>
+<p>Use the <a href="../lab/mobile-check.py">read-only verification script</a> to compare the source with the records in OpenCTI. The <code>&lt;</code> operator sends the script from your host to Python inside the container, so you can leave credentials out of your command line.</p>
+<div class="terminal"><div class="terminal-title">Run from the repository root</div><pre><code>docker compose -f lab/compose.yaml exec -T worker python &lt; lab/mobile-check.py</code></pre></div>
+<p>The script reads the latest Mobile Work retained by OpenCTI and downloads the pinned file again from the worker to verify its SHA-256 digest. Check the timestamp first to rule out an earlier run. For these versions, expect <code>2050/2050</code>, <code>errors 0</code> and then <code>PASS 137/137</code>. Finally, confirm that <code>M1011 User Guidance</code> points to <code>T1660 Phishing</code>.</p></li>
+</ol>
+<div class="note"><strong>Use this configuration only in the isolated lab</strong><p>The local example uses the administrator token in <code>lab/.env</code>. In production, give the source a dedicated account with only the permissions it needs. Keep <code>.env</code>, expanded Compose configuration and logs containing credentials private.</p></div>
+</section>
+
+{{mobile-proof}}
+
+<section id="mobile-readback">
+<h2>Follow T1660 to M1011 and draft a recommendation your team can use</h2>
+<ol class="steps">
+<li><h3>Check the technique ID, platforms and external reference</h3>
+<p>Go to <code>Techniques → Attack patterns</code> and search for <code>T1660</code>. If you get no results, search for <code>Phishing</code> and open each candidate. In <code>Overview → Details</code>, check that External ID is <code>T1660</code> and Platforms lists Android and iOS.</p>
+<p>In External references, look for the MITRE link ending in <code>/techniques/T1660</code>. Open the official page and compare the technique name and platforms.</p>
+{{mobile-technique}}
+</li>
+<li><h3>Verify both ends of the mitigation relationship</h3>
+<p>Return to T1660, open <code>Knowledge</code> and select <code>All</code> on the right. Click <code>relationships</code> next to the entity count to switch to the relationship list. Find <code>mitigates Course of action [M1011] User Guidance</code> and open the link in that row.</p>
+<p>Read the relationship from left to right. You should see <strong>M1011 User Guidance → Mitigates → Phishing</strong>. Even though you started at Phishing, the relationship begins with the mitigation. To check from the other end, follow the <a href="https://docs.opencti.io/latest/usage/exploring-techniques/">OpenCTI guide to techniques</a> and open <code>Techniques → Courses of action</code>. Search for <code>User Guidance</code>, verify the official ID <a href="https://attack.mitre.org/mitigations/M1011/">M1011</a> and find the related Phishing technique on the Overview tab.</p>
+{{mobile-relation}}
+</li>
+</ol>
+<div class="table-wrap"><table><thead><tr><th>STIX relationship field</th><th>What it identifies</th><th>How to read it</th></tr></thead><tbody>
+<tr><td><code>source_ref</code></td><td>M1011 User Guidance</td><td>A defensive measure represented as a <code>course-of-action</code>.</td></tr>
+<tr><td><code>relationship_type</code></td><td><code>mitigates</code></td><td>The measure can help reduce the associated risk.</td></tr>
+<tr><td><code>target_ref</code></td><td>T1660 Phishing</td><td>The mobile technique it addresses, represented as an <code>attack-pattern</code>.</td></tr>
+</tbody></table></div>
+<p>To verify it in the source file, search for <code>relationship--09ad7d9f-d618-46c2-a9f3-e4a943245a72</code>. Copy the full STIX ID from each <code>_ref</code> field, find the object with that <code>id</code> and read its <code>external_id</code> under <code>external_references</code>. This lets you check the <a href="23-stix.html#stix-relationships">direction of the STIX relationship</a> yourself.</p>
+<h3>Separate MITRE’s guidance from your proposed exercise</h3>
+<p>ATT&amp;CK Mobile 19.1 links M1011 to T1660 and recommends <strong>helping users recognize suspicious messages</strong>. That relationship alone cannot establish whether your colleague’s text was harmful or whether the company has delivered this training.</p>
+<p>Suggest that your training lead <strong>run the next reporting exercise on mobile phones</strong>. Ask participants to open the staff directory on their phones, find the official HR contact and submit a practice message through the internal reporting channel. Have the service desk confirm receipt and record where participants got stuck on Android and iOS. Use fictional messages to keep personal numbers and real texts out of training materials.</p>
+</section>
+
+{{mobile-practice}}
+
+<section id="mobile-troubleshooting">
+<h2>What if the Work is missing, progress stalls or the relationship is absent?</h2>
+<p>Compare the time the connector submitted the data with the time the worker received it. When asking for help, share only the timestamps, error types and counts needed to diagnose the issue.</p>
+<div class="terminal"><div class="terminal-title">Inspect the connector and worker separately</div><pre><code>docker compose -f lab/compose.yaml -f lab/compose.mitre-mobile.yaml logs --tail=80 connector-mitre-mobile
+docker compose -f lab/compose.yaml logs --tail=80 worker</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>First check</th><th>Next step</th></tr></thead><tbody>
+<tr><td>No new Work after a rerun</td><td>Check the last run time and <code>MITRE_INTERVAL</code>.</td><td>The interval is seven days. The connector may skip the download based on state saved in OpenCTI. Verify the existing data and start the connector manually once the interval has passed. A recreated container can still read the same state.</td></tr>
+<tr><td>Work shows 0/0 or the download fails</td><td>Look for HTTP errors, DNS failures or TLS certificate errors.</td><td>Verify the pinned URL and check that the container network can reach <code>raw.githubusercontent.com</code>. If your organization uses a proxy, review proxy settings and trusted certificates. Keep TLS verification enabled.</td></tr>
+<tr><td>Work is complete but the checker reports <code>SHA-256 mismatch</code></td><td>Compare the source URLs in Compose and the checker, including the Git commit.</td><td>Hold off on citing the data. Confirm that the worker received the original JSON and rule out a login or error page returned by a proxy. Retry with matching lab files and keep the digest check in place.</td></tr>
+<tr><td>Work reports errors or the processed count stalls</td><td>Open the first error on that Work, then read the worker logs for the same time.</td><td>Use the earlier <code>ps</code> command to check the worker, RabbitMQ and Elasticsearch. If the worker stopped, resolve the cause and run <code>docker compose -f lab/compose.yaml up -d worker</code>. Check the original Work for progress.</td></tr>
+<tr><td>Phishing is present but M1011 is missing</td><td>Check the external ID, active filters and account permissions.</td><td>If you found T1566, look up T1660. Clear direction and time filters and compare the results with the verification script. If the script sees data that an ordinary account cannot, ask the administrator to check markings and visibility.</td></tr>
+<tr><td>Filtering by MITRE as author drops one of the 137 techniques</td><td>Clear the author filter and search for <code>T1521.002</code> (Asymmetric Cryptography).</td><td>The Mobile 19.1 source omits <code>created_by_ref</code> for this technique, and OpenCTI returns a null <code>createdBy</code>. Compare the STIX ID and external reference. If both match, keep the existing record and leave the author blank.</td></tr>
+</tbody></table></div>
+<p>If the connector itself is missing from the platform, follow the <a href="06-connectors.html#connector-check">registration checks in chapter 6</a> for the platform URL, token and connector ID. Confirm which Compose project you used.</p>
+</section>
+
+<section id="mobile-maintenance">
+<h2>Stop an import, check the release and cite the data</h2>
+<p>This one-shot service exits on its own. To interrupt a running import, the following command stops only the Mobile connector. Queued work can continue, and objects already written to OpenCTI remain available.</p>
+<div class="terminal"><div class="terminal-title">Run only if you need to stop early</div><pre><code>docker compose -f lab/compose.yaml -f lab/compose.mitre-mobile.yaml stop connector-mitre-mobile</code></pre></div>
+<details><summary>Why does the lab still show 19.1 after MITRE updates its website?</summary>
+<p>The source is pinned to a Git commit. Even after seven days, the connector will download the same file. To upgrade, check <a href="https://attack.mitre.org/resources/attack-data-and-tools/">MITRE’s published datasets</a>. In an isolated environment, make separate copies of the configuration and checker for the new release. Verify the URL, SHA-256 digest, object status and relationship direction. Keep both verification results before deciding whether to switch production sources.</p></details>
+<details><summary>The file contains 2,635 objects. Why do I see fewer techniques?</summary>
+<p>The STIX bundle includes relationships, mitigations and other objects. In 19.1 there are 137 <code>attack-pattern</code> objects after excluding those marked <code>revoked</code>. Of those, 13 have <code>x_mitre_deprecated</code> set to true. That leaves 124 techniques that are neither revoked nor deprecated. The Work, the source file and the interface each count different things.</p></details>
+<details><summary>Can I include ATT&amp;CK data in internal training?</summary>
+<p>Cite MITRE, the release and the technique URL. When copying ATT&amp;CK data, retain the copyright designation and license as required by <a href="https://attack.mitre.org/resources/legal-and-branding/terms-of-use/">MITRE’s terms of use</a>. The configuration preserves source markings. Check the license again when exporting. This site’s article license covers only its original writing.</p></details>
+<p>When documenting this check for your team, <a href="https://sectools.tw/en/tools?utm_source=opencti-tutorial&amp;utm_medium=referral&amp;utm_campaign=opencti-handbook&amp;utm_content=mobile-attack">explore security tools at SecTools.tw</a> and return to the <a href="21-open-source-intelligence.html#source-picker">open-source intelligence integration guide</a> to compare other public sources your team may need.</p>
+<p><small>MITRE ATT&amp;CK® and ATT&amp;CK® are registered trademarks of The MITRE Corporation. This independent tutorial is unaffiliated with MITRE and has no MITRE endorsement. See the <a href="https://attack.mitre.org/resources/legal-and-branding/">branding guidelines</a> and the <a href="https://github.com/OpenCTI-Platform/connectors/tree/7.261124.0/external-import/mitre">MITRE connector documentation for this release</a>.</small></p>
+<p><small>ATT&amp;CK data in this chapter · <a href="https://attack.mitre.org/resources/legal-and-branding/terms-of-use/">MITRE ATT&amp;CK® License</a><br><span lang="en">© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.</span></small></p>
+</section>

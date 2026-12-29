@@ -250,6 +250,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://octi-zh.sectools.tw/chapters/26-mobile-attack.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://octi-zh.sectools.tw/assets/screenshots/mobile-technique.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://octi-zh.sectools.tw/assets/screenshots/mobile-relation.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://octi-zh.sectools.tw/privacy.html</loc>
     <lastmod>2026-12-29</lastmod>
   </url>
@@ -508,6 +518,16 @@
     <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://octi-zh.sectools.tw/assets/screenshots/opencti-epss-enrichment.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://octi-zh.sectools.tw/en/chapters/26-mobile-attack.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://octi-zh.sectools.tw/assets/screenshots/mobile-technique.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://octi-zh.sectools.tw/assets/screenshots/mobile-relation.jpg</image:loc>
     </image:image>
   </url>
   <url>

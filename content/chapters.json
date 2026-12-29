@@ -155,10 +155,10 @@
   },
   {
     "slug": "21-open-source-intelligence",
-    "title": "OpenCTI 情資串接教學：CISA KEV、ATT&CK、CAPEC",
+    "title": "OpenCTI 開源情資串接教學｜比較 7 種來源，從 KEV 到 ATT&CK",
     "short": "接入真實公開情資",
     "group": "實際串接",
-    "description": "用 Docker 接入官方 CISA KEV、Enterprise／ICS ATT&CK 與 CAPEC，核對來源、重播去重與失敗復原；附指令、實測截圖和排錯。",
+    "description": "用互動工具比較 7 種公開情資來源。跟著 Docker 實測串接 CISA KEV、Enterprise 與 ICS ATT&CK 及 CAPEC，學會驗收、重播與排除下載失敗。",
     "published": "2026-11-29"
   },
   {
@@ -191,6 +191,14 @@
     "short": "漏洞研判與修補優先順序",
     "group": "情資應用",
     "description": "從 OpenCTI 的 Log4Shell 實測紀錄出發，讀懂 CISA KEV、EPSS 分數與百分位。比較兩個服務的曝險與部署證據，練習安排修補、複驗並產生交接單。",
+    "published": "2026-12-29"
+  },
+  {
+    "slug": "26-mobile-attack",
+    "title": "OpenCTI 串接 MITRE ATT&CK Mobile｜Docker 匯入、驗收與排錯",
+    "short": "串接與驗收 ATT&CK Mobile",
+    "group": "情資應用",
+    "description": "用 Docker Compose 將 ATT&CK Mobile 19.1 匯入 OpenCTI 社群版。逐筆核對 137 筆技術，從 T1660 查回 M1011，跟著實測截圖與四道互動題判讀 Worker 進度及排錯。",
     "published": "2026-12-29"
   }
 ]

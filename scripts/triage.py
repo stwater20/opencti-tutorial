@@ -28,6 +28,20 @@ def feature(lang='zh-Hant'):
           <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 15v-3m4 3V8m4 7v-5"/></svg>{'Internal reporting' if en else '內部報表'}</span>
         </div>
       </div>
+      <nav class="case-more" aria-label="{'More intelligence exercises' if en else '更多情資實作'}">
+        <a href="chapters/21-open-source-intelligence.html#source-picker">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+          <span><strong>{'Choose an intelligence source' if en else '挑選開源情資來源'}</strong>
+          <small>{'Compare 7 public sources and their limits' if en else '比較 7 個來源的用途與限制'}</small></span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="chapters/26-mobile-attack.html#mobile-practice">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="m9 11 2 2 4-4M11 18h2"/></svg>
+          <span><strong>{'Verify an ATT&amp;CK® Mobile import' if en else '驗收 ATT&amp;CK® Mobile 匯入結果'}</strong>
+          <small>{'Read the Docker results and answer 4 questions' if en else '用 4 道題讀懂 Docker 實測紀錄'}</small></span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </nav>
     </div></section>'''
 
 

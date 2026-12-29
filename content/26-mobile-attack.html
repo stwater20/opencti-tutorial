@@ -1,0 +1,91 @@
+<section id="mobile-source">
+<h2>同樣叫 Phishing，手機通報該查哪一筆？</h2>
+<p>同事收到一則署名人資部的簡訊，問你「這種可疑訊息，可以直接用手機通報嗎？」你想在下次教育訓練補上手機通報流程。打開 OpenCTI 搜尋 Phishing，卻看到兩筆同名技術。哪一筆適合放進教材？</p>
+<p>這次要教的是 Android 和 iOS 使用者如何辨識可疑訊息，請選 <a href="https://attack.mitre.org/matrices/mobile/">MITRE ATT&amp;CK® Mobile</a> 的 <a href="https://attack.mitre.org/techniques/T1660/">T1660 Phishing</a>。如果調查重點轉到企業郵件系統，再查 Enterprise 的 <a href="https://attack.mitre.org/techniques/T1566/">T1566 Phishing</a>。牽涉廠區人員時，也要先確認調查的是哪個系統，討論工業控制系統的行為才需要查 <a href="24-mitre-attack.html#attack-matrix">ICS 矩陣</a>。</p>
+<p>這一章要匯入 Mobile 19.1，從 OpenCTI 找回一條能引用的防禦建議。<strong>只匯入 Mobile 就能完成，不必先裝 Enterprise 或 ICS。</strong>只有一筆 Phishing 也很正常。沒有 Docker 的讀者可以先查上面的官方技術頁，再跟著本章實測畫面練習。</p>
+</section>
+
+<section id="mobile-connect">
+<h2>用 Docker Compose 匯入 ATT&amp;CK Mobile 19.1</h2>
+<p>沿用<a href="02-docker.html#pull-and-start">第 2 章的本機實驗室</a>，先啟動 OpenCTI 社群版與 Worker。平台與 MITRE Connector 版本均為 <code>7.261124.0</code>。若終端機還停在 <code>lab/</code>，先執行 <code>cd ..</code>。以下指令都從儲存庫根目錄執行。</p>
+<ol class="steps">
+<li><h3>確認來源與執行環境</h3>
+<p>打開<a href="../lab/compose.mitre-mobile.yaml">本章的 Compose 設定</a>，檢查 <code>MITRE_MOBILE_ATTACK_FILE_URL</code> 指向 MITRE 發布的<a href="https://raw.githubusercontent.com/mitre-attack/attack-stix-data/6c3719993d0401de199203ecc3f369544d9e091c/mobile-attack/mobile-attack-19.1.json">固定版本 STIX 2.1 檔案</a>。Enterprise、ICS 和 CAPEC 都設為 <code>'false'</code>，這次只讀取 Mobile。先確認 Docker 指向自己的實驗環境，再檢查設定。</p>
+<div class="terminal"><div class="terminal-title">確認環境與服務狀態</div><pre><code>docker context show
+docker compose -f lab/compose.yaml -f lab/compose.mitre-mobile.yaml config --quiet
+docker compose -f lab/compose.yaml -f lab/compose.mitre-mobile.yaml config --images
+docker compose -f lab/compose.yaml ps</code></pre></div>
+<p>第一個設定檢查成功時通常沒有輸出。接著看映像清單，核對平台、Worker 和 MITRE Connector 的版本都是 <code>7.261124.0</code>。確認 <code>opencti</code> 和 <code>worker</code> 都在執行，並且可以登入平台，再往下做。</p></li>
+<li><h3>啟動一次匯入，記下開始時間</h3>
+<div class="terminal"><div class="terminal-title">只啟動 Mobile Connector</div><pre><code>docker compose -f lab/compose.yaml -f lab/compose.mitre-mobile.yaml up -d --no-deps connector-mitre-mobile
+docker compose -f lab/compose.yaml -f lab/compose.mitre-mobile.yaml ps -a connector-mitre-mobile</code></pre></div>
+<p><code>CONNECTOR_RUN_AND_TERMINATE</code> 已啟用。Connector 送出資料後就會結束，看到 <code>Exited (0)</code> 時，Worker 可能還在處理佇列裡的物件。</p></li>
+<li><h3>找到這一輪的 Work</h3>
+<p>在 Integrations 開啟 <code>SecTools Lab MITRE Mobile ATT&amp;CK 19.1</code>，進入 Works，依開始時間找到本次匯入工作。依<a href="https://filigran.io/docs/opencti/use/ingest/connectors/">官方 Connector 文件</a>核對進度與錯誤。等處理筆數達到預期筆數、總數大於零且錯誤為零，再做下一步。</p></li>
+<li><h3>從 Worker 查回寫入結果</h3>
+<p>用<a href="../lab/mobile-check.py">本章的唯讀檢查程式</a>比對來源和平台紀錄。指令裡的 <code>&lt;</code> 會把主機上的程式交給容器裡的 Python 執行，不必把密鑰貼進終端機。</p>
+<div class="terminal"><div class="terminal-title">在儲存庫根目錄執行</div><pre><code>docker compose -f lab/compose.yaml exec -T worker python &lt; lab/mobile-check.py</code></pre></div>
+<p>程式會讀取平台仍保留的最新一筆 Mobile Work，並從 Worker 重新下載固定檔案核對 SHA-256。先比對工作時間，確認沒有讀到上次的結果。這組版本預期顯示 <code>2050/2050</code>、<code>errors 0</code>，接著應有 <code>PASS 137/137</code>，最後確認 <code>M1011 User Guidance</code> 指向 <code>T1660 Phishing</code>。</p></li>
+</ol>
+<div class="note"><strong>只在隔離的實驗室使用這組設定</strong><p>本機範例沿用 <code>lab/.env</code> 的管理員權杖。正式環境請替來源建立專用帳號，依工作需求授權。請勿上傳 <code>.env</code>、完整的 Compose 展開結果或含有憑證的日誌。</p></div>
+</section>
+
+{{mobile-proof}}
+
+<section id="mobile-readback">
+<h2>從 T1660 查回 M1011，寫一則同事能採用的建議</h2>
+<ol class="steps">
+<li><h3>先核對技術編號、適用平台與外部引用</h3>
+<p>到 <code>Techniques → Attack patterns</code> 搜尋 <code>T1660</code>。若搜尋結果空白，改用 <code>Phishing</code>，逐筆開啟候選物件。在 <code>Overview → Details</code> 確認 External ID 是 <code>T1660</code>，Platforms 列出 Android 和 iOS。</p>
+<p>接著查看 External references，確認 MITRE 的連結指向 <code>/techniques/T1660</code>。開啟官方頁面，核對技術名稱和適用平台是否一致。</p>
+{{mobile-technique}}
+</li>
+<li><h3>沿著防禦關係核對兩端</h3>
+<p>回到 T1660，開啟 <code>Knowledge</code>，選取右側的 <code>All</code>。點選實體數量旁的 <code>relationships</code>，切換到關係清單。找到 <code>mitigates Course of action [M1011] User Guidance</code>，點開這一列的連結。</p>
+<p>從左往右讀，畫面顯示 <strong>M1011 User Guidance → Mitigates → Phishing</strong>。雖然你從 Phishing 進入，這條關係的起點仍是防禦措施。要從另一端查證，也可以依照 <a href="https://docs.opencti.io/latest/usage/exploring-techniques/">OpenCTI 的技術檢視說明</a>，到 <code>Techniques → Courses of action</code> 搜尋 <code>User Guidance</code>，核對官方編號 <a href="https://attack.mitre.org/mitigations/M1011/">M1011</a>，再從 Overview 找相連的 Phishing。</p>
+{{mobile-relation}}
+</li>
+</ol>
+<div class="table-wrap"><table><thead><tr><th>STIX 關係欄位</th><th>這筆資料指向什麼</th><th>如何解讀</th></tr></thead><tbody>
+<tr><td><code>source_ref</code></td><td>M1011 User Guidance</td><td>一項防禦措施，物件類型為 <code>course-of-action</code>。</td></tr>
+<tr><td><code>relationship_type</code></td><td><code>mitigates</code></td><td>這項措施有助於降低相關風險。</td></tr>
+<tr><td><code>target_ref</code></td><td>T1660 Phishing</td><td>適用的行動裝置技術，物件類型為 <code>attack-pattern</code>。</td></tr>
+</tbody></table></div>
+<p>要在原始檔重查，搜尋 <code>relationship--09ad7d9f-d618-46c2-a9f3-e4a943245a72</code>。複製兩個 <code>_ref</code> 欄位裡的完整 STIX ID，分別找到對應物件的 <code>id</code>，再讀 <code>external_references</code> 裡的 <code>external_id</code>。這樣就能親自核對 <a href="23-stix.html#stix-relationships">STIX 關係的方向</a>。</p>
+<h3>把來源建議與公司的做法分開寫</h3>
+<p>ATT&amp;CK Mobile 19.1 將 M1011 連到 T1660，建議<strong>教使用者辨識可疑訊息</strong>。這條關係無法判定同事收到的簡訊是否有害，也無法證明公司已經做過訓練。</p>
+<p>你可以向教育訓練負責人提議，<strong>下次演練改用手機完成通報</strong>。請同事從手機開啟公司通訊錄，找到人資的正式聯絡方式，再透過內部通報管道送出一則演練訊息。請服務台確認收到回報，記下 Android 和 iOS 上各有哪些步驟容易卡住。教材只用虛構訊息，避免收錄個人電話或真實簡訊。</p>
+</section>
+
+{{mobile-practice}}
+
+<section id="mobile-troubleshooting">
+<h2>沒有新 Work、進度停住或查不到關係怎麼辦？</h2>
+<p>先看最後一段日誌，比對 Connector 送出資料的時間與 Worker 收到工作的時間。若要請人協助，只保留排錯需要的時間、錯誤類型和處理筆數。</p>
+<div class="terminal"><div class="terminal-title">分別檢查下載端與處理端</div><pre><code>docker compose -f lab/compose.yaml -f lab/compose.mitre-mobile.yaml logs --tail=80 connector-mitre-mobile
+docker compose -f lab/compose.yaml logs --tail=80 worker</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>現象</th><th>先查這裡</th><th>怎麼處理</th></tr></thead><tbody>
+<tr><td>重跑後沒有新 Work</td><td>看上一次執行時間與 <code>MITRE_INTERVAL</code>。</td><td>這版設定為 7 天。相同 Connector 可能沿用平台保存的執行狀態，略過本輪下載。先驗證既有資料，等間隔屆滿再手動啟動。重建容器也可能讀到相同狀態。</td></tr>
+<tr><td>Work 顯示 0/0，或下載失敗</td><td>找 HTTP 錯誤、DNS 解析失敗或 TLS 憑證錯誤。</td><td>核對固定網址，確認容器所在網路能連到 <code>raw.githubusercontent.com</code>。若公司使用代理伺服器，請檢查代理設定與受信任憑證，保留 TLS 驗證。</td></tr>
+<tr><td>Work 完成，檢查程式卻回報 <code>SHA-256 mismatch</code></td><td>比對 Compose 與檢查程式裡的來源網址，連 Git 提交版本也要一致。</td><td>暫停引用這批資料，確認 Worker 取得的是原始 JSON，排除代理伺服器回傳登入頁或錯誤頁的情況。使用同一版教學檔重驗，保留原本的雜湊檢查。</td></tr>
+<tr><td>Work 報錯或處理筆數不再增加</td><td>展開該筆 Work 的第一個錯誤，再看同時段的 Worker 日誌。</td><td>用上方的 <code>ps</code> 檢查 Worker、RabbitMQ 和 Elasticsearch。若 Worker 已停止，先查停止原因，排除後用 <code>docker compose -f lab/compose.yaml up -d worker</code> 啟動，回原本的 Work 觀察進度。</td></tr>
+<tr><td>查到 Phishing，卻找不到 M1011</td><td>先讀外部編號，再確認篩選條件與帳號權限。</td><td>若是 T1566，請改查 T1660。清除關係方向和時間篩選，再用檢查程式比對。若程式能讀到、一般帳號看不到，請管理員核對資料標記與可見範圍。</td></tr>
+<tr><td>依 MITRE 作者篩選，137 筆技術少了 1 筆</td><td>清除作者篩選，搜尋 <code>T1521.002</code>（Asymmetric Cryptography）。</td><td>Mobile 19.1 原始檔的這筆技術沒有 <code>created_by_ref</code>，OpenCTI 的 <code>createdBy</code> 也為空。改用 STIX ID 與外部引用核對。若兩者都吻合，保留來源的空白欄位即可，無須重匯或自行補上作者。</td></tr>
+</tbody></table></div>
+<p>若連 Connector 都沒有出現在平台，請依<a href="06-connectors.html#connector-check">第 6 章的註冊檢查步驟</a>核對平台網址、權杖與 Connector ID，再確認使用的 Compose 專案。</p>
+</section>
+
+<section id="mobile-maintenance">
+<h2>停止匯入、核對版本與引用授權</h2>
+<p>本章使用一次性服務，執行後會自行結束。若它還在執行而你要中止，下面的命令只會停止 Mobile Connector。已送入佇列的工作仍可能繼續，先前寫入的物件也會保留。</p>
+<div class="terminal"><div class="terminal-title">僅在需要提前停止時執行</div><pre><code>docker compose -f lab/compose.yaml -f lab/compose.mitre-mobile.yaml stop connector-mitre-mobile</code></pre></div>
+<details><summary>為什麼 MITRE 官網更新了，這裡還是 19.1？</summary>
+<p>設定把來源固定到 Git 提交版本，隔七天重跑也會下載同一份檔案。要升版，先查 <a href="https://attack.mitre.org/resources/attack-data-and-tools/">MITRE 公開資料</a>，在隔離環境另存新版設定與檢查程式，核對新網址、SHA-256、物件狀態與關係方向。保留前後兩份驗證結果，再決定是否切換正式來源。</p></details>
+<details><summary>原始檔有 2,635 個物件，為什麼看不到這麼多技術？</summary>
+<p>STIX Bundle 包含關係、防禦措施與其他物件。19.1 的 <code>attack-pattern</code> 排除 <code>revoked</code> 為真的紀錄後有 137 筆，其中 13 筆已標示 <code>x_mitre_deprecated</code>。若只計算未撤銷、也未棄用的技術，就剩 124 筆。Work 處理筆數、原始物件數與介面可見數量各有不同的計算方式。</p></details>
+<details><summary>可以把 ATT&amp;CK 資料放進內訓教材嗎？</summary>
+<p>引用時請標示 MITRE、資料版本和技術連結。若複製 ATT&amp;CK 資料，請按 <a href="https://attack.mitre.org/resources/legal-and-branding/terms-of-use/">MITRE 使用條款</a>保留著作權聲明及授權條文。設定保留來源標記，匯出時仍須核對授權。本網站原創文章的授權只涵蓋本站原創內容。</p></details>
+<p>準備把這次查核寫進團隊手冊時，可以到 <a href="https://sectools.tw/tools?utm_source=opencti-tutorial&amp;utm_medium=referral&amp;utm_campaign=opencti-handbook&amp;utm_content=mobile-attack">SecTools.tw 探索資安工具</a>，再回到<a href="21-open-source-intelligence.html#source-picker">開源情資串接教學</a>，比較團隊還需要哪些公開來源。</p>
+<p><small>MITRE ATT&amp;CK® 與 ATT&amp;CK® 是 The MITRE Corporation 的註冊商標。本章為獨立教學，未獲 MITRE 背書。另見<a href="https://attack.mitre.org/resources/legal-and-branding/">品牌規範</a>與 <a href="https://github.com/OpenCTI-Platform/connectors/tree/7.261124.0/external-import/mitre">MITRE Connector 版本文件</a>。</small></p>
+<p><small>本章引用的 ATT&amp;CK 資料 · <a href="https://attack.mitre.org/resources/legal-and-branding/terms-of-use/">MITRE ATT&amp;CK® License</a><br><span lang="en">© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.</span></small></p>
+</section>

@@ -28,13 +28,15 @@ CHAPTERS = {
     '18': ('admin-report.jpg', '09:security-rbac', '15:workspace-notifications'),
     '19': ('opencti-integrations.jpg', '01:service-map', '10:operations-upgrade'),
     '20': ('opencti-home.jpg', '13:verification-status', '19:advanced-reference'),
-    '21': ('cisa-kev-vulnerability.jpg', '22:enrichment-epss', '25:triage-evidence'),
+    '21': ('cisa-kev-vulnerability.jpg', '26:mobile-connect', '25:triage-evidence'),
     '22': ('opencti-epss-enrichment.png', '21:osint-cisa-verify', '25:triage-workbench'),
     '23': ('opencti-export.jpg', '05:first-relationship', '16:ingestion-taxii'),
-    '24': ('opencti-ics-evidence.jpg', '21:mitre-expanded', '07:analysis-attack'),
+    '24': ('opencti-ics-evidence.jpg', '21:mitre-expanded', '26:mobile-readback'),
     '25': ('opencti-epss-enrichment.png', '21:osint-cisa-connect', '22:enrichment-epss'),
+    '26': ('mobile-relation.jpg', '21:source-picker', '24:attack-matrix'),
 }
 ALT = {
+    'mobile-relation.jpg': 'M1011 User Guidance mitigates Phishing in ATT&CK Mobile',
     'opencti-graph.jpg': 'Report knowledge graph',
     'opencti-integrations.jpg': 'Connector status and integrations',
     'opencti-home.jpg': 'Home view after sign-in',

@@ -6,6 +6,7 @@ from english_ui import en_ui
 from achievements import chapter_completion,achievements_home
 from fragments import expand_fragments
 from learning_paths import learning_paths
+from mobile import interactive_content
 
 def build_english(ctx):
     root,base,date,version=(ctx[k] for k in ['ROOT','BASE','DATE','VERSION'])
@@ -40,6 +41,7 @@ def build_english(ctx):
         body=expand_fragments(source.read_text(),source.parent)
         if c['slug']==ctx['TRIAGE_SLUG']:
             body=body.replace('{{triage-workbench}}',ctx['workbench']('en'))
+        body=interactive_content(body,c['slug'],'en')
         body=re.sub(r'\{\{evidence:([a-z-]+\.txt)\}\}',lambda m:escape((root/'verification'/m.group(1)).read_text()),body)
         body=shared_assets(re.sub(r'<section(?![^>]*class=)', '<section class="article-section"',body))
         body=body.replace('href="../../assets/coverage.json"','href="../assets/coverage.json"')

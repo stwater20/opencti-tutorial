@@ -1,0 +1,22 @@
+# Optional, one-shot Mobile import for the isolated handbook lab.
+# The connector ID is public configuration, not an authentication token.
+services:
+  connector-mitre-mobile:
+    image: opencti/connector-mitre:${OPENCTI_VERSION:?Run init-env.py}
+    environment:
+      OPENCTI_URL: http://opencti:8080
+      OPENCTI_TOKEN: ${OPENCTI_ADMIN_TOKEN:?Run init-env.py}
+      OPENCTI_TLS_REJECT_UNAUTHORIZED: 'true'
+      CONNECTOR_ID: 3a5d4c18-a47f-485c-896d-dfeea2ae1533
+      CONNECTOR_NAME: SecTools Lab MITRE Mobile ATT&CK 19.1
+      CONNECTOR_AUTO_CREATE_SERVICE_ACCOUNT: 'false'
+      CONNECTOR_RUN_AND_TERMINATE: 'true'
+      CONNECTOR_LOG_LEVEL: info
+      MITRE_INTERVAL: '7'
+      MITRE_REMOVE_STATEMENT_MARKING: 'false'
+      MITRE_ENTERPRISE_FILE_URL: 'false'
+      MITRE_MOBILE_ATTACK_FILE_URL: https://raw.githubusercontent.com/mitre-attack/attack-stix-data/6c3719993d0401de199203ecc3f369544d9e091c/mobile-attack/mobile-attack-19.1.json
+      MITRE_ICS_ATTACK_FILE_URL: 'false'
+      MITRE_CAPEC_FILE_URL: 'false'
+    mem_limit: 2g
+    restart: 'no'

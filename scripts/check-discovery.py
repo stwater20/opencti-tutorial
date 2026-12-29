@@ -63,6 +63,12 @@ for record in records:
     schema = json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>', html).group(1))
     assert schema['image'] == share and schema['url'] == url, url
     assert schema['headline'] == title, url
+    if url.endswith(('21-open-source-intelligence.html','26-mobile-attack.html')):
+        section = 'source-picker' if '21-open-' in url else 'mobile-practice'
+        part = schema['hasPart']
+        assert part['url'] == url+'#'+section and f'id="{section}"' in html, url
+        assert part['inLanguage'] == schema['inLanguage'] and part['isAccessibleForFree'] is True, url
+        assert not any(tag in html for tag in ('{{mobile-', '{{evidence:')), url
     if '/chapters/' in url:
         previews.add(share)
         assert schema['mainEntityOfPage']['@id'] == url, url

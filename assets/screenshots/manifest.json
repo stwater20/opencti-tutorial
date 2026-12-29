@@ -259,6 +259,22 @@
       "height": 958,
       "captured_on": "2026-12-03",
       "sha256": "c5d304fc3179744bd8364453fa33742f042c760b211db453678876730b5101c6"
+    },
+    {
+      "file": "mobile-technique.jpg",
+      "title": "ATT&CK Mobile 的 T1660 Phishing 與適用平台",
+      "width": 1280,
+      "height": 720,
+      "captured_on": "2026-12-29",
+      "sha256": "11a104aa55bf4a7604b4e2da0eae7dbfe31d62f06d7cab7713f7e1d5f418cd2a"
+    },
+    {
+      "file": "mobile-relation.jpg",
+      "title": "M1011 User Guidance 指向 Phishing 的防禦關係",
+      "width": 1280,
+      "height": 720,
+      "captured_on": "2026-12-29",
+      "sha256": "44871553d187b9aa2f422a5ec49626b4d23610f8e8fed2ca35733bdaa024b9e3"
     }
   ]
 }

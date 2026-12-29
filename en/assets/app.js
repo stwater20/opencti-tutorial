@@ -78,7 +78,7 @@ async function loadSearch() {
     status.textContent = 'Search could not load. Use the chapter list, or close search and try again.';
   } finally { loading = false; }
 }
-const searchTopics = ['docker-quickstart', 'triage-workbench', 'osint-cisa-connect', 'stix-bundle', 'attack-walkthrough', 'troubleshooting-map'];
+const searchTopics = ['docker-quickstart', 'source-picker', 'mobile-practice', 'triage-workbench', 'osint-cisa-connect', 'stix-bundle', 'attack-walkthrough', 'troubleshooting-map'];
 function prepareSearch(chapters) {
   return chapters.flatMap(chapter => {
     if (!/^chapters\/[a-z0-9-]+\.html$/.test(chapter.url)) return [];
