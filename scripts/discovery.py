@@ -73,7 +73,7 @@ def related(chapter, chapters, en=False):
     for link in links:
         code, anchor = link.split(':')
         target = by_number[code]
-        content.append(f'<a href="{target["slug"]}.html#{anchor}">{escape(target["short"])}<span aria-hidden="true">↗</span></a>')
+        content.append(f'<a href="{target["slug"]}.html#{anchor}">{escape(target["short"])}</a>')
     return f'<nav class="related-exercises" aria-label="{label}"><strong>{label}</strong>{"".join(content)}</nav>'
 
 
